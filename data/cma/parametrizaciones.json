@@ -1,0 +1,61 @@
+[
+  {
+    "id": "par-cadi-0018",
+    "idOrigen": null,
+    "fuente": "CMA",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-03T09:15:00",
+    "fechaActualizacion": "2025-11-03T09:15:00",
+    "usuarioActualizacion": "per-007",
+    "tipoCampo": "CADI",
+    "modalidad": "PREGRADO",
+    "padSemilla": "ACAD-PAD-0018",
+    "semilla": {
+      "codigo": "PAD-CADI-0018",
+      "nombre": "Brecha digital entre zonas urbanas y rurales",
+      "programa": "prog-sis",
+      "planEstudios": "Plan 2024-1",
+      "ubicacionSemestral": 5,
+      "creditos": 3,
+      "prerrequisitos": [
+        "Fundamentos de TIC",
+        "Pensamiento Computacional"
+      ]
+    },
+    "asociaciones": [
+      "PEN-SIS-2024-1"
+    ],
+    "origenDatos": "ACADEMICO",
+    "idioma": "ES",
+    "independienteDe": null,
+    "pendienteRegistroAcademico": false,
+    "valorPrueba": true
+  },
+  {
+    "id": "par-cadi-0031",
+    "idOrigen": null,
+    "fuente": "CMA",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-05T14:40:00",
+    "fechaActualizacion": "2025-11-05T14:40:00",
+    "usuarioActualizacion": "per-007",
+    "tipoCampo": "CADI",
+    "modalidad": "PREGRADO",
+    "padSemilla": null,
+    "semilla": {
+      "codigo": "PAD-CADI-0031",
+      "nombre": "Campo de prueba 31",
+      "programa": "prog-sis",
+      "planEstudios": null,
+      "ubicacionSemestral": 7,
+      "creditos": 2,
+      "prerrequisitos": []
+    },
+    "asociaciones": [],
+    "origenDatos": "CMA",
+    "idioma": "ES",
+    "independienteDe": null,
+    "pendienteRegistroAcademico": true,
+    "valorPrueba": true
+  }
+]

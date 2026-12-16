@@ -1,0 +1,239 @@
+[
+  {
+    "id": "pad-0018",
+    "idOrigen": null,
+    "fuente": "CMA",
+    "estado": "EN_EDICION",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-25T10:24:00",
+    "usuarioActualizacion": "per-002",
+    "tipo": "CADI_PREGRADO",
+    "tipoCampo": "CADI",
+    "campo": "Brecha digital entre zonas urbanas y rurales",
+    "codigo": "PAD-CADI-0018",
+    "facultad": "fac-ing",
+    "programa": "prog-sis",
+    "responsable": "per-001",
+    "ubicacionSemestral": 5,
+    "creditos": 3,
+    "valorPrueba": false,
+    "tipoCadi": "CADI",
+    "relacion": "Valor de prueba",
+    "prerrequisitos": [
+      "Fundamentos de TIC",
+      "Pensamiento Computacional"
+    ],
+    "parametrizacion": "par-cadi-0018",
+    "responsables": [
+      {
+        "persona": "per-001",
+        "rol": "Líder",
+        "correo": "laura.rios@prueba.local",
+        "fechaAsignacion": "2025-11-10T11:02:00"
+      }
+    ],
+    "fechaAsignacion": "2025-11-10T11:02:00",
+    "informacionDiligenciada": true,
+    "areaTematica": "Tecnología y Sociedad",
+    "version": "v3.2 (en planeación)",
+    "notaMockup": "Área y versión tomadas de M01 sin respaldo documental (D-05, D-10)"
+  },
+  {
+    "id": "pad-0019",
+    "idOrigen": null,
+    "fuente": "CMA",
+    "estado": "EN_REVISION",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-25T10:24:00",
+    "usuarioActualizacion": "per-002",
+    "tipo": "CADI_PREGRADO",
+    "tipoCampo": "CADI",
+    "campo": "Campo de prueba 19",
+    "codigo": "PAD-CADI-0019",
+    "facultad": "fac-ing",
+    "programa": "prog-ind",
+    "responsable": "per-025",
+    "ubicacionSemestral": 4,
+    "creditos": 3,
+    "valorPrueba": true,
+    "tipoCadi": "CADI_CURSO",
+    "relacion": "Valor de prueba",
+    "prerrequisitos": [],
+    "parametrizacion": null,
+    "responsables": [
+      {
+        "persona": "per-025",
+        "rol": "Líder",
+        "correo": "ana.guerrero@prueba.local",
+        "fechaAsignacion": "2025-11-10T11:02:00"
+      }
+    ],
+    "fechaAsignacion": "2025-11-10T11:02:00",
+    "informacionDiligenciada": true
+  },
+  {
+    "id": "pad-0020",
+    "idOrigen": null,
+    "fuente": "CMA",
+    "estado": "OBSERVADO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-25T10:24:00",
+    "usuarioActualizacion": "per-002",
+    "tipo": "CADI_PREGRADO",
+    "tipoCampo": "CADI",
+    "campo": "Campo de prueba 20",
+    "codigo": "PAD-CADI-0020",
+    "facultad": "fac-ing",
+    "programa": "prog-sis",
+    "responsable": "per-023",
+    "ubicacionSemestral": 2,
+    "creditos": 2,
+    "valorPrueba": true,
+    "tipoCadi": "CADI",
+    "relacion": "Valor de prueba",
+    "prerrequisitos": [],
+    "parametrizacion": null,
+    "responsables": [
+      {
+        "persona": "per-023",
+        "rol": "Líder",
+        "correo": "esteban.murillo@prueba.local",
+        "fechaAsignacion": "2025-11-10T11:02:00"
+      }
+    ],
+    "fechaAsignacion": "2025-11-10T11:02:00",
+    "informacionDiligenciada": true
+  },
+  {
+    "id": "pad-0021",
+    "idOrigen": null,
+    "fuente": "CMA",
+    "estado": "APROBADO_FACULTAD",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-25T10:24:00",
+    "usuarioActualizacion": "per-002",
+    "tipo": "CADI_PREGRADO",
+    "tipoCampo": "CADI",
+    "campo": "Campo de prueba 21",
+    "codigo": "PAD-CADI-0021",
+    "facultad": "fac-edu",
+    "programa": "prog-lic-cs",
+    "responsable": "per-024",
+    "ubicacionSemestral": 3,
+    "creditos": 2,
+    "valorPrueba": true,
+    "tipoCadi": "CADI_PROFUNDIZACION",
+    "relacion": "Valor de prueba",
+    "prerrequisitos": [],
+    "parametrizacion": null,
+    "responsables": [
+      {
+        "persona": "per-024",
+        "rol": "Líder",
+        "correo": "natalia.quintana@prueba.local",
+        "fechaAsignacion": "2025-11-10T11:02:00"
+      }
+    ],
+    "fechaAsignacion": "2025-11-10T11:02:00",
+    "informacionDiligenciada": true
+  },
+  {
+    "id": "pad-0022",
+    "idOrigen": null,
+    "fuente": "CMA",
+    "estado": "EN_REVISION",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-25T10:24:00",
+    "usuarioActualizacion": "per-002",
+    "tipo": "CADI_POSGRADO",
+    "tipoCampo": "CADI",
+    "campo": "Campo de prueba 22",
+    "codigo": "PAD-CADI-0102",
+    "facultad": "fac-pos",
+    "programa": "prog-esp-dat",
+    "responsable": "per-016",
+    "ubicacionSemestral": 1,
+    "creditos": 3,
+    "valorPrueba": true,
+    "tipoCadi": null,
+    "relacion": "Valor de prueba",
+    "prerrequisitos": [],
+    "parametrizacion": null,
+    "responsables": [
+      {
+        "persona": "per-016",
+        "rol": "Líder",
+        "correo": "mateo.ochoa@prueba.local",
+        "fechaAsignacion": "2025-11-10T11:02:00"
+      }
+    ],
+    "fechaAsignacion": "2025-11-10T11:02:00",
+    "informacionDiligenciada": true
+  },
+  {
+    "id": "pad-0023",
+    "idOrigen": null,
+    "fuente": "CMA",
+    "estado": "APROBADO_EFAD",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-25T10:24:00",
+    "usuarioActualizacion": "per-002",
+    "tipo": "CADI_PREGRADO",
+    "tipoCampo": "CADI",
+    "campo": "Campo de prueba 23",
+    "codigo": "PAD-CADI-0023",
+    "facultad": "fac-ing",
+    "programa": "prog-sis",
+    "responsable": "per-001",
+    "ubicacionSemestral": 6,
+    "creditos": 3,
+    "valorPrueba": true,
+    "tipoCadi": "CADI",
+    "relacion": "Valor de prueba",
+    "prerrequisitos": [],
+    "parametrizacion": null,
+    "responsables": [
+      {
+        "persona": "per-001",
+        "rol": "Líder",
+        "correo": "laura.rios@prueba.local",
+        "fechaAsignacion": "2025-11-10T11:02:00"
+      }
+    ],
+    "fechaAsignacion": "2025-11-10T11:02:00",
+    "informacionDiligenciada": true
+  },
+  {
+    "id": "pad-0024",
+    "idOrigen": null,
+    "fuente": "CMA",
+    "estado": "EN_EDICION",
+    "fechaCreacion": "2025-11-20T09:00:00",
+    "fechaActualizacion": "2025-11-20T09:00:00",
+    "usuarioActualizacion": "per-002",
+    "tipo": "CADI_PREGRADO",
+    "tipoCampo": "CADI",
+    "campo": "Campo de prueba 24",
+    "codigo": "PAD-CADI-0024",
+    "facultad": "fac-ing",
+    "programa": "prog-sis",
+    "responsable": "per-023",
+    "ubicacionSemestral": 2,
+    "creditos": 2,
+    "valorPrueba": true,
+    "tipoCadi": "CADI",
+    "relacion": "Valor de prueba",
+    "prerrequisitos": [],
+    "parametrizacion": null,
+    "responsables": [
+      {
+        "persona": "per-023",
+        "rol": "Líder",
+        "correo": "esteban.murillo@prueba.local",
+        "fechaAsignacion": "2025-11-20T09:00:00"
+      }
+    ],
+    "fechaAsignacion": "2025-11-20T09:00:00",
+    "informacionDiligenciada": false
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "ES",
+    "nombre": "Español",
+    "estadoInfo": "REQUIERE_VALIDACION"
+  },
+  {
+    "id": "EN",
+    "nombre": "Inglés",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "nota": "RF-CADIP-010 supone un PAD parametrizado en inglés sin indicar dónde se define (F-Q-15)."
+  }
+]

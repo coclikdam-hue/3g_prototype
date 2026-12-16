@@ -1,0 +1,60 @@
+[
+  {
+    "id": "justificacion-max-caracteres",
+    "valor": 4000,
+    "valorPrueba": true,
+    "fuente": "D-06; E1 RF-CADIPOS-004; E2 RF-CAIG-002",
+    "estadoInfo": "REQUIERE_VALIDACION"
+  },
+  {
+    "id": "ia-activa",
+    "valor": true,
+    "valorPrueba": true,
+    "fuente": "Q-7.1-05",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "descripcion": "Muestra los paneles «IA educativa» simulados. Nunca aplican cambios automáticos."
+  },
+  {
+    "id": "campos-propuestos-m03",
+    "valor": false,
+    "valorPrueba": true,
+    "fuente": "D-05",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "descripcion": "Muestra los campos del mockup M03 sin respaldo documental."
+  },
+  {
+    "id": "obligatorios-pad-cadi",
+    "valor": [
+      "tipo",
+      "tipoCadi",
+      "parametrizacion",
+      "campo",
+      "codigo",
+      "facultad",
+      "programa",
+      "creditos",
+      "ubicacionSemestral",
+      "responsable"
+    ],
+    "valorPrueba": true,
+    "fuente": "E1 RF-AG-008 (indicar pendientes); lista de obligatorios no documentada",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "descripcion": "Campos obligatorios del PAD CADI que valida T_B04. «Tipo de CADI» solo aplica a Pregrado."
+  },
+  {
+    "id": "ia-justificacion-posgrado",
+    "valor": true,
+    "valorPrueba": true,
+    "fuente": "E1 RF-CADIPOS-005; Q-7.1-05",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "descripcion": "Muestra «Generar con IA» en la justificación de CADI Posgrado (texto de prueba editable)."
+  },
+  {
+    "id": "ia-redaccion-rea",
+    "valor": true,
+    "valorPrueba": true,
+    "fuente": "E2 RF-CADIP-005; Q-7.1-05",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "descripcion": "Muestra la redacción guiada de REA con IA simulada en el modal «Agregar REA»."
+  }
+]

@@ -1,0 +1,430 @@
+{
+  "_fuente": "Historias de Usuario CMA 3.0, sección 2.4. Perfiles [DOCUMENTADO]; selector y matriz de menú [PROPUESTA TÉCNICA] (Q-1.2-10).",
+  "perfilInicial": "GestorConocimiento",
+  "perfiles": [
+    {
+      "id": "AdministradorCADI",
+      "grupo": "AdministradorCADI",
+      "nombre": "Administrador CADI (parametrización)",
+      "rotulo": "Administrador CADI",
+      "proceso": "CADI",
+      "persona": "per-007",
+      "ambito": {},
+      "cambiaEstados": true,
+      "menu": [
+        "inicio",
+        "planeacion",
+        "administracion"
+      ],
+      "fuente": "E2 Parametrización de CADI (p. 2)",
+      "estadoInfo": "DOCUMENTADO",
+      "notaMenu": "Opciones de menú habilitadas: propuesta técnica (D-17, Q-1.2-10)."
+    },
+    {
+      "id": "AdministradorGeneral",
+      "grupo": "AdministradorGeneral",
+      "nombre": "Administrador General",
+      "rotulo": "Administrador General",
+      "proceso": "CADI",
+      "persona": "per-002",
+      "ambito": {},
+      "cambiaEstados": true,
+      "menu": [
+        "inicio",
+        "campos",
+        "planeacion",
+        "analitica",
+        "administracion"
+      ],
+      "fuente": "E2 RF-AG; reglas 1 y 6 (p. 9–10)",
+      "estadoInfo": "DOCUMENTADO",
+      "notaMenu": "Opciones de menú habilitadas: propuesta técnica (D-17, Q-1.2-10)."
+    },
+    {
+      "id": "AdministradorDecano",
+      "grupo": "AdministradorDecano",
+      "nombre": "Administrador Decano (CADI de su facultad)",
+      "rotulo": "Administrador Decano",
+      "proceso": "CADI",
+      "persona": "per-003",
+      "ambito": {
+        "facultad": "fac-ing"
+      },
+      "cambiaEstados": true,
+      "menu": [
+        "inicio",
+        "campos",
+        "planeacion",
+        "analitica",
+        "administracion"
+      ],
+      "fuente": "E2 regla 2 (p. 10)",
+      "estadoInfo": "DOCUMENTADO",
+      "notaMenu": "Opciones de menú habilitadas: propuesta técnica (D-17, Q-1.2-10)."
+    },
+    {
+      "id": "CoordinadorPrograma",
+      "grupo": "CoordinadorPrograma",
+      "nombre": "Administrador Coordinador (su ámbito, sin cambiar estados)",
+      "rotulo": "Coordinador de programa",
+      "proceso": "CADI",
+      "persona": "per-004",
+      "ambito": {
+        "facultad": "fac-ing",
+        "programa": "prog-sis"
+      },
+      "cambiaEstados": false,
+      "menu": [
+        "inicio",
+        "campos",
+        "planeacion",
+        "analitica",
+        "administracion"
+      ],
+      "fuente": "E2 regla 3 (p. 10); RF-CMA-CONF-001",
+      "estadoInfo": "DOCUMENTADO",
+      "notaMenu": "Opciones de menú habilitadas: propuesta técnica (D-17, Q-1.2-10)."
+    },
+    {
+      "id": "AdministradorDirectorPosgrado",
+      "grupo": "AdministradorDirectorPosgrado",
+      "nombre": "Administrador Director Posgrado (con cambio de estado)",
+      "rotulo": "Director de Posgrado",
+      "proceso": "CADI",
+      "persona": "per-005",
+      "ambito": {
+        "nivel": "POSGRADO"
+      },
+      "cambiaEstados": true,
+      "menu": [
+        "inicio",
+        "campos",
+        "planeacion",
+        "analitica",
+        "administracion"
+      ],
+      "fuente": "E2 regla 4 (p. 10)",
+      "estadoInfo": "DOCUMENTADO",
+      "notaMenu": "Opciones de menú habilitadas: propuesta técnica (D-17, Q-1.2-10)."
+    },
+    {
+      "id": "CoordinadorPosgrado",
+      "grupo": "CoordinadorPosgrado",
+      "nombre": "Administrador Coordinador Posgrado (sin cambiar estados)",
+      "rotulo": "Coordinador de Posgrado",
+      "proceso": "CADI",
+      "persona": "per-006",
+      "ambito": {
+        "nivel": "POSGRADO"
+      },
+      "cambiaEstados": false,
+      "menu": [
+        "inicio",
+        "campos",
+        "planeacion",
+        "analitica",
+        "administracion"
+      ],
+      "fuente": "E2 regla 5 (p. 10)",
+      "estadoInfo": "DOCUMENTADO",
+      "notaMenu": "Opciones de menú habilitadas: propuesta técnica (D-17, Q-1.2-10)."
+    },
+    {
+      "id": "GestorConocimiento",
+      "grupo": "GestorConocimiento",
+      "nombre": "Profesor – Gestor del Conocimiento y el Aprendizaje (Responsable del Campo de Aprendizaje)",
+      "rotulo": "Docente · Gestor del Conocimiento",
+      "proceso": "CADI",
+      "persona": "per-001",
+      "ambito": {
+        "facultad": "fac-ing",
+        "programa": "prog-sis"
+      },
+      "cambiaEstados": true,
+      "menu": [
+        "inicio",
+        "campos",
+        "planeacion",
+        "recursos"
+      ],
+      "fuente": "E2 actores CADI Pregrado y Posgrado (p. 18, 25)",
+      "estadoInfo": "DOCUMENTADO",
+      "notaMenu": "Opciones de menú habilitadas: propuesta técnica (D-17, Q-1.2-10)."
+    },
+    {
+      "id": "RevisorFacultad",
+      "grupo": "RevisorFacultad",
+      "nombre": "Revisión a nivel Facultad (coordinadores y decanos)",
+      "rotulo": "Revisor Facultad",
+      "proceso": "CADI",
+      "persona": "per-008",
+      "ambito": {
+        "facultad": "fac-ing"
+      },
+      "cambiaEstados": true,
+      "menu": [
+        "inicio",
+        "campos",
+        "analitica"
+      ],
+      "fuente": "E2 RF-CMA-CONF-001 (p. 6–7)",
+      "estadoInfo": "DOCUMENTADO",
+      "notaMenu": "Opciones de menú habilitadas: propuesta técnica (D-17, Q-1.2-10)."
+    },
+    {
+      "id": "RevisorPosgrados",
+      "grupo": "RevisorPosgrados",
+      "nombre": "Revisión a nivel Posgrados",
+      "rotulo": "Revisor Posgrados",
+      "proceso": "CADI",
+      "persona": "per-009",
+      "ambito": {
+        "nivel": "POSGRADO"
+      },
+      "cambiaEstados": true,
+      "menu": [
+        "inicio",
+        "campos",
+        "analitica"
+      ],
+      "fuente": "E2 RF-CMA-CONF-001 (p. 6–7)",
+      "estadoInfo": "DOCUMENTADO",
+      "notaMenu": "Opciones de menú habilitadas: propuesta técnica (D-17, Q-1.2-10)."
+    },
+    {
+      "id": "RevisorEFAD",
+      "grupo": "RevisorEFAD",
+      "nombre": "Revisión a nivel EFAD",
+      "rotulo": "Revisor EFAD",
+      "proceso": "CADI",
+      "persona": "per-010",
+      "ambito": {},
+      "cambiaEstados": true,
+      "menu": [
+        "inicio",
+        "campos",
+        "analitica"
+      ],
+      "fuente": "E2 RF-CMA-CONF-001 (p. 6–7)",
+      "estadoInfo": "DOCUMENTADO",
+      "notaMenu": "Opciones de menú habilitadas: propuesta técnica (D-17, Q-1.2-10)."
+    },
+    {
+      "id": "Virtualidad",
+      "grupo": "Virtualidad",
+      "nombre": "Revisión a nivel Virtualidad / Educación Virtual y a Distancia",
+      "rotulo": "Virtualidad",
+      "proceso": "CADI y CAI",
+      "persona": "per-011",
+      "ambito": {},
+      "cambiaEstados": true,
+      "menu": [
+        "inicio",
+        "campos"
+      ],
+      "fuente": "E2 RF-CMA-CONF-001; E5 00:15:29",
+      "estadoInfo": "DOCUMENTADO",
+      "notaMenu": "Opciones de menú habilitadas: propuesta técnica (D-17, Q-1.2-10)."
+    },
+    {
+      "id": "AdministradorCAI",
+      "grupo": "AdministradorCAI",
+      "nombre": "Administrador CAI",
+      "rotulo": "Administrador CAI",
+      "proceso": "CAI",
+      "persona": "per-012",
+      "ambito": {},
+      "cambiaEstados": true,
+      "menu": [
+        "inicio",
+        "campos",
+        "planeacion",
+        "administracion"
+      ],
+      "fuente": "E2 RF-CAI-PAR; RF-CAI-ADM (p. 4–5, 10)",
+      "estadoInfo": "DOCUMENTADO",
+      "notaMenu": "Opciones de menú habilitadas: propuesta técnica (D-17, Q-1.2-10)."
+    },
+    {
+      "id": "RevisorGeneral",
+      "grupo": "RevisorGeneral",
+      "nombre": "Revisión a nivel general de los tres tipos de PAD",
+      "rotulo": "Revisor general",
+      "proceso": "CAI",
+      "persona": "per-013",
+      "ambito": {},
+      "cambiaEstados": true,
+      "menu": [
+        "inicio",
+        "campos",
+        "analitica"
+      ],
+      "fuente": "E2 RF-CMA-CONF-001 (p. 6–7)",
+      "estadoInfo": "DOCUMENTADO",
+      "notaMenu": "Opciones de menú habilitadas: propuesta técnica (D-17, Q-1.2-10)."
+    },
+    {
+      "id": "ResponsableCAI",
+      "grupo": "ResponsableCAI",
+      "nombre": "Responsable o líder del CAI (gestor en Ruta; área a cargo en Genérico)",
+      "rotulo": "Responsable CAI",
+      "proceso": "CAI",
+      "persona": "per-014",
+      "ambito": {},
+      "cambiaEstados": true,
+      "menu": [
+        "inicio",
+        "campos",
+        "planeacion",
+        "recursos"
+      ],
+      "fuente": "E2 actores CAI (p. 30, 38); E7 1:08:14",
+      "estadoInfo": "DOCUMENTADO",
+      "notaMenu": "Opciones de menú habilitadas: propuesta técnica (D-17, Q-1.2-10)."
+    },
+    {
+      "id": "AdministradorCAC",
+      "grupo": "AdministradorCAC",
+      "nombre": "Administrador CAC",
+      "rotulo": "Administrador CAC",
+      "proceso": "CAC",
+      "persona": "per-015",
+      "ambito": {},
+      "cambiaEstados": true,
+      "menu": [
+        "inicio",
+        "planeacion",
+        "credenciales",
+        "administracion"
+      ],
+      "fuente": "E2 RF-CMA-PAR-009 a 011; RF-CAC-ADM (p. 5–6, 11)",
+      "estadoInfo": "DOCUMENTADO",
+      "notaMenu": "Opciones de menú habilitadas: propuesta técnica (D-17, Q-1.2-10)."
+    },
+    {
+      "id": "LiderCAC",
+      "grupo": "LiderCAC",
+      "nombre": "Líder del CAC",
+      "rotulo": "Líder del CAC",
+      "proceso": "CAC",
+      "persona": "per-016",
+      "ambito": {},
+      "cambiaEstados": true,
+      "menu": [
+        "inicio",
+        "campos",
+        "planeacion",
+        "recursos",
+        "credenciales"
+      ],
+      "fuente": "E2 actores Planeación del CAC (p. 46)",
+      "estadoInfo": "DOCUMENTADO",
+      "notaMenu": "Opciones de menú habilitadas: propuesta técnica (D-17, Q-1.2-10)."
+    },
+    {
+      "id": "CoordinadorCAC",
+      "grupo": "CoordinadorCAC",
+      "nombre": "Coordinador CAC (firma y Vo. Bo. de la solicitud de reconocimiento)",
+      "rotulo": "Coordinador CAC",
+      "proceso": "CAC",
+      "persona": "per-017",
+      "ambito": {},
+      "cambiaEstados": false,
+      "menu": [
+        "inicio",
+        "credenciales"
+      ],
+      "fuente": "E2 RF-CAC-MIC-016 (p. 62)",
+      "estadoInfo": "DOCUMENTADO",
+      "notaMenu": "Opciones de menú habilitadas: propuesta técnica (D-17, Q-1.2-10)."
+    },
+    {
+      "id": "Decano",
+      "grupo": "Decano",
+      "nombre": "Decano (firma y Vo. Bo. de la solicitud de reconocimiento)",
+      "rotulo": "Decano · Vo. Bo. CAC",
+      "proceso": "CAC",
+      "persona": "per-018",
+      "ambito": {
+        "facultad": "fac-edu"
+      },
+      "cambiaEstados": false,
+      "menu": [
+        "inicio",
+        "credenciales"
+      ],
+      "fuente": "E2 RF-CAC-MIC-016 (p. 62)",
+      "estadoInfo": "DOCUMENTADO",
+      "notaMenu": "Opciones de menú habilitadas: propuesta técnica (D-17, Q-1.2-10)."
+    },
+    {
+      "id": "DireccionInteraccionSocial",
+      "grupo": "DireccionInteraccionSocial",
+      "nombre": "Dirección de Interacción Social (firma y Vo. Bo. de la solicitud de reconocimiento)",
+      "rotulo": "Dirección de Interacción Social",
+      "proceso": "CAC",
+      "persona": "per-019",
+      "ambito": {},
+      "cambiaEstados": false,
+      "menu": [
+        "inicio",
+        "credenciales"
+      ],
+      "fuente": "E2 RF-CAC-MIC-016 (p. 62)",
+      "estadoInfo": "DOCUMENTADO",
+      "notaMenu": "Opciones de menú habilitadas: propuesta técnica (D-17, Q-1.2-10)."
+    },
+    {
+      "id": "AdministradorParametrizacion",
+      "grupo": "AdministradorParametrizacion",
+      "nombre": "Administrador de parametrización (competencias, capacidades y niveles)",
+      "rotulo": "Administrador de parametrización",
+      "proceso": "Transversal",
+      "persona": "per-020",
+      "ambito": {},
+      "cambiaEstados": false,
+      "menu": [
+        "inicio",
+        "administracion"
+      ],
+      "fuente": "E2 RF-PC-001 a 006 (p. 12)",
+      "estadoInfo": "DOCUMENTADO",
+      "notaMenu": "Opciones de menú habilitadas: propuesta técnica (D-17, Q-1.2-10)."
+    },
+    {
+      "id": "AdministradorRecursos",
+      "grupo": "AdministradorRecursos",
+      "nombre": "Administrador de recursos (proveedores)",
+      "rotulo": "Administrador de recursos",
+      "proceso": "Transversal",
+      "persona": "per-021",
+      "ambito": {},
+      "cambiaEstados": false,
+      "menu": [
+        "inicio",
+        "recursos"
+      ],
+      "fuente": "E2 RF-CMA-PROV-001 a 005 (p. 12–14)",
+      "estadoInfo": "DOCUMENTADO",
+      "notaMenu": "Opciones de menú habilitadas: propuesta técnica (D-17, Q-1.2-10)."
+    },
+    {
+      "id": "ResponsableCampos",
+      "grupo": "ResponsableCampos",
+      "nombre": "Responsable de Campos (gestión de responsables)",
+      "rotulo": "Responsable de Campos",
+      "proceso": "Transversal",
+      "persona": "per-022",
+      "ambito": {},
+      "cambiaEstados": false,
+      "menu": [
+        "inicio",
+        "campos",
+        "administracion"
+      ],
+      "fuente": "E2 RF-CMA-CONF-002; RF-CMA-GES-001 a 005 (p. 7–8)",
+      "estadoInfo": "DOCUMENTADO",
+      "notaMenu": "Opciones de menú habilitadas: propuesta técnica (D-17, Q-1.2-10)."
+    }
+  ]
+}

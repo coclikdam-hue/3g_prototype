@@ -1,0 +1,171 @@
+{
+  "_descripcion": "Mapa entidad → archivo JSON. El adaptador JSON lo lee para saber qué cargar. Para usar datos reales, reemplace el archivo o cambie el adaptador en js/config.js.",
+  "entidades": {
+    "estados": {
+      "archivo": "catalogos/estados.json",
+      "clave": "estados",
+      "tipo": "catalogo"
+    },
+    "transiciones": {
+      "archivo": "catalogos/estados.json",
+      "clave": "transiciones",
+      "tipo": "catalogo"
+    },
+    "estadosInformacion": {
+      "archivo": "catalogos/estados-informacion.json",
+      "tipo": "catalogo"
+    },
+    "perfiles": {
+      "archivo": "catalogos/perfiles.json",
+      "clave": "perfiles",
+      "tipo": "catalogo"
+    },
+    "menu": {
+      "archivo": "catalogos/menu.json",
+      "tipo": "catalogo"
+    },
+    "reglas": {
+      "archivo": "catalogos/reglas.json",
+      "tipo": "catalogo"
+    },
+    "facultades": {
+      "archivo": "externos/academusoft/facultades.json",
+      "tipo": "externo",
+      "sistema": "Academusoft"
+    },
+    "programas": {
+      "archivo": "externos/academusoft/programas.json",
+      "tipo": "externo",
+      "sistema": "Academusoft"
+    },
+    "padAcademico": {
+      "archivo": "externos/academusoft/pad.json",
+      "tipo": "externo",
+      "sistema": "Academusoft"
+    },
+    "pensum": {
+      "archivo": "externos/academusoft/pensum.json",
+      "tipo": "externo",
+      "sistema": "Academusoft"
+    },
+    "proveedores": {
+      "archivo": "externos/cgca/proveedores.json",
+      "tipo": "externo",
+      "sistema": "CGCA"
+    },
+    "recursosCgca": {
+      "archivo": "externos/cgca/recursos.json",
+      "tipo": "externo",
+      "sistema": "CGCA"
+    },
+    "cursosMoodle": {
+      "archivo": "externos/moodle/cursos.json",
+      "tipo": "externo",
+      "sistema": "Moodle"
+    },
+    "funcionarios": {
+      "archivo": "externos/personas/funcionarios.json",
+      "tipo": "externo",
+      "sistema": "Fuente de personas"
+    },
+    "problemas": {
+      "archivo": "externos/banco-problemas/problemas.json",
+      "tipo": "externo",
+      "sistema": "Banco de Problemas"
+    },
+    "pads": {
+      "archivo": "cma/pads.json",
+      "tipo": "cma",
+      "prefijo": "pad"
+    },
+    "parametrizaciones": {
+      "archivo": "cma/parametrizaciones.json",
+      "tipo": "cma",
+      "prefijo": "par"
+    },
+    "revisiones": {
+      "archivo": "cma/revisiones.json",
+      "tipo": "cma",
+      "prefijo": "rev"
+    },
+    "correspondencias": {
+      "archivo": "cma/correspondencias.json",
+      "tipo": "cma",
+      "prefijo": "cor"
+    },
+    "notificaciones": {
+      "archivo": "cma/notificaciones.json",
+      "tipo": "cma",
+      "prefijo": "not"
+    },
+    "bitacora": {
+      "archivo": "cma/bitacora.json",
+      "tipo": "cma",
+      "prefijo": "bit"
+    },
+    "solicitudesReconocimiento": {
+      "archivo": "cma/solicitudes-reconocimiento.json",
+      "tipo": "cma",
+      "prefijo": "sol"
+    },
+    "gruposLugar": {
+      "archivo": "catalogos/lugares.json",
+      "clave": "grupos",
+      "tipo": "catalogo"
+    },
+    "combinacionesLugar": {
+      "archivo": "catalogos/lugares.json",
+      "clave": "combinacionesProhibidas",
+      "tipo": "catalogo"
+    },
+    "nivelesDesempeno": {
+      "archivo": "catalogos/niveles-desempeno.json",
+      "tipo": "catalogo"
+    },
+    "planeacionesCac": {
+      "archivo": "cma/planeaciones-cac.json",
+      "tipo": "cma",
+      "prefijo": "cac"
+    },
+    "participacionCac": {
+      "archivo": "externos/ejecucion-cac/participacion.json",
+      "tipo": "externo",
+      "sistema": "Ejecución CAC (fuente no documentada, F-Q-10)"
+    },
+    "tiposCadi": {
+      "archivo": "catalogos/tipos-cadi.json",
+      "tipo": "catalogo"
+    },
+    "idiomas": {
+      "archivo": "catalogos/idiomas.json",
+      "tipo": "catalogo"
+    },
+    "planeaciones": {
+      "archivos": [
+        "cma/planeaciones/pad-0018.json"
+      ],
+      "tipo": "cma",
+      "prefijo": "pln",
+      "_nota": "Un archivo por planeación; agregue la ruta de cada archivo nuevo."
+    },
+    "verbos": {
+      "archivo": "catalogos/verbos.json",
+      "tipo": "catalogo"
+    },
+    "fasesMca": {
+      "archivo": "catalogos/fases-mca.json",
+      "tipo": "catalogo"
+    },
+    "etapasProblema": {
+      "archivo": "catalogos/etapas-problema.json",
+      "tipo": "catalogo"
+    },
+    "apartadosCadi": {
+      "archivo": "catalogos/apartados-cadi.json",
+      "tipo": "catalogo"
+    }
+  },
+  "documentos": {
+    "textosInicio": "catalogos/textos-inicio.json"
+  }
+}

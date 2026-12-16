@@ -1,0 +1,83 @@
+/**
+ * Arranque del prototipo CMA 3.0: repositorio, sesión simulada, motor de estados, plantilla y
+ * enrutador por hash (HU-01, HU-02, HU-04). [PROPUESTA TÉCNICA]
+ */
+import * as repo from './datos/repositorio.js';
+import * as sesion from './nucleo/sesion.js';
+import * as motor from './flujo/maquina-estados.js';
+import * as enrutador from './nucleo/enrutador.js';
+import { aplicarPermisos, puedeMenu } from './nucleo/permisos.js';
+import * as plantilla from './componentes/plantilla.js';
+import { esc } from './nucleo/util.js';
+import * as inicio from './vistas/inicio.js';
+import * as modulo from './vistas/modulo.js';
+import * as componentes from './vistas/componentes.js';
+import * as depuracion from './vistas/depuracion.js';
+import * as administracion from './vistas/administracion.js';
+import * as parametrizacionCadi from './vistas/parametrizacion-cadi.js';
+import * as administracionPad from './vistas/administracion-pad.js';
+import * as padFormulario from './vistas/pad-formulario.js';
+import * as misCampos from './vistas/mis-campos.js';
+import * as campoTablero from './vistas/campo-tablero.js';
+import * as campoContexto from './vistas/campo-contexto.js';
+import * as campoPad from './vistas/campo-pad.js';
+import * as campoRea from './vistas/campo-rea.js';
+import * as campoFases from './vistas/campo-fases.js';
+
+const MODULOS = ['recursos', 'analitica', 'credenciales'];
+const MENU = ['campos', 'planeacion', 'recursos', 'analitica', 'credenciales', 'administracion'];
+
+async function arrancar() {
+  const raiz = document.getElementById('app');
+  try {
+    await repo.iniciar();
+    await sesion.iniciar();
+    await motor.iniciar();
+  } catch (err) {
+    raiz.innerHTML = `<div style="padding:40px;font-family:sans-serif"><h2>No se pudieron cargar los datos del prototipo</h2>
+      <p>${esc(err.message)}</p><p>Abra el prototipo desde un servidor estático local (por ejemplo <code>python -m http.server</code> en la carpeta del prototipo), no con doble clic sobre index.html.</p></div>`;
+    throw err;
+  }
+  await plantilla.montar(raiz);
+
+  // Resultado visible de HU-01: entidades cargadas en la consola del navegador
+  const defs = repo.definiciones();
+  const tabla = await Promise.all(Object.keys(defs).map(async (e) => ({ entidad: e, archivo: defs[e].archivo || defs[e].archivos.join(", "), registros: (await repo.listar(e)).length })));
+  console.info(`[CMA 3.0] Adaptador «${repo.nombreAdaptador}»: ${tabla.length} entidades cargadas`);
+  console.table(tabla);
+
+  enrutador.ruta('/inicio', (c) => inicio.render(c), { titulo: 'Inicio' });
+  MODULOS.forEach((m) => enrutador.ruta(`/${m}`, (c) => modulo.render(c, { idMenu: m }), { titulo: m }));
+  enrutador.ruta('/campos', (c) => misCampos.render(c), { titulo: 'Mis campos' });
+  enrutador.ruta('/campos/:id', (c, p) => campoTablero.render(c, p), { titulo: 'Tablero del campo' });
+  enrutador.ruta('/campos/:id/contexto', (c, p) => campoContexto.render(c, p), { titulo: 'Contexto académico' });
+  enrutador.ruta('/campos/:id/pad', (c, p) => campoPad.render(c, p), { titulo: 'PAD' });
+  enrutador.ruta('/campos/:id/rea', (c, p) => campoRea.render(c, p), { titulo: 'REA' });
+  enrutador.ruta('/campos/:id/fases', (c, p) => campoFases.render(c, p), { titulo: 'Fases de la MCA' });
+  enrutador.ruta('/administracion', (c) => administracion.render(c), { titulo: 'Administración' });
+  enrutador.ruta('/administracion/parametrizacion-cadi', (c, p) => parametrizacionCadi.listado(c, { nueva: p.query.nueva }), { titulo: 'Parametrización CADI' });
+  enrutador.ruta('/administracion/parametrizacion-cadi/nueva', (c) => parametrizacionCadi.asistente(c), { titulo: 'Nueva parametrización CADI' });
+  enrutador.ruta('/planeacion', (c, p) => administracionPad.render(c, p), { titulo: 'Administración del PAD' });
+  enrutador.ruta('/planeacion/nuevo', (c) => padFormulario.crear(c), { titulo: 'Crear PAD' });
+  enrutador.ruta('/planeacion/:id/editar', (c, p) => padFormulario.editar(c, p), { titulo: 'Editar PAD' });
+  enrutador.ruta('/componentes', (c) => componentes.render(c), { titulo: 'Componentes' });
+  enrutador.ruta('/depuracion', (c) => depuracion.render(c), { titulo: 'Consola de depuración' });
+
+  const cont = document.getElementById('contenido');
+  enrutador.iniciar(async (r) => {
+    if (!r) { location.hash = '#/inicio'; return; }
+    plantilla.cerrarFlotantes();
+    plantilla.pintarMenu(`#${r.camino}`);
+    cont.innerHTML = '';
+    const idMenu = r.camino.split('/')[1];
+    if (MENU.includes(idMenu) && !puedeMenu(idMenu)) await modulo.render(cont, { idMenu });
+    else await r.vista(cont, r.params);
+    aplicarPermisos(cont);
+    document.title = `${r.titulo === 'Inicio' ? '' : `${r.titulo.charAt(0).toUpperCase()}${r.titulo.slice(1)} · `}CMA 3.0 — Campo Multidimensional de Aprendizaje`;
+    cont.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  });
+  sesion.alCambiarPerfil(() => enrutador.refrescar());
+}
+
+arrancar();

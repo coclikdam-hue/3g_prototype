@@ -1,0 +1,23 @@
+{
+  "bienvenida": "Bienvenido(a) a",
+  "titulo": "CMA 3.0",
+  "subtitulo": "Campo Multidimensional de Aprendizaje",
+  "descripcion": "Conecta la planeación, la implementación, el seguimiento y la evidencia de tus campos de aprendizaje en un solo lugar.",
+  "botonPrincipal": "Comenzar ahora",
+  "botonSecundario": "Conoce CMA 3.0",
+  "tituloCapacidades": "¿Qué puedes hacer en CMA 3.0?",
+  "capacidades": [
+    {"id": "planear", "titulo": "Planear", "texto": "Diseña y estructura tus campos de aprendizaje.", "icono": "capas", "ruta": "#/planeacion", "menu": "planeacion", "tono": "verde"},
+    {"id": "colaborar", "titulo": "Colaborar", "texto": "Trabaja en equipo con objetivos, roles y recursos.", "icono": "usuarios", "ruta": "#/campos", "menu": "campos", "tono": "azul", "estadoInfo": "REQUIERE_VALIDACION", "nota": "No hay requisito documentado de trabajo colaborativo en línea (D-12)."},
+    {"id": "seguimiento", "titulo": "Hacer seguimiento", "texto": "Monitorea el avance, la calidad y los resultados.", "icono": "barras", "ruta": "#/analitica", "menu": "analitica", "tono": "lila"},
+    {"id": "evidenciar", "titulo": "Evidenciar", "texto": "Gestiona evidencias y consolida el impacto.", "icono": "insignia", "ruta": null, "tono": "lila", "estadoInfo": "REQUIERE_VALIDACION", "nota": "La evidencia y la valoración ocurren en Moodle (D-12; E5 00:24:31). Fuera del alcance del prototipo."}
+  ],
+  "tituloAccesos": "Accesos rápidos",
+  "banner": {"institucion1": "Universidad de", "institucion2": "CUNDINAMARCA", "sello1": "TRANSMODERNA", "sello2": "TRANSLOCAL", "lema": "Aprendizaje con sentido, liderazgo territorial y transformación social"},
+  "recorrido": [
+    {"titulo": "¿Qué es CMA 3.0?", "texto": "Prototipo funcional del Campo Multidimensional de Aprendizaje, construido a partir de las capacidades documentadas de CMA 1.9 y CMA 2.0 y de los flujos BPMN de los Campos de Aprendizaje CADI, CAI y CAC."},
+    {"titulo": "Campos de Aprendizaje", "texto": "CADI (Pregrado y Posgrado), CAI (Ruta de Aprendizaje y Genérico) y CAC (Campo de Aprendizaje Cultural, como extensión por validar, Q-7.1-01)."},
+    {"titulo": "Datos de prueba", "texto": "Todos los datos son de prueba y viven en archivos JSON reemplazables. Las integraciones con Academusoft, CGCA, Moodle y la fuente de personas están simuladas."},
+    {"titulo": "Perfiles simulados", "texto": "Use la tarjeta del usuario del menú lateral para cambiar de perfil y recorrer cada flujo con el actor que ejecuta cada tarea del BPMN."}
+  ]
+}

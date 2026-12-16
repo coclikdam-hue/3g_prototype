@@ -1,0 +1,30 @@
+[
+  {
+    "id": "CADI",
+    "nombre": "CADI",
+    "fuente": "E1 RF-AG-005",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "nota": "Documentado en CMA 1.9; vigencia en CMA 3.0 por validar (F-Q-17)."
+  },
+  {
+    "id": "CADI_CURSO",
+    "nombre": "CADI Curso",
+    "fuente": "E1 RF-AG-005",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "nota": "Documentado en CMA 1.9; vigencia en CMA 3.0 por validar (F-Q-17)."
+  },
+  {
+    "id": "CADI_DIPLOMADO",
+    "nombre": "CADI Diplomado",
+    "fuente": "E1 RF-AG-005",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "nota": "Documentado en CMA 1.9; vigencia en CMA 3.0 por validar (F-Q-17)."
+  },
+  {
+    "id": "CADI_PROFUNDIZACION",
+    "nombre": "CADI Profundización",
+    "fuente": "E1 RF-AG-005",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "nota": "Documentado en CMA 1.9; vigencia en CMA 3.0 por validar (F-Q-17)."
+  }
+]

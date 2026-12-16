@@ -1,0 +1,54 @@
+{
+  "id": "pln-0018",
+  "idOrigen": null,
+  "fuente": "CMA",
+  "estado": "ACTIVO",
+  "fechaCreacion": "2025-11-12T09:00:00",
+  "fechaActualizacion": "2025-11-25T10:24:00",
+  "usuarioActualizacion": "per-001",
+  "pad": "pad-0018",
+  "tipoCampo": "CADI",
+  "justificacion": "El CADI aborda la brecha digital entre zonas urbanas y rurales, analizando sus causas, manifestaciones y efectos en el acceso, uso y apropiación de tecnologías. Se articula con el programa de Ingeniería de Sistemas al promover el diseño de soluciones tecnológicas inclusivas, sostenibles y contextualizadas, que contribuyan a la equidad educativa y al desarrollo territorial de la región.",
+  "reaGeneral": {
+    "verbo": "Contribuir",
+    "descripcion": "a la comprensión y solución de brechas digitales mediante el análisis crítico, el diseño de soluciones y la valoración de su impacto social."
+  },
+  "rea": [
+    {
+      "codigo": "REA-01",
+      "verbo": "Analiza",
+      "descripcion": "las brechas digitales en contextos urbanos y rurales, identificando sus causas y actores.",
+      "porcentaje": 40,
+      "orden": 1
+    },
+    {
+      "codigo": "REA-02",
+      "verbo": "Diseña",
+      "descripcion": "propuestas de solución tecnológica pertinentes, con enfoque colaborativo e inclusivo.",
+      "porcentaje": 25,
+      "orden": 2
+    },
+    {
+      "codigo": "REA-03",
+      "verbo": "Implementa",
+      "descripcion": "soluciones que aborden la brecha digital, aplicando criterios de viabilidad, usabilidad y sostenibilidad.",
+      "porcentaje": 20,
+      "orden": 3
+    },
+    {
+      "codigo": "REA-04",
+      "verbo": "Valora",
+      "descripcion": "los resultados e impacto de las soluciones en la reducción de la brecha digital, argumentando su aporte social.",
+      "porcentaje": 15,
+      "orden": 4
+    }
+  ],
+  "fasesMca": {},
+  "problemas": [],
+  "experiencias": [],
+  "actividades": [],
+  "recursos": [],
+  "accionesFormativas": [],
+  "valorPrueba": true,
+  "fuenteDatos": "M02 y M04 (datos de ejemplo de HU-18 a HU-20)"
+}

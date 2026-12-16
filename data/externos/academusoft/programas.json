@@ -1,0 +1,58 @@
+[
+  {
+    "id": "prog-sis",
+    "idOrigen": "PRG-SIS",
+    "fuente": "Academusoft",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Ingeniería de Sistemas",
+    "facultad": "fac-ing",
+    "nivel": "PREGRADO",
+    "modalidadPrograma": "Híbrida (Presencial - Virtual)",
+    "valorPrueba": true
+  },
+  {
+    "id": "prog-ind",
+    "idOrigen": "PRG-IND",
+    "fuente": "Academusoft",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Ingeniería Industrial",
+    "facultad": "fac-ing",
+    "nivel": "PREGRADO",
+    "modalidadPrograma": "Presencial",
+    "valorPrueba": true
+  },
+  {
+    "id": "prog-lic-cs",
+    "idOrigen": "PRG-LIC-CS",
+    "fuente": "Academusoft",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Licenciatura en Ciencias Sociales",
+    "facultad": "fac-edu",
+    "nivel": "PREGRADO",
+    "modalidadPrograma": "Presencial",
+    "valorPrueba": true
+  },
+  {
+    "id": "prog-esp-dat",
+    "idOrigen": "PRG-ESP-DAT",
+    "fuente": "Academusoft",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Especialización en Analítica de Datos",
+    "facultad": "fac-pos",
+    "nivel": "POSGRADO",
+    "modalidadPrograma": "Virtual",
+    "valorPrueba": true
+  }
+]

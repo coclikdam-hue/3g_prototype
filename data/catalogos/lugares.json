@@ -1,0 +1,11 @@
+{
+  "_fuente": "E2 RF-CADIP-012 (HU-28). [DOCUMENTADO]",
+  "grupos": [
+    {"id": "UNIVERSIDAD", "nombre": "Universidad", "opciones": ["Aula", "Laboratorio", "Auditorio", "Espacio deportivo", "Centro de cómputo", "Unidad agroambiental"]},
+    {"id": "EXPERIENCIA_FORMATIVA", "nombre": "Experiencia formativa", "opciones": ["Dentro de Cundinamarca", "Fuera de Cundinamarca"]},
+    {"id": "ENTORNO_DIGITAL", "nombre": "Entorno digital", "opciones": ["Microsoft Teams", "Plataforma educativa"]}
+  ],
+  "combinacionesProhibidas": [
+    {"id": "univ-exp", "grupos": ["UNIVERSIDAD", "EXPERIENCIA_FORMATIVA"], "mensaje": "No se permite combinar Universidad con Experiencia formativa", "fuente": "E2 RF-CADIP-012"}
+  ]
+}

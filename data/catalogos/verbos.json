@@ -1,0 +1,62 @@
+[
+  {
+    "id": "vrb-01",
+    "idOrigen": null,
+    "fuente": "M04 (catálogo oficial pendiente, Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "verbo": "Analiza",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE"
+  },
+  {
+    "id": "vrb-02",
+    "idOrigen": null,
+    "fuente": "M04 (catálogo oficial pendiente, Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "verbo": "Diseña",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE"
+  },
+  {
+    "id": "vrb-03",
+    "idOrigen": null,
+    "fuente": "M04 (catálogo oficial pendiente, Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "verbo": "Implementa",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE"
+  },
+  {
+    "id": "vrb-04",
+    "idOrigen": null,
+    "fuente": "M04 (catálogo oficial pendiente, Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "verbo": "Valora",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE"
+  },
+  {
+    "id": "vrb-05",
+    "idOrigen": null,
+    "fuente": "M04 (catálogo oficial pendiente, Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "verbo": "Contribuir",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE"
+  }
+]

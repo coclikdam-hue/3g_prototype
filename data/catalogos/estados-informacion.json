@@ -1,0 +1,8 @@
+[
+  {"id": "DOCUMENTADO", "etiqueta": "Documentado", "descripcion": "Explícitamente respaldado por una fuente."},
+  {"id": "PROPUESTA_TECNICA", "etiqueta": "Propuesta técnica", "descripcion": "Diseño derivado del análisis para construir el prototipo; no es una decisión aprobada."},
+  {"id": "INFORMACION_FALTANTE", "etiqueta": "Información faltante", "descripcion": "No puede determinarse con la documentación disponible."},
+  {"id": "REQUIERE_VALIDACION", "etiqueta": "Requiere validación", "descripcion": "Existe información, pero necesita confirmación académica, funcional, técnica o institucional."},
+  {"id": "CONTRADICCION_DOCUMENTAL", "etiqueta": "Contradicción documental", "descripcion": "Información incompatible entre fuentes, o entre un mockup y la documentación."},
+  {"id": "SIMULADO", "etiqueta": "Dato simulado", "descripcion": "Dato de prueba que reemplaza a un sistema externo cuya interfaz no está documentada (Q-5.1-01)."}
+]

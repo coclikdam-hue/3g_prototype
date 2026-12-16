@@ -1,0 +1,24 @@
+[
+  {
+    "id": "prov-01",
+    "idOrigen": "CGCA-PRV-01",
+    "fuente": "CGCA",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Proveedor de prueba 1",
+    "valorPrueba": true
+  },
+  {
+    "id": "prov-02",
+    "idOrigen": "CGCA-PRV-02",
+    "fuente": "CGCA",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Proveedor de prueba 2",
+    "valorPrueba": true
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "bit-0001",
+    "idOrigen": null,
+    "fuente": "CMA",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "per-002",
+    "pad": "pad-0018",
+    "estadoAnterior": null,
+    "estadoNuevo": "EN_EDICION",
+    "perfil": "AdministradorGeneral",
+    "persona": "per-002",
+    "fecha": "2025-11-10T11:02:00",
+    "comentario": "Registro del PAD (CADI T_B05)"
+  },
+  {
+    "id": "bit-0002",
+    "idOrigen": null,
+    "fuente": "CMA",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-20T09:00:00",
+    "fechaActualizacion": "2025-11-20T09:00:00",
+    "usuarioActualizacion": "per-002",
+    "pad": "pad-0024",
+    "estadoAnterior": null,
+    "estadoNuevo": "EN_EDICION",
+    "perfil": "AdministradorGeneral",
+    "persona": "per-002",
+    "fecha": "2025-11-20T09:00:00",
+    "comentario": "Registro del PAD (CADI T_B05)"
+  }
+]

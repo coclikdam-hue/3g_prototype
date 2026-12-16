@@ -1,0 +1,35 @@
+[
+  {
+    "id": "fac-ing",
+    "idOrigen": "FAC-ING",
+    "fuente": "Academusoft",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Facultad de Ingeniería",
+    "valorPrueba": true
+  },
+  {
+    "id": "fac-edu",
+    "idOrigen": "FAC-EDU",
+    "fuente": "Academusoft",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Facultad de Educación",
+    "valorPrueba": true
+  },
+  {
+    "id": "fac-pos",
+    "idOrigen": "FAC-POS",
+    "fuente": "Academusoft",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Instituto de Posgrados",
+    "valorPrueba": true
+  }
+]

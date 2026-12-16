@@ -1,0 +1,41 @@
+[
+  {
+    "id": "rec-01",
+    "idOrigen": "CGCA-REC-001",
+    "fuente": "CGCA",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "titulo": "Recurso bibliográfico de prueba A",
+    "tipo": "Libro electrónico",
+    "proveedor": "prov-01",
+    "valorPrueba": true
+  },
+  {
+    "id": "rec-02",
+    "idOrigen": "CGCA-REC-002",
+    "fuente": "CGCA",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "titulo": "Recurso bibliográfico de prueba B",
+    "tipo": "Artículo",
+    "proveedor": "prov-01",
+    "valorPrueba": true
+  },
+  {
+    "id": "rec-03",
+    "idOrigen": "CGCA-REC-003",
+    "fuente": "CGCA",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "titulo": "Recurso de prueba C",
+    "tipo": "Base de datos",
+    "proveedor": "prov-02",
+    "valorPrueba": true
+  }
+]

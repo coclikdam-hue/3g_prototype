@@ -1,0 +1,6 @@
+[
+  {"id": "nivel-1", "nivel": 1, "semestres": [1, 2], "fuente": "E2 RF-CADIP-008", "estadoInfo": "DOCUMENTADO"},
+  {"id": "nivel-2", "nivel": 2, "semestres": [3], "fuente": "E2 RF-CADIP-008", "estadoInfo": "DOCUMENTADO"},
+  {"id": "nivel-3", "nivel": 3, "semestres": [4, 5], "fuente": "E2 RF-CADIP-008", "estadoInfo": "DOCUMENTADO"},
+  {"id": "nivel-4", "nivel": 4, "semestres": [6, 7, 8, 9], "fuente": "E2 RF-CADIP-008", "estadoInfo": "DOCUMENTADO", "nota": "Semestre 10 o superior sin nivel documentado (Q-HU-04)."}
+]

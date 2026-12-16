@@ -1,0 +1,9 @@
+[
+  {"id": "inicio", "texto": "Inicio", "ruta": "#/inicio", "icono": "casa", "correspondenciaE2": "Inicio"},
+  {"id": "campos", "texto": "Mis campos", "ruta": "#/campos", "icono": "capas", "correspondenciaE2": "Gestión / Responsable de Campos y bandejas de revisión", "incremento": 2},
+  {"id": "planeacion", "texto": "Planeación", "ruta": "#/planeacion", "icono": "calendario", "correspondenciaE2": "Planes de Aprendizaje PAD", "incremento": 1},
+  {"id": "recursos", "texto": "Recursos", "ruta": "#/recursos", "icono": "libro", "correspondenciaE2": "Administrador Recursos (proveedores)", "incremento": 8},
+  {"id": "analitica", "texto": "Analítica", "ruta": "#/analitica", "icono": "barras", "correspondenciaE2": "Módulo de Analítica (reportes y tablero)", "incremento": 8},
+  {"id": "credenciales", "texto": "Credenciales", "ruta": "#/credenciales", "icono": "insignia", "correspondenciaE2": "Microcredenciales e insignias digitales del CAC", "incremento": 7},
+  {"id": "administracion", "texto": "Administración", "ruta": "#/administracion", "icono": "engranaje", "correspondenciaE2": "Administrador (Programa, Administrador General, Decano, Coordinador, Director y Coordinador Posgrado, CAI, CAC), Parametrizar CAI y Revisión", "incremento": 1}
+]

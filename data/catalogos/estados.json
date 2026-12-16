@@ -1,0 +1,337 @@
+{
+  "_fuente": "Historias de Usuario CMA 3.0, sección 2.5. Catálogo CMA 2.0 (E2 RF-AG-009); estados exclusivos de 1.9 inactivos (E1 RF-AG-012). [CONTRADICCIÓN DOCUMENTAL] F-C-01",
+  "estados": [
+    {
+      "id": "EN_EDICION",
+      "codigo": "EN_EDICION",
+      "nombre": "En edición",
+      "editable": true,
+      "activo": true,
+      "color": "verde-claro",
+      "cma19": true,
+      "cma20": true,
+      "fuente": "E1 RF-AG-012; E2 RF-AG-009",
+      "estadoInfo": "DOCUMENTADO"
+    },
+    {
+      "id": "EN_REVISION",
+      "codigo": "EN_REVISION",
+      "nombre": "En revisión",
+      "editable": false,
+      "activo": true,
+      "color": "lila",
+      "cma19": true,
+      "cma20": true,
+      "fuente": "E1 RF-AG-012; E2 RF-AG-009; E7 47:53",
+      "estadoInfo": "DOCUMENTADO"
+    },
+    {
+      "id": "OBSERVADO",
+      "codigo": "OBSERVADO",
+      "nombre": "Observado",
+      "editable": true,
+      "activo": true,
+      "color": "ambar",
+      "cma19": "En observación",
+      "cma20": true,
+      "fuente": "E2 RF-AG-009; E7 47:27–48:08; F-C-01",
+      "estadoInfo": "DOCUMENTADO"
+    },
+    {
+      "id": "EN_REVISION_OBS",
+      "codigo": "EN_REVISION_OBS",
+      "nombre": "En revisión (observado)",
+      "editable": false,
+      "activo": true,
+      "color": "lila",
+      "cma19": true,
+      "cma20": true,
+      "fuente": "E1 RF-AG-012; E2 RF-AG-009; E7 48:34",
+      "estadoInfo": "DOCUMENTADO"
+    },
+    {
+      "id": "APROBADO",
+      "codigo": "APROBADO",
+      "nombre": "Aprobado",
+      "editable": false,
+      "activo": true,
+      "color": "verde",
+      "cma19": true,
+      "cma20": "Solo en RF-CMA-TAB-006",
+      "fuente": "E1 RF-AG-012; E2 RF-CMA-TAB-006",
+      "estadoInfo": "REQUIERE_VALIDACION",
+      "nota": "Aprobación genérica (CAI). Estado de aprobación del CAI por definir (F-Q-19)."
+    },
+    {
+      "id": "APROBADO_FACULTAD",
+      "codigo": "APROBADO_FACULTAD",
+      "nombre": "Aprobado–Facultad",
+      "editable": false,
+      "activo": true,
+      "color": "verde",
+      "cma19": false,
+      "cma20": true,
+      "fuente": "E2 RF-AG-009",
+      "estadoInfo": "DOCUMENTADO"
+    },
+    {
+      "id": "APROBADO_EFAD",
+      "codigo": "APROBADO_EFAD",
+      "nombre": "Aprobado EFAD",
+      "editable": false,
+      "activo": true,
+      "color": "verde",
+      "cma19": false,
+      "cma20": true,
+      "fuente": "E2 RF-AG-009; E5 00:13:37",
+      "estadoInfo": "DOCUMENTADO"
+    },
+    {
+      "id": "APROBADO_VIRTUALIZADO",
+      "codigo": "APROBADO_VIRTUALIZADO",
+      "nombre": "Aprobado–Virtualizado",
+      "editable": false,
+      "activo": true,
+      "color": "verde-oscuro",
+      "cma19": true,
+      "cma20": true,
+      "fuente": "E1 RF-AG-012; E2 RF-AG-009; E5 00:13:09",
+      "estadoInfo": "DOCUMENTADO"
+    },
+    {
+      "id": "ANULADO",
+      "codigo": "ANULADO",
+      "nombre": "Anulado",
+      "editable": false,
+      "activo": false,
+      "color": "gris",
+      "cma19": true,
+      "cma20": false,
+      "fuente": "E1 RF-AG-012; F-C-01",
+      "estadoInfo": "INFORMACION_FALTANTE",
+      "nota": "Sin transiciones documentadas; no se simula (F-Q-02)."
+    },
+    {
+      "id": "NUEVA_VERSION",
+      "codigo": "NUEVA_VERSION",
+      "nombre": "Nueva versión",
+      "editable": false,
+      "activo": false,
+      "color": "gris",
+      "cma19": true,
+      "cma20": false,
+      "fuente": "E1 RF-AG-012; F-C-01",
+      "estadoInfo": "INFORMACION_FALTANTE",
+      "nota": "Sin transiciones documentadas; no se simula (F-Q-02)."
+    },
+    {
+      "id": "RECHAZADO",
+      "codigo": "RECHAZADO",
+      "nombre": "Rechazado",
+      "editable": false,
+      "activo": false,
+      "color": "gris",
+      "cma19": true,
+      "cma20": false,
+      "fuente": "E1 RF-AG-012; F-C-01",
+      "estadoInfo": "INFORMACION_FALTANTE",
+      "nota": "Sin transiciones documentadas; no se simula (F-Q-02)."
+    }
+  ],
+  "transiciones": [
+    {
+      "id": "t-registrar",
+      "de": [
+        null
+      ],
+      "a": "EN_EDICION",
+      "accion": "registrar",
+      "nombre": "Registrar PAD",
+      "tareas": "CADI T_B05; CAI T_B06",
+      "topico": "cma.pad.registrar",
+      "aplicaA": [
+        "CADI",
+        "CAI"
+      ],
+      "grupos": [
+        "AdministradorGeneral",
+        "AdministradorDecano",
+        "CoordinadorPrograma",
+        "AdministradorDirectorPosgrado",
+        "CoordinadorPosgrado",
+        "AdministradorCAI"
+      ],
+      "estadoInfo": "REQUIERE_VALIDACION",
+      "nota": "Lo ejecuta el sistema al terminar la creación (T_B05); los perfiles de HU-13 lo disparan, incluidos los coordinadores, que no cambian estados manualmente (reglas 3 y 5). Automático por validar (F-Q-06).",
+      "ejecuta": "Sistema"
+    },
+    {
+      "id": "t-finalizar",
+      "de": [
+        "EN_EDICION"
+      ],
+      "a": "EN_REVISION",
+      "accion": "finalizar",
+      "nombre": "Finalizar planeación",
+      "tareas": "CADI T_D01; CAI T_D01",
+      "topico": "cma.estado.en-revision",
+      "aplicaA": [
+        "CADI",
+        "CAI"
+      ],
+      "grupos": [
+        "GestorConocimiento",
+        "ResponsableCAI"
+      ],
+      "ejecuta": "Sistema",
+      "estadoInfo": "REQUIERE_VALIDACION",
+      "nota": "Documentado en 1.9; paso automático por validar (F-Q-03)."
+    },
+    {
+      "id": "t-observar",
+      "de": [
+        "EN_REVISION",
+        "EN_REVISION_OBS"
+      ],
+      "a": "OBSERVADO",
+      "accion": "observar",
+      "nombre": "Registrar observaciones",
+      "tareas": "CADI T_D04–T_D05; CAI T_D03–T_D04",
+      "topico": "cma.estado.observado",
+      "aplicaA": [
+        "CADI",
+        "CAI"
+      ],
+      "grupos": [
+        "RevisorFacultad",
+        "RevisorPosgrados",
+        "RevisorEFAD",
+        "AdministradorCAI",
+        "RevisorGeneral"
+      ],
+      "estadoInfo": "CONTRADICCION_DOCUMENTAL",
+      "nota": "Permisos del coordinador en contradicción (F-C-03, F-Q-04). Observar desde «En revisión (observado)» es propuesta técnica."
+    },
+    {
+      "id": "t-reenviar",
+      "de": [
+        "OBSERVADO"
+      ],
+      "a": "EN_REVISION_OBS",
+      "accion": "reenviar",
+      "nombre": "Ajustar y volver a finalizar",
+      "tareas": "CADI T_D06",
+      "topico": "cma.estado.en-revision",
+      "aplicaA": [
+        "CADI",
+        "CAI"
+      ],
+      "grupos": [
+        "GestorConocimiento",
+        "ResponsableCAI"
+      ],
+      "estadoInfo": "DOCUMENTADO",
+      "nota": "E7 48:34"
+    },
+    {
+      "id": "t-aprobar-facultad",
+      "de": [
+        "EN_REVISION",
+        "EN_REVISION_OBS"
+      ],
+      "a": "APROBADO_FACULTAD",
+      "accion": "aprobarFacultad",
+      "nombre": "Aprobar nivel Facultad",
+      "tareas": "CADI T_D07 (Pregrado)",
+      "topico": "cma.estado.aprobado-facultad",
+      "aplicaA": [
+        "CADI"
+      ],
+      "soloTipo": [
+        "CADI_PREGRADO"
+      ],
+      "grupos": [
+        "RevisorFacultad"
+      ],
+      "estadoInfo": "DOCUMENTADO"
+    },
+    {
+      "id": "t-aprobar-efad",
+      "de": [
+        "APROBADO_FACULTAD"
+      ],
+      "a": "APROBADO_EFAD",
+      "accion": "aprobarEfad",
+      "nombre": "Aprobar estructura EFAD",
+      "tareas": "CADI T_D09",
+      "topico": "cma.estado.aprobado-efad",
+      "aplicaA": [
+        "CADI"
+      ],
+      "grupos": [
+        "RevisorEFAD"
+      ],
+      "estadoInfo": "PROPUESTA_TECNICA",
+      "nota": "Orden Facultad → EFAD propuesto (F-Q-01). La aprobación del nivel Posgrados no tiene estado documentado (F-Q-16) y no se simula."
+    },
+    {
+      "id": "t-virtualizar",
+      "de": [
+        "APROBADO_EFAD"
+      ],
+      "a": "APROBADO_VIRTUALIZADO",
+      "accion": "virtualizar",
+      "nombre": "Registrar ID Moodle",
+      "tareas": "CADI T_E03–T_E04",
+      "topico": "cma.estado.aprobado-virtualizado",
+      "aplicaA": [
+        "CADI"
+      ],
+      "grupos": [
+        "Virtualidad"
+      ],
+      "estadoInfo": "REQUIERE_VALIDACION",
+      "nota": "Estado documentado; disparador por validar (F-Q-07)."
+    },
+    {
+      "id": "t-aprobar-cai",
+      "de": [
+        "EN_REVISION",
+        "EN_REVISION_OBS"
+      ],
+      "a": "APROBADO",
+      "accion": "aprobarCai",
+      "nombre": "Aprobar CAI",
+      "tareas": "CAI T_D06",
+      "topico": "cma.estado.aprobado",
+      "aplicaA": [
+        "CAI"
+      ],
+      "grupos": [
+        "AdministradorCAI",
+        "RevisorGeneral"
+      ],
+      "estadoInfo": "INFORMACION_FALTANTE",
+      "nota": "Estado de aprobación del CAI por definir (F-Q-19)."
+    },
+    {
+      "id": "t-virtualizar-cai",
+      "de": [
+        "APROBADO"
+      ],
+      "a": "APROBADO_VIRTUALIZADO",
+      "accion": "virtualizarCai",
+      "nombre": "Virtualizar CAI",
+      "tareas": "CAI T_E01–T_E03",
+      "topico": "cma.estado.aprobado-virtualizado",
+      "aplicaA": [
+        "CAI"
+      ],
+      "grupos": [
+        "Virtualidad"
+      ],
+      "estadoInfo": "REQUIERE_VALIDACION",
+      "nota": "Virtualización del CAI por validar (F-Q-20)."
+    }
+  ]
+}

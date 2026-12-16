@@ -1,0 +1,15 @@
+[
+  {
+    "id": "mdl-001",
+    "idOrigen": "PRUEBA-10018",
+    "fuente": "Moodle",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "instancia": "Pregrado",
+    "idCursoMoodle": "PRUEBA-10018",
+    "nombreCurso": "Curso de prueba",
+    "valorPrueba": true
+  }
+]

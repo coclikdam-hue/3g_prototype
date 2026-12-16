@@ -1,0 +1,17 @@
+[
+  {
+    "id": "not-0001",
+    "idOrigen": null,
+    "fuente": "CMA",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "para": "per-001",
+    "tipo": "ASIGNACION_PAD",
+    "pad": "pad-0018",
+    "mensaje": "Se le asignó el PAD Brecha digital entre zonas urbanas y rurales para su planeación",
+    "fecha": "2025-11-10T11:02:00",
+    "leida": false
+  }
+]
