@@ -1,0 +1,35 @@
+{
+  "_fuente": "HU-77 [PROPUESTA TÉCNICA]. Tareas y fases tomadas de los BPMN CADI_CMA30, CAI_CMA30 y CAC_CMA30 (data/bpmn). La siguiente tarea se calcula con el estado del campo; los pasos «inicio» se marcan a mano.",
+  "fases": {
+    "CADI": [
+      {"id": "A", "nombre": "Entrada y parametrización"}, {"id": "B", "nombre": "Creación del PAD y asignación del líder"},
+      {"id": "C", "nombre": "Planeación del CADI"}, {"id": "D", "nombre": "Revisión y aprobación"}, {"id": "E", "nombre": "Virtualización y salida a Moodle"}],
+    "CAI": [
+      {"id": "A", "nombre": "Entrada y parametrización"}, {"id": "B", "nombre": "Creación del PAD, responsable y competencias"},
+      {"id": "C", "nombre": "Planeación del CAI por momentos"}, {"id": "D", "nombre": "Revisión y aprobación"}, {"id": "E", "nombre": "Virtualización y salida a Moodle"}],
+    "CAC": [
+      {"id": "A", "nombre": "Entrada y parametrización"}, {"id": "B", "nombre": "Este es tu CAC"}, {"id": "C", "nombre": "Estructura: momentos, experiencias y actividades"},
+      {"id": "D", "nombre": "Articulación"}, {"id": "E", "nombre": "Microcredenciales e insignias digitales (solicitud)"}, {"id": "F", "nombre": "Finalización, ejecución y generación del reconocimiento"}]
+  },
+  "escenarios": [
+    {"id": "cadi-desde-cero", "nombre": "CADI desde cero", "flujo": "CADI", "escenario": "recorrido-cadi", "pad": "pad-0018",
+     "descripcion": "Parametriza un PAD semilla y registra un PAD nuevo (fases A y B); luego recorre la planeación, la revisión y la virtualización con «Brecha digital entre zonas urbanas y rurales».",
+     "inicio": [
+       {"fase": "A", "tareas": "T_A01–T_A08", "nombre": "Seleccionar modalidad, PAD semilla y asociaciones; guardar la parametrización", "perfil": "AdministradorCADI", "ruta": "#/administracion/parametrizacion-cadi/nueva"},
+       {"fase": "B", "tareas": "T_B01–T_B06", "nombre": "Diligenciar los datos del PAD, asignar el líder y registrar «En edición»", "perfil": "AdministradorGeneral", "ruta": "#/planeacion/nuevo"}]},
+    {"id": "cadi-incompleto", "nombre": "CADI incompleto", "flujo": "CADI", "escenario": "cadi-incompleto", "pad": "pad-0018",
+     "descripcion": "REA que suman 90 % y una etapa sin actividad: al finalizar se muestran los apartados pendientes (T_C24, T_C25)."},
+    {"id": "cadi-en-revision", "nombre": "CADI en revisión", "flujo": "CADI", "escenario": "cadi-en-revision", "pad": "pad-0018",
+     "descripcion": "Planeación completa en «En revisión», lista para que el Revisor Facultad observe o apruebe."},
+    {"id": "cadi-observado", "nombre": "CADI con observaciones", "flujo": "CADI", "escenario": "cadi-observado", "pad": "pad-0018",
+     "descripcion": "Devuelto con dos observaciones; el profesor ajusta y reenvía (T_D06)."},
+    {"id": "cai-ruta", "nombre": "CAI Ruta", "flujo": "CAI", "escenario": "cai-ruta-listo", "pad": "pad-cai-001",
+     "descripcion": "Ruta de Aprendizaje con Diagnóstico, Nivelatorio y un momento adicional; faltan las acciones antes de finalizar."},
+    {"id": "cai-generico", "nombre": "CAI Genérico", "flujo": "CAI", "escenario": "cai-generico-en-revision", "pad": "pad-cai-002",
+     "descripcion": "Genérico completo en revisión, listo para aprobar y virtualizar."},
+    {"id": "cac-completo", "nombre": "CAC completo", "flujo": "CAC", "escenario": "cac-listo", "pad": "pad-cac-001",
+     "descripcion": "Cuatro etapas completas y solicitudes con Vo. Bo.: finalizar, publicar y generar reconocimientos."},
+    {"id": "cac-recorrido", "nombre": "CAC desde la planeación", "flujo": "CAC", "escenario": "recorrido-cac", "pad": "pad-cac-001",
+     "descripcion": "Etapa 1 completa y una experiencia por completar; recorre estructura, articulación, solicitudes y Vo. Bo."}
+  ]
+}

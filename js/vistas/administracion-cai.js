@@ -249,18 +249,20 @@ function validarYContinuar(form, cont, oficinas, pars) {
 
 /** HU-49: ¿requiere competencias o capacidades? → catálogo y nivel de desempeño → registrar y notificar. */
 async function modalCompetencias(cont) {
-  const catalogo = await repo.listar('competenciasCai');
   const p = f.pad;
+  // HU-75: solo se ofrecen las activas; una inactiva ya asignada se conserva.
+  const asignadas = new Set((p.competencias || []).map((c) => c.competencia));
+  const catalogo = (await repo.listar('competenciasCai')).filter((c) => c.estado !== 'INACTIVO' || asignadas.has(c.id));
   let requiere = p.requiereCompetencias ?? null;
   const sel = new Map((p.competencias || []).map((c) => [c.competencia, c.nivel]));
   const cuerpo = () => `
-    <p class="subtitulo">Las competencias y capacidades provienen de la cartilla Saber Pro y las parametriza el administrador ${ui.marca('DOCUMENTADO', 'E7 58:27; E2 RF-CAI-ADM-011; RF-PC-001 a 006')}. Catálogo de prueba ${ui.marca('INFORMACION_FALTANTE', 'Catálogo de HU-75 (Incremento 8); valores de prueba')}</p>
+    <p class="subtitulo">Las competencias y capacidades provienen de la cartilla Saber Pro y las parametriza el administrador ${ui.marca('DOCUMENTADO', 'E7 58:27; E2 RF-CAI-ADM-011; RF-PC-001 a 006')}. Catálogo de prueba ${ui.marca('INFORMACION_FALTANTE', 'Catálogo administrado en Administración › Competencias y niveles (HU-75); valores de prueba')}</p>
     <fieldset class="campo" style="border:0;padding:0"><legend>¿Requiere competencias o capacidades?<span class="obligatorio"></span> <span class="mono texto-3" style="font-size:12px">T_B04 · G_B04</span></legend>
       <div class="fila" style="gap:18px"><label class="check"><input type="radio" name="requiere" value="si" ${requiere === true ? 'checked' : ''}><span>Sí</span></label>
       <label class="check"><input type="radio" name="requiere" value="no" ${requiere === false ? 'checked' : ''}><span>No</span></label></div></fieldset>
     ${requiere ? `<div class="tabla-contenedor"><table class="tabla"><thead><tr><th></th><th>Competencia o capacidad</th><th>Tipo</th><th>Nivel de desempeño</th></tr></thead><tbody>
       ${catalogo.map((c) => `<tr><td><input type="checkbox" data-comp="${esc(c.id)}" ${sel.has(c.id) ? 'checked' : ''} aria-label="Asignar ${esc(c.nombre)}"></td><td><b>${esc(c.nombre)}</b></td><td>${ui.chip(c.tipo === 'CAPACIDAD' ? 'Capacidad' : 'Competencia', c.tipo === 'CAPACIDAD' ? 'azul' : 'verde-claro')}</td>
-        <td><select class="control" data-nivel="${esc(c.id)}" style="min-width:180px" ${sel.has(c.id) ? '' : 'disabled'}><option value="">Seleccione…</option>${c.niveles.map((n) => `<option value="${n.nivel}" ${+sel.get(c.id) === n.nivel ? 'selected' : ''}>Nivel ${n.nivel} · ${esc(n.descriptor)}</option>`).join('')}</select></td></tr>`).join('')}
+        <td>${(c.niveles || []).length ? `<select class="control" data-nivel="${esc(c.id)}" style="min-width:180px" ${sel.has(c.id) ? '' : 'disabled'}><option value="">Seleccione…</option>${c.niveles.map((n) => `<option value="${n.nivel}" ${+sel.get(c.id) === n.nivel ? 'selected' : ''}>Nivel ${n.nivel} · ${esc(n.descriptor)}</option>`).join('')}</select>` : `<input type="hidden" data-nivel="${esc(c.id)}" value="0"><span class="texto-3">No requiere niveles</span>`}</td></tr>`).join('')}
       </tbody></table></div><p class="subtitulo" style="margin-top:6px">T_B05 · Seleccione al menos una y su nivel de desempeño.</p>` : ''}
     <div id="pend-comp"></div>
     <p class="subtitulo" style="margin-top:10px">Al registrar, el CAI queda «En edición» y se notifica ${p.tipoCAI === 'RUTA' ? `al correo del líder (${esc(p.correoResponsable)})` : `al correo del área (${esc(p.correoArea)})`} y en la campana del responsable ${ui.marca('REQUIERE_VALIDACION', 'Estado inicial automático y canal de notificación por validar (F-Q-06)')}</p>`;
@@ -280,7 +282,7 @@ async function modalCompetencias(cont) {
     const pend = [];
     if (requiere == null) pend.push('Indique si el CAI requiere competencias o capacidades.');
     if (requiere && !sel.size) pend.push('Seleccione al menos una competencia o capacidad.');
-    if (requiere && [...sel.values()].some((n) => !n)) pend.push('Indique el nivel de desempeño de cada competencia o capacidad.');
+    if (requiere && [...sel.values()].some((n) => n === '' || n === undefined)) pend.push('Indique el nivel de desempeño de cada competencia o capacidad.');
     if (pend.length) { zona.querySelector('#pend-comp').innerHTML = ui.aviso(pend.map(esc).join('<br>'), 'rojo', 'alerta'); return; }
     p.requiereCompetencias = requiere;
     p.competencias = requiere ? [...sel].map(([competencia, nivel]) => ({ competencia, nivel: Number(nivel) })) : [];

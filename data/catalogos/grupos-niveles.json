@@ -1,0 +1,36 @@
+[
+  {
+    "id": "gnd-01",
+    "fuente": "E2 RF-PC-006",
+    "idOrigen": null,
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Niveles de desempeño CAI (prueba)",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE",
+    "niveles": [
+      {
+        "nivel": 1,
+        "nombre": "Nivel 1",
+        "descriptor": "Descriptor de prueba del nivel 1"
+      },
+      {
+        "nivel": 2,
+        "nombre": "Nivel 2",
+        "descriptor": "Descriptor de prueba del nivel 2"
+      },
+      {
+        "nivel": 3,
+        "nombre": "Nivel 3",
+        "descriptor": "Descriptor de prueba del nivel 3"
+      },
+      {
+        "nivel": 4,
+        "nombre": "Nivel 4",
+        "descriptor": "Descriptor de prueba del nivel 4"
+      }
+    ]
+  }
+]

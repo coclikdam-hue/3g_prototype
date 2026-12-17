@@ -1,0 +1,109 @@
+[
+  {
+    "id": "estado-edicion",
+    "fuente": "E2 RF-CMA-REP-002 (p. 14–15)",
+    "idOrigen": null,
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Estado, fecha y usuario de edición",
+    "descripcion": "Estado de los PAD, fechas de creación y actualización y usuario de la última edición.",
+    "variantes": [],
+    "estadoInfo": "DOCUMENTADO"
+  },
+  {
+    "id": "cgca-sin-enlace",
+    "fuente": "E2 RF-CMA-REP-003 (p. 14–15)",
+    "idOrigen": null,
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Recursos CGCA sin enlace directo",
+    "descripcion": "Recursos del CGCA y actividades que los usan sin un enlace directo disponible para consulta.",
+    "variantes": [],
+    "estadoInfo": "DOCUMENTADO"
+  },
+  {
+    "id": "campos-vacios",
+    "fuente": "E2 RF-CMA-REP-004 (p. 14–15)",
+    "idOrigen": null,
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Campos obligatorios vacíos",
+    "descripcion": "PAD con campos obligatorios sin información, para revisión y seguimiento.",
+    "variantes": [],
+    "estadoInfo": "DOCUMENTADO"
+  },
+  {
+    "id": "historial-estados",
+    "fuente": "E2 RF-CMA-REP-005 (p. 14–15)",
+    "idOrigen": null,
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Historial de estados de los PAD",
+    "descripcion": "Cambios de estado, versiones y ediciones registradas por PAD y su evolución por periodo.",
+    "variantes": [],
+    "estadoInfo": "DOCUMENTADO"
+  },
+  {
+    "id": "sin-edicion",
+    "fuente": "E2 RF-CMA-REP-006 (p. 14–15)",
+    "idOrigen": null,
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Tiempo transcurrido sin edición",
+    "descripcion": "PAD que llevan un periodo configurable sin modificaciones.",
+    "variantes": [],
+    "estadoInfo": "DOCUMENTADO"
+  },
+  {
+    "id": "version-desactualizada",
+    "fuente": "E2 RF-CMA-REP-007 (p. 14–15)",
+    "idOrigen": null,
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Campos en versión desactualizada",
+    "descripcion": "Campos del PAD que difieren del PAD vigente en el Sistema Académico.",
+    "variantes": [],
+    "estadoInfo": "DOCUMENTADO"
+  },
+  {
+    "id": "lugares",
+    "fuente": "E2 RF-CMA-REP-008 (p. 14–15)",
+    "idOrigen": null,
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Lugares seleccionados",
+    "descripcion": "Lugares registrados en las actividades de problemas y experiencias de los Campos de Aprendizaje.",
+    "variantes": [
+      {
+        "id": "CADI_2025",
+        "nombre": "CADI 2025",
+        "anio": 2025
+      },
+      {
+        "id": "CADI_2026",
+        "nombre": "CADI 2026",
+        "anio": 2026
+      },
+      {
+        "id": "V20",
+        "nombre": "Versión 2.0 en adelante",
+        "anio": null
+      }
+    ],
+    "estadoInfo": "DOCUMENTADO"
+  }
+]

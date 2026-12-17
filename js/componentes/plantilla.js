@@ -138,6 +138,7 @@ function conectar() {
     const abierto = ancla.querySelector('.desplegable'); cerrarFlotantes(); if (abierto) return;
     ancla.insertAdjacentHTML('beforeend', `<div class="desplegable" role="menu">
       <h4>Herramientas del prototipo</h4>
+      <a class="desplegable__item" href="#/demostracion">${icono('play', 18)}<div>Guía de demostración<small>Escenarios, siguiente tarea del BPMN y pendientes de validación (HU-77)</small></div></a>
       <a class="desplegable__item" href="#/componentes">${icono('componentes', 18)}<div>Componentes de la línea gráfica<small>HU-05</small></div></a>
       <a class="desplegable__item" href="#/depuracion">${icono('consola', 18)}<div>Consola de depuración<small>Entidades, estados y sistemas simulados (HU-01, HU-06, HU-07)</small></div></a>
       ${repo.escenarios().map((e) => `<button class="desplegable__item" data-escenario="${esc(e.id)}">${icono('sincronizar', 18)}<div>Escenario: ${esc(e.nombre)}<small>${esc(e.descripcion)}</small></div></button>`).join('')}

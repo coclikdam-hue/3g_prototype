@@ -22,8 +22,8 @@ python -m http.server 8000      # o: npx http-server -p 8000
 | 4. CADI: acciones formativas y finalización | HU-36 a HU-39 | Aprobado |
 | 5. CADI: revisión, aprobación y virtualización (fases D y E) | HU-40 a HU-46 | Aprobado |
 | 6. CAI Ruta de Aprendizaje y Genérico | HU-47 a HU-59 | Aprobado |
-| 7. CAC: planeación, articulación y reconocimientos | HU-60 a HU-72 | Construido, en revisión |
-| 8 | HU-73 a HU-77 | Pendiente |
+| 7. CAC: planeación, articulación y reconocimientos | HU-60 a HU-72 | Aprobado |
+| 8. Transversal: analítica, recursos, competencias y demostración | HU-73 a HU-77 | Construido, en revisión |
 
 ## Estructura (sección 2.1)
 - `index.html` — SPA con menú lateral, encabezado y contenedor de vistas.
@@ -94,6 +94,15 @@ Los registros llevan `id`, `idOrigen`, `fuente`, `estado`, `fechaCreacion`, `fec
 - Escenarios nuevos: «CAC con las cuatro etapas completas» (`cac-listo`) y «Recorrido CAC desde el inicio» (`recorrido-cac`).
 - Reglas nuevas: `estado-finalizacion-cac`, `estado-publicacion-cac`, `plataforma-ejecucion-cac` (Moodle o APP CAC, por validar) y `finalizar-requiere-reconocimiento-cac`.
 
+## Rutas del incremento 8 (transversal)
+- `#/analitica` → catálogo de reportes con búsqueda (HU-73). `#/analitica/reporte/:id`: estado y usuario de edición, CGCA sin enlace, campos obligatorios vacíos, historial de estados (versiones, cambios y ediciones de la sesión, evolución por mes), tiempo sin edición (periodo configurable), campos en versión desactualizada y lugares seleccionados (variantes CADI 2025, CADI 2026 y 2.0). Todos exportan CSV.
+- `#/analitica/tablero` → panel institucional CADI (HU-74): filtros PAD o código, nivel, facultad y análisis específico; indicadores, panorama, cruce CADI × Moodle, comparativo por facultad ordenable, distribución de estados 1.9 y 2.0, hallazgo de CADI 1.9 sin PAD y detalle con CSV. `#/analitica/programa` → reporte por programa con tabla paginada, búsqueda y PDF (impresión del navegador).
+- `#/administracion/competencias` (Administrador de parametrización, HU-75): competencias y capacidades con filtros, crear, consultar, editar, activar o inactivar; el formulario pregunta si se requieren afirmaciones, evidencias y niveles. `/niveles`: grupos de niveles de desempeño y descriptores. El CAI solo ofrece las activas.
+- `#/recursos` (Administrador de recursos, HU-76): proveedores con crear, editar, actualizar archivo (carga simulada), descargar recursos (CSV), ver recursos, historial de cambios, historial de cargas e inactivar con confirmación. `#/recursos/:prov`: recursos con filtro de estado, búsqueda, selección múltiple y cambio de estado. `#/recursos/:prov/cargas`: ejecuciones con «Ver error». Los demás perfiles consultan en solo lectura.
+- `#/demostracion` (todos los perfiles; también en el lanzador y en Administración, HU-77): escenarios CADI desde cero, incompleto, en revisión, con observaciones, CAI Ruta, CAI Genérico, CAC completo y CAC desde la planeación; fase BPMN actual, siguiente tarea, perfil que la ejecuta, «Cambiar a ese perfil» y «Restablecer». `#/demostracion/pendientes`: elementos marcados por validar, faltantes, contradicciones y valores de prueba, de los datos y de las pantallas.
+- Datos nuevos: `externos/historico/cadi-1x.json` (CADI 1.0 y 1.9 de prueba), 12 PAD académicos de prueba, cursos Moodle con código de PAD, proveedores y recursos enriquecidos, `cma/cargas-recursos.json`, `cma/historial-recursos.json`, `catalogos/grupos-niveles.json`, `catalogos/reportes.json`, `catalogos/guia-demostracion.json` y el escenario «CADI con observaciones».
+- Reglas nuevas: `dias-sin-edicion` (30, por validar) y `cobertura-incluye-v20` (desactivada, por validar).
+
 ## Herramientas
 - `#/componentes` — galería de componentes (HU-05).
 - `#/depuracion` — entidades cargadas, motor de estados con permisos y bitácora, sistemas simulados y tópicos.
@@ -130,3 +139,9 @@ Los registros llevan `id`, `idOrigen`, `fuente`, `estado`, `fechaCreacion`, `fec
 - CAC: el solicitante del reconocimiento es el Líder (F-Q-28); Vo.Bo. Coordinador → Decano → Dirección de Interacción Social (F-Q-30); estados «Planeación finalizada» y «Publicado para ejecución» provisionales (F-Q-09).
 - CAC: la etapa 4 se cuenta completa con al menos una solicitud aprobada; una insignia por experiencia; lugar por sesión; el Decano de prueba pertenece a la Facultad de Ciencias Agropecuarias.
 - CAC: la interfaz queda en español con un distintivo del idioma; el contenido se registra en el idioma elegido.
+- Analítica: el universo de PAD es la unión de los PAD de Académico y los PAD CADI del CMA por código; la cobertura cuenta CADI 1.0 o 1.9 (la 2.0 se suma con la regla `cobertura-incluye-v20`). Los CADI 1.9 sin código académico se cuentan aparte y no entran en los porcentajes por facultad (E2 regla 4).
+- Analítica: «versión desactualizada» se interpreta como diferencia entre el PAD del CMA y el PAD vigente en Académico; las variantes CADI 2025 y 2026 filtran por el año de edición de la planeación; las ediciones se cuentan desde el inicio de la sesión. Las tres interpretaciones están por validar.
+- Gráficos del tablero: barras de una sola serie en un tono, con valor en texto; los conteos nunca son fijos (E2 regla 6).
+- Competencias: al usar un grupo de niveles, la competencia copia sus descriptores; editar el grupo actualiza las competencias que lo usan.
+- Recursos: «Tipo de ubicación» (URL o archivo) decide si aparece «Actualizar archivo»; la carga valida solo la extensión (.csv, .xls, .xlsx). La inclusión del módulo en el MVP sigue por validar (P7 7.2.2).
+- «Gestión de responsables de campos» (Responsable de Campos) no tiene historia en el plan y queda fuera del prototipo.

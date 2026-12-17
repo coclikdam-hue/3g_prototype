@@ -45,6 +45,10 @@ import * as cacPlan from './vistas/cac-planeacion.js';
 import * as cacActividad from './vistas/cac-actividad.js';
 import * as cacCierre from './vistas/cac-cierre.js';
 import * as credenciales from './vistas/credenciales.js';
+import * as analitica from './vistas/analitica.js';
+import * as competencias from './vistas/competencias.js';
+import * as recursos from './vistas/recursos.js';
+import * as demostracion from './vistas/demostracion.js';
 
 /** Las pantallas compartidas de /campos/:id se resuelven según el tipo de campo (CADI, CAI o CAC; incrementos 6 y 7). */
 const porTipo = (cadi, caiVista, cacVista = cadi) => async (c, p) => {
@@ -52,7 +56,7 @@ const porTipo = (cadi, caiVista, cacVista = cadi) => async (c, p) => {
   return (pad?.tipoCampo === 'CAI' ? caiVista : pad?.tipoCampo === 'CAC' ? cacVista : cadi)(c, p);
 };
 
-const MODULOS = ['recursos', 'analitica'];
+const MODULOS = [];
 const MENU = ['campos', 'planeacion', 'recursos', 'analitica', 'credenciales', 'administracion'];
 
 async function arrancar() {
@@ -116,6 +120,17 @@ async function arrancar() {
   enrutador.ruta('/planeacion/cai/:id/editar', (c, p) => administracionCai.editar(c, p), { titulo: 'Editar CAI' });
   enrutador.ruta('/planeacion/nuevo', (c) => padFormulario.crear(c), { titulo: 'Crear PAD' });
   enrutador.ruta('/planeacion/:id/editar', (c, p) => padFormulario.editar(c, p), { titulo: 'Editar PAD' });
+  enrutador.ruta('/analitica', (c) => analitica.catalogo(c), { titulo: 'Analítica' });
+  enrutador.ruta('/analitica/tablero', (c, p) => analitica.tablero(c, p), { titulo: 'Panel institucional CADI' });
+  enrutador.ruta('/analitica/programa', (c, p) => analitica.programa(c, p), { titulo: 'Reporte por programa' });
+  enrutador.ruta('/analitica/reporte/:id', (c, p) => analitica.reporte(c, p), { titulo: 'Reporte' });
+  enrutador.ruta('/administracion/competencias', (c) => competencias.listado(c), { titulo: 'Competencias y niveles' });
+  enrutador.ruta('/administracion/competencias/niveles', (c) => competencias.niveles(c), { titulo: 'Grupos de niveles de desempeño' });
+  enrutador.ruta('/recursos', (c) => recursos.proveedores(c), { titulo: 'Proveedores de recursos' });
+  enrutador.ruta('/recursos/:prov', (c, p) => recursos.recursos(c, p), { titulo: 'Recursos del proveedor' });
+  enrutador.ruta('/recursos/:prov/cargas', (c, p) => recursos.cargas(c, p), { titulo: 'Historial de cargas' });
+  enrutador.ruta('/demostracion', (c) => demostracion.panel(c), { titulo: 'Demostración' });
+  enrutador.ruta('/demostracion/pendientes', (c) => demostracion.pendientes(c), { titulo: 'Pendientes de validación' });
   enrutador.ruta('/componentes', (c) => componentes.render(c), { titulo: 'Componentes' });
   enrutador.ruta('/depuracion', (c) => depuracion.render(c), { titulo: 'Consola de depuración' });
 

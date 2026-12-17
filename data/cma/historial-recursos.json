@@ -1,0 +1,32 @@
+[
+  {
+    "id": "hprov-01",
+    "proveedor": "prov-01",
+    "fecha": "2025-11-10T08:00:00",
+    "persona": "per-021",
+    "accion": "Creación",
+    "detalle": "Registro inicial del proveedor (prueba).",
+    "fuente": "CMA",
+    "idOrigen": null,
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "valorPrueba": true
+  },
+  {
+    "id": "hprov-02",
+    "proveedor": "prov-03",
+    "fecha": "2025-11-18T09:00:00",
+    "persona": "per-021",
+    "accion": "Inactivación",
+    "detalle": "Proveedor inactivado; se conservan recursos y cargas (regla 2).",
+    "fuente": "CMA",
+    "idOrigen": null,
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "valorPrueba": true
+  }
+]

@@ -4,7 +4,7 @@
  * Al guardar se completan los metadatos mínimos de P7 7.2.1 (id, idOrigen, fuente, estado,
  * fechaCreacion, fechaActualizacion, usuarioActualizacion).
  */
-import { config } from '../config.js';
+import { config, almacen } from '../config.js';
 import * as adaptadorJson from './adaptador-json.js';
 import * as adaptadorApi from './adaptador-api.js';
 import { ahora } from '../nucleo/util.js';
@@ -34,6 +34,24 @@ function nuevoId(entidad) {
   return `${pref}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
 }
 
+/**
+ * Registro de ediciones de PAD y planeaciones para el reporte «Historial de estados» (E2 RF-CMA-REP-005,
+ * número de ediciones) [PROPUESTA TÉCNICA]. Se guarda junto con los datos de la sesión y se borra al restablecer.
+ */
+const ENTIDADES_EDICION = ['pads', 'planeaciones', 'planeacionesCac'];
+const CLAVE_EDICIONES = `${config.prefijoAlmacen}datos:_ediciones`;
+function registrarEdicion(entidad, r, accion) {
+  try {
+    const lista = JSON.parse(almacen.get(CLAVE_EDICIONES) || '[]');
+    lista.push({ entidad, id: r.id, pad: entidad === 'pads' ? r.id : r.pad, accion, fecha: r.fechaActualizacion, usuario: r.usuarioActualizacion });
+    almacen.set(CLAVE_EDICIONES, JSON.stringify(lista.slice(-1000)));
+  } catch { /* almacenamiento no disponible */ }
+}
+/** Ediciones registradas en la sesión de demostración. */
+export function ediciones() {
+  try { return JSON.parse(almacen.get(CLAVE_EDICIONES) || '[]'); } catch { return []; }
+}
+
 export async function guardar(entidad, registro) {
   const existe = registro.id ? await adaptador.obtener(entidad, registro.id) : null;
   const r = {
@@ -45,6 +63,7 @@ export async function guardar(entidad, registro) {
     usuarioActualizacion: usuarioActual(),
   };
   const guardado = await adaptador.guardar(entidad, r);
+  if (ENTIDADES_EDICION.includes(entidad)) registrarEdicion(entidad, guardado, existe ? 'actualizar' : 'crear');
   avisar(entidad, guardado, existe ? 'actualizar' : 'crear');
   return guardado;
 }

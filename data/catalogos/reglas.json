@@ -196,5 +196,21 @@
     "fuente": "HU-72 CA1; F-Q-09",
     "estadoInfo": "REQUIERE_VALIDACION",
     "descripcion": "La etapa 4 cuenta como completa con al menos una solicitud con los tres Vo. Bo."
+  },
+  {
+    "id": "dias-sin-edicion",
+    "valor": 30,
+    "valorPrueba": true,
+    "fuente": "E2 RF-CMA-REP-006",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "descripcion": "Días sin modificaciones a partir de los cuales un PAD aparece en el reporte «Tiempo transcurrido sin edición» (lo define el área responsable)."
+  },
+  {
+    "id": "cobertura-incluye-v20",
+    "valor": false,
+    "valorPrueba": true,
+    "fuente": "E2 RF-CMA-TAB-001 y TAB-003",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "descripcion": "Cuenta la versión 2.0 (PAD registrado en el CMA) como versión CADI al calcular la cobertura. Por defecto solo CADI 1.0 y 1.9."
   }
 ]

@@ -113,3 +113,14 @@
   .pestanas--campo { max-width: 100%; }
 }
 
+
+/* Incremento 8 */
+@media (max-width: 760px) {
+  .filtros-tablero > *, .filtros-tablero .control, .filtros-tablero .buscador { width: 100%; min-width: 0; }
+  .reporte { grid-template-columns: 40px minmax(0, 1fr); }
+  .reporte .btn { grid-column: 1 / -1; justify-self: start; }
+  .barras-h li { grid-template-columns: minmax(0, 1fr) auto; }
+  .barras-h__pista { grid-column: 1 / -1; grid-row: 2; }
+  .stat__valor { font-size: 24px; }
+  .demo__titulo { display: block; margin: 6px 0 0; }
+}

@@ -1,0 +1,96 @@
+{
+  "_descripcion": "pad-0018 devuelto por el Revisor Facultad con dos observaciones, para que el profesor ajuste y reenvíe (HU-41 a HU-42).",
+  "eliminar": [
+    {
+      "entidad": "revisiones",
+      "filtros": {
+        "pad": "pad-0018"
+      }
+    },
+    {
+      "entidad": "correspondencias",
+      "filtros": {
+        "pad": "pad-0018"
+      }
+    },
+    {
+      "entidad": "bitacora",
+      "filtros": {
+        "pad": "pad-0018",
+        "estadoAnterior": {
+          "distinto": null
+        }
+      }
+    }
+  ],
+  "cambios": {
+    "pads": [
+      {
+        "id": "pad-0018",
+        "estado": "OBSERVADO"
+      }
+    ],
+    "revisiones": [
+      {
+        "id": "obs-esc-01",
+        "fuente": "CMA",
+        "idOrigen": null,
+        "estado": "ACTIVO",
+        "fechaCreacion": "2025-11-10T08:00:00",
+        "fechaActualizacion": "2025-11-10T08:00:00",
+        "usuarioActualizacion": "sistema",
+        "pad": "pad-0018",
+        "nivel": "FACULTAD",
+        "apartado": "rea",
+        "observacion": "Precise el verbo del REA 2 para que sea evaluable (observación de prueba).",
+        "revisor": "per-008",
+        "fecha": "2026-12-11T10:00:00",
+        "atendida": false,
+        "devuelta": true
+      },
+      {
+        "id": "obs-esc-02",
+        "fuente": "CMA",
+        "idOrigen": null,
+        "estado": "ACTIVO",
+        "fechaCreacion": "2025-11-10T08:00:00",
+        "fechaActualizacion": "2025-11-10T08:00:00",
+        "usuarioActualizacion": "sistema",
+        "pad": "pad-0018",
+        "nivel": "FACULTAD",
+        "apartado": "general",
+        "observacion": "Revise la coherencia entre la justificación y el problema (observación de prueba).",
+        "revisor": "per-008",
+        "fecha": "2026-12-11T10:05:00",
+        "atendida": false,
+        "devuelta": true
+      }
+    ],
+    "bitacora": [
+      {
+        "id": "bit-esc-obs-1",
+        "pad": "pad-0018",
+        "entidad": "pads",
+        "estadoAnterior": "EN_EDICION",
+        "estadoNuevo": "EN_REVISION",
+        "perfil": "GestorConocimiento",
+        "persona": "per-001",
+        "fecha": "2026-12-10T09:00:00",
+        "comentario": "Planeación finalizada y enviada a revisión (T_C23, T_D01) · escenario de demostración",
+        "transicion": "t-finalizar"
+      },
+      {
+        "id": "bit-esc-obs-2",
+        "pad": "pad-0018",
+        "entidad": "pads",
+        "estadoAnterior": "EN_REVISION",
+        "estadoNuevo": "OBSERVADO",
+        "perfil": "RevisorFacultad",
+        "persona": "per-008",
+        "fecha": "2026-12-11T10:10:00",
+        "comentario": "Devuelto con 2 observación(es) (T_D04, T_D05) · escenario de demostración",
+        "transicion": "t-observar"
+      }
+    ]
+  }
+}

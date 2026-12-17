@@ -76,7 +76,7 @@ img { max-width: 100%; }
 .boton-icono { position: relative; width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--verde-900); cursor: pointer; }
 .boton-icono:hover { background: var(--verde-50); }
 .boton-icono__punto { position: absolute; top: 6px; right: 6px; min-width: 10px; height: 10px; border-radius: 99px; background: var(--lila-500); border: 2px solid var(--blanco); }
-.desplegable { position: absolute; right: 0; top: calc(100% + 8px); width: 340px; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--r-lg); box-shadow: var(--sombra-3); padding: 8px; z-index: 40; }
+.desplegable { position: absolute; right: 0; top: calc(100% + 8px); width: 340px; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--r-lg); box-shadow: var(--sombra-3); padding: 8px; z-index: 40; max-height: calc(100vh - var(--alto-encabezado) - 24px); overflow-y: auto; overscroll-behavior: contain; }
 .desplegable h4 { margin: 6px 8px 8px; font-size: 14px; }
 .desplegable__item { display: flex; gap: 10px; padding: 10px 8px; border-radius: var(--r-md); text-decoration: none; color: var(--texto); font-size: 13.5px; align-items: flex-start; border: 0; background: none; width: 100%; text-align: left; cursor: pointer; }
 .desplegable__item:hover { background: var(--verde-25); }
