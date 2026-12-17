@@ -31,5 +31,16 @@
     "usuarioActualizacion": "sistema",
     "nombre": "Instituto de Posgrados",
     "valorPrueba": true
+  },
+  {
+    "id": "fac-agr",
+    "idOrigen": "FAC-AGR",
+    "fuente": "Academusoft",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Facultad de Ciencias Agropecuarias",
+    "valorPrueba": true
   }
 ]

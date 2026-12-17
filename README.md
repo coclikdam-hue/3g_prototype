@@ -21,8 +21,9 @@ python -m http.server 8000      # o: npx http-server -p 8000
 | 3. CADI fase C: Estructura (problema, experiencias, actividades, recursos) | HU-23 a HU-35 | Aprobado |
 | 4. CADI: acciones formativas y finalización | HU-36 a HU-39 | Aprobado |
 | 5. CADI: revisión, aprobación y virtualización (fases D y E) | HU-40 a HU-46 | Aprobado |
-| 6. CAI Ruta de Aprendizaje y Genérico | HU-47 a HU-59 | Construido, en revisión |
-| 7 y 8 | HU-60 a HU-77 | Pendientes |
+| 6. CAI Ruta de Aprendizaje y Genérico | HU-47 a HU-59 | Aprobado |
+| 7. CAC: planeación, articulación y reconocimientos | HU-60 a HU-72 | Construido, en revisión |
+| 8 | HU-73 a HU-77 | Pendiente |
 
 ## Estructura (sección 2.1)
 - `index.html` — SPA con menú lateral, encabezado y contenedor de vistas.
@@ -86,6 +87,13 @@ Los registros llevan `id`, `idOrigen`, `fuente`, `estado`, `fechaCreacion`, `fec
 - Datos nuevos: `oficinas.json`, `competencias-cai.json`, PAD CAI de Académico y pensum CAI, `pad-cai-001` (Ruta, parcial) y `pad-cai-002` (Genérico). Escenarios «CAI Ruta listo para acciones» y «CAI Genérico en revisión». Reglas: obligatorios por tipo y duraciones de prueba.
 - El idioma del campo (ES/EN) cambia rótulos de la planeación CAI.
 
+## Rutas del incremento 7 (CAC)
+- `#/planeacion/cac` → Administración del CAC (Administrador CAC): listado y asistente semilla → asociaciones → datos (idioma, denominación, código, facultad, unidad, líder) → resumen. Crea parametrización, PAD tipo CAC y planeación vacía.
+- `#/campos/:id` (CAC, Líder del CAC): tablero con 4 etapas. `/general` (justificación con IA, problema del Banco, aportes, postulado transhumanista, enfoque), `/estructura` (momentos), `/momento/:m`, `/momento/:m/experiencia/:e` (datos, grupo y población objetivo, líder, 9 fases), `/momento/:m/experiencia/:e/actividad/:a` (asistente de 6 pasos con lugar por sesión), `/articulacion`, `/reconocimientos`, `/reconocimientos/:sol` (formato MIUF085), `/publicacion` (finalizar, publicar, consultar participación y generar).
+- `#/credenciales` → bandeja de Vo.Bo. (Coordinador CAC, Decano, Dirección de Interacción Social, en ese orden) y reconocimientos generados; `#/credenciales/:sol` detalle con firma o devolución.
+- Escenarios nuevos: «CAC con las cuatro etapas completas» (`cac-listo`) y «Recorrido CAC desde el inicio» (`recorrido-cac`).
+- Reglas nuevas: `estado-finalizacion-cac`, `estado-publicacion-cac`, `plataforma-ejecucion-cac` (Moodle o APP CAC, por validar) y `finalizar-requiere-reconocimiento-cac`.
+
 ## Herramientas
 - `#/componentes` — galería de componentes (HU-05).
 - `#/depuracion` — entidades cargadas, motor de estados con permisos y bitácora, sistemas simulados y tópicos.
@@ -118,3 +126,7 @@ Los registros llevan `id`, `idOrigen`, `fuente`, `estado`, `fechaCreacion`, `fec
 - El montaje en Moodle es manual y fuera del CMA; el prototipo lo simula y no ofrece exportación (F-Q-08).
 - CAI: el responsable del Genérico se toma de la oficina (dato de prueba, F-Q-24); la parametrización independiente del CAI se hace por analogía con CADI y está por validar; Diagnóstico y Nivelatorio son fijos y no se eliminan.
 - CAI: la virtualización está marcada «por validar» y se habilita con regla; las duraciones (48/144/96 horas, 16 semanas Ruta, 2 a 4 Genérico) son valores de prueba editables.
+- CAC: catálogos documentados en E2 (postulados transhumanistas RF-CAC-005, población objetivo interna/externa RF-CAC-EXP-004, tipos de aporte y enfoques de evidencia). La lista de postulados de E2 podría reemplazar el catálogo de prueba de CADI (Q-4.2-05). Los ámbitos del CAC siguen como valores de prueba (F-Q-33).
+- CAC: el solicitante del reconocimiento es el Líder (F-Q-28); Vo.Bo. Coordinador → Decano → Dirección de Interacción Social (F-Q-30); estados «Planeación finalizada» y «Publicado para ejecución» provisionales (F-Q-09).
+- CAC: la etapa 4 se cuenta completa con al menos una solicitud aprobada; una insignia por experiencia; lugar por sesión; el Decano de prueba pertenece a la Facultad de Ciencias Agropecuarias.
+- CAC: la interfaz queda en español con un distintivo del idioma; el contenido se registra en el idioma elegido.

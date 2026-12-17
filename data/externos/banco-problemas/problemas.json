@@ -12,5 +12,33 @@
     "dimensiones": [],
     "unidadRegional": "Valor de prueba",
     "valorPrueba": true
+  },
+  {
+    "id": "prob-02",
+    "idOrigen": "BP-0002",
+    "fuente": "Banco de Problemas",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Pérdida de saberes agropecuarios tradicionales",
+    "lineaTraslocal": "Valor de prueba",
+    "dimensiones": [],
+    "unidadRegional": "Valor de prueba",
+    "valorPrueba": true
+  },
+  {
+    "id": "prob-03",
+    "idOrigen": "BP-0003",
+    "fuente": "Banco de Problemas",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Acceso desigual al agua en veredas",
+    "lineaTraslocal": "Valor de prueba",
+    "dimensiones": [],
+    "unidadRegional": "Valor de prueba",
+    "valorPrueba": true
   }
 ]

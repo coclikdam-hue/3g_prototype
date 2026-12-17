@@ -13,6 +13,7 @@ import { completitud, NIVEL, planeacionVacia } from './campo-comun.js';
 import * as bandejas from './bandejas.js';
 import { REVISORES, REVISORES_CAI } from '../servicios/revision.js';
 import * as cai from '../servicios/cai.js';
+import * as cac from '../servicios/cac.js';
 
 export async function render(cont, { query = {} } = {}) {
   const grupo = perfilActivo()?.grupo;
@@ -22,11 +23,16 @@ export async function render(cont, { query = {} } = {}) {
     cont.querySelector('header')?.insertAdjacentHTML('beforeend', '<p style="margin:6px 0 0"><a href="#/campos?vista=todos">Ver todos los campos del ámbito (consulta)</a></p>');
     return;
   }
-  const [pads, programas, planeaciones, apartados, etapas, oficinas] = await Promise.all([
-    repo.listar('pads'), repo.listar('programas'), repo.listar('planeaciones'), repo.listar('apartadosCadi'), repo.listar('etapasProblema'), repo.listar('oficinas')]);
+  const [pads, programas, planeaciones, apartados, etapas, oficinas, plCac, sols, facultades] = await Promise.all([
+    repo.listar('pads'), repo.listar('programas'), repo.listar('planeaciones'), repo.listar('apartadosCadi'), repo.listar('etapasProblema'), repo.listar('oficinas'),
+    repo.listar('planeacionesCac'), repo.listar('solicitudesReconocimiento'), repo.listar('facultades')]);
   const p = perfilActivo();
-  const esGestor = ['GestorConocimiento', 'ResponsableCAI'].includes(p?.grupo);
+  const esGestor = ['GestorConocimiento', 'ResponsableCAI', 'LiderCAC'].includes(p?.grupo);
   const filas = filtrarPorAmbito(pads).map((pad) => {
+    if (pad.tipoCampo === 'CAC') {
+      const av = cac.avance(plCac.find((x) => x.pad === pad.id) || cac.planeacionVacia(pad), sols.filter((x) => x.pad === pad.id));
+      return { ...pad, nombrePrograma: facultades.find((f) => f.id === pad.facultad)?.nombre || '—', nivel: 'Campo de Aprendizaje Cultural', comp: { completos: av.completas, total: 4, pct: av.total, etiqueta: 'etapas' } };
+    }
     if (pad.tipoCampo === 'CAI') {
       const pl = cai.normalizar(planeaciones.find((x) => x.pad === pad.id) || cai.planeacionVaciaCai(pad));
       const area = pad.tipoCAI === 'GENERICO' ? oficinas.find((o) => o.id === pad.oficina)?.nombre : pad.programa === cai.TRANSVERSAL ? 'Transversal' : programas.find((x) => x.id === pad.programa)?.nombre;
@@ -68,7 +74,7 @@ export async function render(cont, { query = {} } = {}) {
       { id: 'codigo', titulo: 'Código', ordenable: true, render: (f) => `<span class="mono">${esc(f.codigo)}</span>` },
       { id: 'nombrePrograma', titulo: 'Programa o área', ordenable: true },
       { id: 'tipoCampo', titulo: 'Tipo de campo', ordenable: true, render: (f) => ui.chip(f.tipoCampo, 'verde-claro') },
-      { id: 'comp', titulo: 'Completitud', render: (f) => `<div style="min-width:120px"><small>${f.comp.completos} de ${f.comp.total} apartados</small>${ui.barra(f.comp.pct)}</div>` },
+      { id: 'comp', titulo: 'Completitud', render: (f) => `<div style="min-width:120px"><small>${f.comp.completos} de ${f.comp.total} ${f.comp.etiqueta || 'apartados'}</small>${ui.barra(f.comp.pct)}</div>` },
       { id: 'fechaAsignacion', titulo: 'Asignación', ordenable: true, render: (f) => fmtFecha(f.fechaAsignacion, false) },
       { id: 'acc', titulo: '', render: (f) => `<a class="btn btn--suave btn--sm" href="#/campos/${esc(f.id)}">${icono('flecha', 15)}Abrir</a>` },
     ],

@@ -1,1 +1,64 @@
-[]
+[
+  {
+    "id": "part-01",
+    "idOrigen": null,
+    "fuente": "Ejecución CAC (simulada, F-Q-10)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "participante": "part-01",
+    "nombre": "Participante de prueba 1",
+    "pad": "pad-cac-001",
+    "momento": "mom-01",
+    "experienciasDelMomento": [
+      "exp-01",
+      "exp-02"
+    ],
+    "experienciasCompletadas": [
+      "exp-01",
+      "exp-02"
+    ],
+    "valorPrueba": true
+  },
+  {
+    "id": "part-02",
+    "idOrigen": null,
+    "fuente": "Ejecución CAC (simulada, F-Q-10)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "participante": "part-02",
+    "nombre": "Participante de prueba 2",
+    "pad": "pad-cac-001",
+    "momento": "mom-01",
+    "experienciasDelMomento": [
+      "exp-01",
+      "exp-02"
+    ],
+    "experienciasCompletadas": [
+      "exp-01"
+    ],
+    "valorPrueba": true
+  },
+  {
+    "id": "part-03",
+    "idOrigen": null,
+    "fuente": "Ejecución CAC (simulada, F-Q-10)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "participante": "part-03",
+    "nombre": "Participante de prueba 3",
+    "pad": "pad-cac-001",
+    "momento": "mom-01",
+    "experienciasDelMomento": [
+      "exp-01",
+      "exp-02"
+    ],
+    "experienciasCompletadas": [],
+    "valorPrueba": true
+  }
+]

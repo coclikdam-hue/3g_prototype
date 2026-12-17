@@ -1,0 +1,35 @@
+[
+  {
+    "id": "apo-1",
+    "idOrigen": null,
+    "fuente": "E2 RF-CAC-004 (p. 49)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Prevención",
+    "estadoInfo": "DOCUMENTADO"
+  },
+  {
+    "id": "apo-2",
+    "idOrigen": null,
+    "fuente": "E2 RF-CAC-004 (p. 49)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Soluciones",
+    "estadoInfo": "DOCUMENTADO"
+  },
+  {
+    "id": "apo-3",
+    "idOrigen": null,
+    "fuente": "E2 RF-CAC-004 (p. 49)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Creación de oportunidades",
+    "estadoInfo": "DOCUMENTADO"
+  }
+]

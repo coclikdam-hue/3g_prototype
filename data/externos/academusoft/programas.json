@@ -54,5 +54,19 @@
     "nivel": "POSGRADO",
     "modalidadPrograma": "Virtual",
     "valorPrueba": true
+  },
+  {
+    "id": "prog-zoo",
+    "idOrigen": "PRG-ZOO",
+    "fuente": "Academusoft",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Zootecnia",
+    "facultad": "fac-agr",
+    "nivel": "PREGRADO",
+    "modalidadPrograma": "Presencial",
+    "valorPrueba": true
   }
 ]

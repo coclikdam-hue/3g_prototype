@@ -346,5 +346,26 @@
     "informacionDiligenciada": false,
     "valorPrueba": true,
     "nota": "Quién diligencia la planeación del CAI Genérico no está documentado (F-Q-24): en el prototipo la diligencia el perfil Responsable CAI."
+  },
+  {
+    "id": "pad-cac-001",
+    "idOrigen": null,
+    "fuente": "CMA",
+    "estado": "EN_EDICION",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "tipoCampo": "CAC",
+    "parametrizacion": "par-cac-001",
+    "campo": "Saberes agropecuarios y territorio",
+    "codigo": "CAC-AGR-001",
+    "facultad": "fac-agr",
+    "programa": "prog-zoo",
+    "unidadRegional": "ur-1",
+    "responsable": "per-016",
+    "idioma": "ES",
+    "fechaAsignacion": "2026-11-20T09:00:00",
+    "informacionDiligenciada": true,
+    "valorPrueba": true
   }
 ]

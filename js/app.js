@@ -40,14 +40,19 @@ import * as caiMomento from './vistas/cai-momento.js';
 import * as caiActividad from './vistas/cai-actividad.js';
 import * as caiRevision from './vistas/cai-revision.js';
 import * as caiDocumento from './vistas/cai-documento.js';
+import * as parametrizacionCac from './vistas/parametrizacion-cac.js';
+import * as cacPlan from './vistas/cac-planeacion.js';
+import * as cacActividad from './vistas/cac-actividad.js';
+import * as cacCierre from './vistas/cac-cierre.js';
+import * as credenciales from './vistas/credenciales.js';
 
-/** Las pantallas compartidas de /campos/:id se resuelven según el tipo de campo (CADI o CAI, Incremento 6). */
-const porTipo = (cadi, caiVista) => async (c, p) => {
+/** Las pantallas compartidas de /campos/:id se resuelven según el tipo de campo (CADI, CAI o CAC; incrementos 6 y 7). */
+const porTipo = (cadi, caiVista, cacVista = cadi) => async (c, p) => {
   const pad = await repo2.obtener('pads', p.id);
-  return (pad?.tipoCampo === 'CAI' ? caiVista : cadi)(c, p);
+  return (pad?.tipoCampo === 'CAI' ? caiVista : pad?.tipoCampo === 'CAC' ? cacVista : cadi)(c, p);
 };
 
-const MODULOS = ['recursos', 'analitica', 'credenciales'];
+const MODULOS = ['recursos', 'analitica'];
 const MENU = ['campos', 'planeacion', 'recursos', 'analitica', 'credenciales', 'administracion'];
 
 async function arrancar() {
@@ -72,10 +77,15 @@ async function arrancar() {
   enrutador.ruta('/inicio', (c) => inicio.render(c), { titulo: 'Inicio' });
   MODULOS.forEach((m) => enrutador.ruta(`/${m}`, (c) => modulo.render(c, { idMenu: m }), { titulo: m }));
   enrutador.ruta('/campos', (c, p) => misCampos.render(c, p), { titulo: 'Mis campos' });
-  enrutador.ruta('/campos/:id', porTipo(campoTablero.render, caiPlan.tablero), { titulo: 'Tablero del campo' });
-  enrutador.ruta('/campos/:id/general', (c, p) => caiPlan.general(c, p), { titulo: 'Este es tu CAI' });
-  enrutador.ruta('/campos/:id/estructura', (c, p) => caiPlan.estructura(c, p), { titulo: 'Estructura del CAI' });
-  enrutador.ruta('/campos/:id/momento/:m', (c, p) => caiMomento.render(c, p), { titulo: 'Momento del CAI' });
+  enrutador.ruta('/campos/:id', porTipo(campoTablero.render, caiPlan.tablero, cacPlan.tablero), { titulo: 'Tablero del campo' });
+  enrutador.ruta('/campos/:id/general', porTipo(caiPlan.general, caiPlan.general, cacPlan.general), { titulo: 'Este es tu campo' });
+  enrutador.ruta('/campos/:id/estructura', porTipo(caiPlan.estructura, caiPlan.estructura, cacPlan.estructura), { titulo: 'Estructura' });
+  enrutador.ruta('/campos/:id/momento/:m', porTipo(caiMomento.render, caiMomento.render, cacPlan.momento), { titulo: 'Momento' });
+  enrutador.ruta('/campos/:id/momento/:m/experiencia/:e', (c, p) => cacPlan.experiencia(c, p), { titulo: 'Experiencia del CAC' });
+  enrutador.ruta('/campos/:id/momento/:m/experiencia/:e/actividad/:act', (c, p) => cacActividad.render(c, p), { titulo: 'Actividad del CAC' });
+  enrutador.ruta('/campos/:id/articulacion', (c, p) => cacCierre.articulacion(c, p), { titulo: 'Articulación del CAC' });
+  enrutador.ruta('/campos/:id/reconocimientos', (c, p) => cacCierre.reconocimientos(c, p), { titulo: 'Microcredenciales e insignias' });
+  enrutador.ruta('/campos/:id/reconocimientos/:sol', (c, p) => cacCierre.solicitud(c, p), { titulo: 'Solicitud de reconocimiento' });
   enrutador.ruta('/campos/:id/momento/:m/actividad/:act', (c, p) => caiActividad.render(c, p), { titulo: 'Actividad del CAI' });
   enrutador.ruta('/campos/:id/contexto', (c, p) => campoContexto.render(c, p), { titulo: 'Contexto académico' });
   enrutador.ruta('/campos/:id/pad', (c, p) => campoPad.render(c, p), { titulo: 'PAD' });
@@ -86,7 +96,7 @@ async function arrancar() {
   enrutador.ruta('/campos/:id/actividad/:act', (c, p) => campoActividad.render(c, p), { titulo: 'Actividad' });
   enrutador.ruta('/campos/:id/acciones', porTipo(campoAcciones.render, caiPlan.acciones), { titulo: 'Acciones' });
   enrutador.ruta('/campos/:id/revision', porTipo(campoRevision.render, caiRevision.revision), { titulo: 'Revisión' });
-  enrutador.ruta('/campos/:id/publicacion', porTipo(campoPublicacion.render, caiRevision.publicacion), { titulo: 'Publicación' });
+  enrutador.ruta('/campos/:id/publicacion', porTipo(campoPublicacion.render, caiRevision.publicacion, cacCierre.publicacion), { titulo: 'Publicación' });
   enrutador.ruta('/campos/:id/documento', porTipo(campoDocumento.render, caiDocumento.render), { titulo: 'Descargar PDF' });
   enrutador.ruta('/campos/:id/recursos', (c, p) => campoRecursos.render(c, p), { titulo: 'Recursos del campo' });
   enrutador.ruta('/administracion', (c) => administracion.render(c), { titulo: 'Administración' });
@@ -95,7 +105,12 @@ async function arrancar() {
   enrutador.ruta('/administracion/parametrizacion-cai', (c, p) => parametrizacionCai.listado(c, { nueva: p.query.nueva }), { titulo: 'Parametrización CAI' });
   enrutador.ruta('/administracion/parametrizacion-cai/nueva', (c) => parametrizacionCai.asistente(c), { titulo: 'Nueva parametrización CAI' });
   // Los perfiles del CAI ven en «Planeación» la administración del CAI (HU-48).
-  enrutador.ruta('/planeacion', (c, p) => (administracionCai.GRUPOS_CAI.includes(perfilActivo()?.grupo) ? administracionCai.listado(c, p) : administracionPad.render(c, p)), { titulo: 'Planeación' });
+  enrutador.ruta('/planeacion', (c, p) => (administracionCai.GRUPOS_CAI.includes(perfilActivo()?.grupo) ? administracionCai.listado(c, p)
+    : perfilActivo()?.grupo === parametrizacionCac.GRUPO ? parametrizacionCac.listado(c, p) : administracionPad.render(c, p)), { titulo: 'Planeación' });
+  enrutador.ruta('/planeacion/cac', (c, p) => parametrizacionCac.listado(c, p), { titulo: 'Administración del CAC' });
+  enrutador.ruta('/planeacion/cac/nuevo', (c) => parametrizacionCac.asistente(c), { titulo: 'Parametrizar CAC' });
+  enrutador.ruta('/credenciales', (c) => credenciales.bandeja(c), { titulo: 'Credenciales' });
+  enrutador.ruta('/credenciales/:sol', (c, p) => credenciales.detalle(c, p), { titulo: 'Solicitud de reconocimiento' });
   enrutador.ruta('/planeacion/cai', (c, p) => administracionCai.listado(c, p), { titulo: 'Administración del CAI' });
   enrutador.ruta('/planeacion/cai/nuevo', (c) => administracionCai.crear(c), { titulo: 'Crear CAI' });
   enrutador.ruta('/planeacion/cai/:id/editar', (c, p) => administracionCai.editar(c, p), { titulo: 'Editar CAI' });

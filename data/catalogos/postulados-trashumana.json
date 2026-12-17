@@ -1,0 +1,134 @@
+[
+  {
+    "id": "ptr-01",
+    "idOrigen": null,
+    "fuente": "E2 RF-CAC-005 (p. 49–50)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "ORGANIZO y dirijo mi propia vida.",
+    "estadoInfo": "DOCUMENTADO"
+  },
+  {
+    "id": "ptr-02",
+    "idOrigen": null,
+    "fuente": "E2 RF-CAC-005 (p. 49–50)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "ENTIENDO y defiendo que la vida es la gran apuesta del siglo 21.",
+    "estadoInfo": "DOCUMENTADO"
+  },
+  {
+    "id": "ptr-03",
+    "idOrigen": null,
+    "fuente": "E2 RF-CAC-005 (p. 49–50)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "EDIFICO un estilo propio de vida que me permite ser feliz, amar, vivir bien y lograr mi desarrollo personal.",
+    "estadoInfo": "DOCUMENTADO"
+  },
+  {
+    "id": "ptr-04",
+    "idOrigen": null,
+    "fuente": "E2 RF-CAC-005 (p. 49–50)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "DETERMINO mi vida, aprendo de ella y asumo las buenas prácticas de mis semejantes, que contribuyen a mi desarrollo individual.",
+    "estadoInfo": "DOCUMENTADO"
+  },
+  {
+    "id": "ptr-05",
+    "idOrigen": null,
+    "fuente": "E2 RF-CAC-005 (p. 49–50)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "ME VALORO Y CUIDO mi salud corporal, mental, emocional, sentimental y espiritual.",
+    "estadoInfo": "DOCUMENTADO"
+  },
+  {
+    "id": "ptr-06",
+    "idOrigen": null,
+    "fuente": "E2 RF-CAC-005 (p. 49–50)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "VOY MÁS ALLÁ DE MÍ, cada día mejoro, reinvento y evoluciono, dejando de lado los intereses propios, tomando la posición del otro, los seres vivos y la naturaleza.",
+    "estadoInfo": "DOCUMENTADO"
+  },
+  {
+    "id": "ptr-07",
+    "idOrigen": null,
+    "fuente": "E2 RF-CAC-005 (p. 49–50)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "ME PERFECCIONO, antes y no necesariamente, a través de la tecnología y la ciencia; además, lucho por mi felicidad, realizo mi plan de vida, sin desconocer a los demás y dando lo mejor como profesional, emprendedor, innovador y transformador de mi entorno.",
+    "estadoInfo": "DOCUMENTADO"
+  },
+  {
+    "id": "ptr-08",
+    "idOrigen": null,
+    "fuente": "E2 RF-CAC-005 (p. 49–50)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "VIVO Y CONTRIBUYO para que la comunidad esté en paz y armonía.",
+    "estadoInfo": "DOCUMENTADO"
+  },
+  {
+    "id": "ptr-09",
+    "idOrigen": null,
+    "fuente": "E2 RF-CAC-005 (p. 49–50)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Soy LIBRE, AUTÓNOMO Y RESPONSABLE a través del diálogo y la construcción, como ideal regulativo; me dirijo, controlo y dicto mis propias leyes.",
+    "estadoInfo": "DOCUMENTADO"
+  },
+  {
+    "id": "ptr-10",
+    "idOrigen": null,
+    "fuente": "E2 RF-CAC-005 (p. 49–50)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "FORJO MI PERSONALIDAD, el carácter, la identidad, la autonomía y la responsabilidad.",
+    "estadoInfo": "DOCUMENTADO"
+  },
+  {
+    "id": "ptr-11",
+    "idOrigen": null,
+    "fuente": "E2 RF-CAC-005 (p. 49–50)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "REALIZO actos transformadores de mejora que permiten, entre distintas actuaciones, escoger la que me aporte y no me haga daño, ni a la naturaleza, la sociedad, la convivencia y la vida democrática.",
+    "estadoInfo": "DOCUMENTADO"
+  },
+  {
+    "id": "ptr-12",
+    "idOrigen": null,
+    "fuente": "E2 RF-CAC-005 (p. 49–50)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "EXPLORO y CULTIVO los sentimientos, emociones y comportamientos positivos, para promover mi felicidad.",
+    "estadoInfo": "DOCUMENTADO"
+  }
+]

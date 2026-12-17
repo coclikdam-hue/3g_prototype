@@ -99,3 +99,17 @@
   .enc-campo__titulo { font-size: 22px; }
   .inicio-hero h1 { font-size: 38px; }
 }
+
+/* Incremento 7: definiciones, títulos con códigos y buscadores en una línea */
+@media (max-width: 760px) {
+  .definiciones { grid-template-columns: minmax(0, 1fr); }
+  .definiciones dt, .definiciones dd { overflow-wrap: anywhere; min-width: 0; }
+  .tarjeta__titulo { flex-wrap: wrap; }
+  .tarjeta__titulo .mono { overflow-wrap: anywhere; }
+  .fila > .control { min-width: 0; }
+  .formato-miuf__cab div:last-child { text-align: left !important; }
+  .grupo-lugar { min-width: 0; }
+  .sub-tarjeta, .aviso, .pila > * { min-width: 0; overflow-wrap: anywhere; }
+  .pestanas--campo { max-width: 100%; }
+}
+

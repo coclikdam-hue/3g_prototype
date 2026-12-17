@@ -84,5 +84,18 @@
     "comentario": "Registro del CAI (T_B06)",
     "transicion": "t-registrar",
     "topico": "cma.pad.registrar"
+  },
+  {
+    "id": "bit-cac-001",
+    "pad": "pad-cac-001",
+    "entidad": "pads",
+    "estadoAnterior": null,
+    "estadoNuevo": "EN_EDICION",
+    "perfil": "AdministradorCAC",
+    "persona": "per-015",
+    "fecha": "2026-11-20T09:00:00",
+    "comentario": "Registrar CAC (CAC T_A07)",
+    "transicion": "t-registrar",
+    "topico": "cma.parametrizacion.guardar-cac"
   }
 ]

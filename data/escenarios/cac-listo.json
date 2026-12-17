@@ -1,0 +1,484 @@
+{
+  "_descripcion": "CAC pad-cac-001 con las cuatro etapas completas (estructura, articulación y tres solicitudes con los tres Vo. Bo.), en «En edición», listo para finalizar, publicar y generar reconocimientos.",
+  "eliminar": [
+    {
+      "entidad": "solicitudesReconocimiento",
+      "filtros": {
+        "pad": "pad-cac-001"
+      }
+    },
+    {
+      "entidad": "reconocimientosCac",
+      "filtros": {
+        "pad": "pad-cac-001"
+      }
+    },
+    {
+      "entidad": "bitacora",
+      "filtros": {
+        "pad": "pad-cac-001",
+        "estadoAnterior": {
+          "distinto": null
+        }
+      }
+    }
+  ],
+  "cambios": {
+    "pads": [
+      {
+        "id": "pad-cac-001",
+        "estado": "EN_EDICION"
+      }
+    ],
+    "planeacionesCac": [
+      {
+        "id": "pln-cac-001",
+        "idOrigen": null,
+        "fuente": "CMA",
+        "estado": "ACTIVO",
+        "fechaCreacion": "2025-11-10T08:00:00",
+        "fechaActualizacion": "2025-11-10T08:00:00",
+        "usuarioActualizacion": "sistema",
+        "pad": "pad-cac-001",
+        "general": {
+          "justificacion": "Justificación de prueba del CAC: articula saberes agropecuarios con la comunidad del territorio.",
+          "reaGeneral": {
+            "verbo": "Analiza",
+            "descripcion": "las prácticas agropecuarias del territorio, mediante encuentros de saberes, en comunidades rurales."
+          },
+          "problemas": [
+            "prob-01"
+          ],
+          "aportes": [
+            "apo-2",
+            "apo-3"
+          ],
+          "postulado": "ptr-08",
+          "enfoque": "enf-1"
+        },
+        "momentos": [
+          {
+            "id": "mom-01",
+            "nombre": "Momento de prueba 1",
+            "rea": "Reconoce las prácticas agropecuarias de su vereda.",
+            "experiencias": [
+              {
+                "id": "exp-01",
+                "numero": 1,
+                "nombre": "Recorrido por la finca comunitaria",
+                "descripcion": "Experiencia de prueba del CAC.",
+                "grupo": "EXTERNA",
+                "poblacion": "pob-e23",
+                "poblacionOtra": "",
+                "caracterizacion": {
+                  "perfil": "Productores de la vereda",
+                  "cantidad": 20,
+                  "rol": "Participantes",
+                  "condiciones": "Inscripción previa"
+                },
+                "lider": "per-016",
+                "fases": {
+                  "f1": "Descripción de prueba de la fase 1 para la experiencia.",
+                  "f2": "Descripción de prueba de la fase 2 para la experiencia.",
+                  "f3": "Descripción de prueba de la fase 3 para la experiencia.",
+                  "f4": "Descripción de prueba de la fase 4 para la experiencia.",
+                  "f5": "Descripción de prueba de la fase 5 para la experiencia.",
+                  "f6": "Descripción de prueba de la fase 6 para la experiencia.",
+                  "f7": "Descripción de prueba de la fase 7 para la experiencia.",
+                  "f8": "Descripción de prueba de la fase 8 para la experiencia.",
+                  "f9": "Descripción de prueba de la fase 9 para la experiencia."
+                },
+                "fases78": "",
+                "actividades": [
+                  {
+                    "id": "act-cac-01",
+                    "nombre": "Actividad de prueba 1",
+                    "unidad": "semanas",
+                    "duracion": 2,
+                    "inicio": 1,
+                    "horasSesion": null,
+                    "sesionesCantidad": 2,
+                    "modalidad": "Presencial",
+                    "ambito": "",
+                    "sesiones": [
+                      {
+                        "numero": 1,
+                        "etiqueta": "Sesión 1",
+                        "lugares": [
+                          {
+                            "grupo": "UNIVERSIDAD",
+                            "opcion": "Unidad agroambiental"
+                          }
+                        ]
+                      },
+                      {
+                        "numero": 2,
+                        "etiqueta": "Sesión 2",
+                        "lugares": [
+                          {
+                            "grupo": "UNIVERSIDAD",
+                            "opcion": "Unidad agroambiental"
+                          }
+                        ]
+                      }
+                    ],
+                    "descripcion": "Recorrido guiado y registro de saberes locales.",
+                    "evidencia": "Bitácora de actuaciones observadas en el recorrido.",
+                    "recursos": [],
+                    "software": [],
+                    "softwareOtro": "",
+                    "f4": true,
+                    "f5": false,
+                    "trabajoF4": "El participante registra sus observaciones del recorrido.",
+                    "trabajoF5": "",
+                    "integrantes": null,
+                    "instrumentos": [
+                      {
+                        "id": "i-cac-01",
+                        "instrumento": "ins-1",
+                        "instruccion": "Diligenciar al finalizar cada sesión.",
+                        "adjuntos": []
+                      }
+                    ],
+                    "completa": true
+                  }
+                ],
+                "completa": true
+              },
+              {
+                "id": "exp-02",
+                "numero": 2,
+                "nombre": "Encuentro de saberes con productores",
+                "descripcion": "Experiencia de prueba del CAC.",
+                "grupo": "EXTERNA",
+                "poblacion": "pob-e23",
+                "poblacionOtra": "",
+                "caracterizacion": {
+                  "perfil": "Productores de la vereda",
+                  "cantidad": 20,
+                  "rol": "Participantes",
+                  "condiciones": "Inscripción previa"
+                },
+                "lider": "per-016",
+                "fases": {
+                  "f1": "Descripción de prueba de la fase 1 para la experiencia.",
+                  "f2": "Descripción de prueba de la fase 2 para la experiencia.",
+                  "f3": "Descripción de prueba de la fase 3 para la experiencia.",
+                  "f4": "Descripción de prueba de la fase 4 para la experiencia.",
+                  "f5": "Descripción de prueba de la fase 5 para la experiencia.",
+                  "f6": "Descripción de prueba de la fase 6 para la experiencia.",
+                  "f7": "Descripción de prueba de la fase 7 para la experiencia.",
+                  "f8": "Descripción de prueba de la fase 8 para la experiencia.",
+                  "f9": "Descripción de prueba de la fase 9 para la experiencia."
+                },
+                "fases78": "",
+                "actividades": [
+                  {
+                    "id": "act-cac-02",
+                    "nombre": "Actividad de prueba 2",
+                    "unidad": "semanas",
+                    "duracion": 2,
+                    "inicio": 1,
+                    "horasSesion": null,
+                    "sesionesCantidad": 2,
+                    "modalidad": "Presencial",
+                    "ambito": "",
+                    "sesiones": [
+                      {
+                        "numero": 1,
+                        "etiqueta": "Sesión 1",
+                        "lugares": [
+                          {
+                            "grupo": "UNIVERSIDAD",
+                            "opcion": "Unidad agroambiental"
+                          }
+                        ]
+                      },
+                      {
+                        "numero": 2,
+                        "etiqueta": "Sesión 2",
+                        "lugares": [
+                          {
+                            "grupo": "UNIVERSIDAD",
+                            "opcion": "Unidad agroambiental"
+                          }
+                        ]
+                      }
+                    ],
+                    "descripcion": "Recorrido guiado y registro de saberes locales.",
+                    "evidencia": "Bitácora de actuaciones observadas en el recorrido.",
+                    "recursos": [],
+                    "software": [],
+                    "softwareOtro": "",
+                    "f4": true,
+                    "f5": false,
+                    "trabajoF4": "El participante registra sus observaciones del recorrido.",
+                    "trabajoF5": "",
+                    "integrantes": null,
+                    "instrumentos": [
+                      {
+                        "id": "i-cac-02",
+                        "instrumento": "ins-1",
+                        "instruccion": "Diligenciar al finalizar cada sesión.",
+                        "adjuntos": []
+                      }
+                    ],
+                    "completa": true
+                  }
+                ],
+                "completa": true
+              }
+            ]
+          }
+        ],
+        "articulaciones": [
+          {
+            "id": "art-01",
+            "tipo": "CADI",
+            "campos": [
+              "pad-0018"
+            ],
+            "experiencia": "Recorrido por la finca comunitaria",
+            "proposito": "Relacionar el análisis del territorio con la brecha digital rural."
+          }
+        ],
+        "noAplica": false,
+        "valorPrueba": true
+      }
+    ],
+    "solicitudesReconocimiento": [
+      {
+        "id": "sol-cac-01",
+        "idOrigen": null,
+        "fuente": "CMA",
+        "estado": "APROBADA",
+        "fechaCreacion": "2025-11-10T08:00:00",
+        "fechaActualizacion": "2025-11-10T08:00:00",
+        "usuarioActualizacion": "sistema",
+        "tipo": "MICROCREDENCIAL",
+        "pad": "pad-cac-001",
+        "momento": "mom-01",
+        "experiencias": [
+          "exp-01",
+          "exp-02"
+        ],
+        "solicitante": {
+          "sede": "Sede de prueba",
+          "facultad": "Facultad de Ciencias Agropecuarias",
+          "programa": "Zootecnia",
+          "nombre": "Mateo Sebastián Ochoa Ruiz",
+          "identificacion": "PRUEBA-1118785",
+          "correo": "mateo.ochoa@prueba.local"
+        },
+        "resultadoGlobal": "COMPLETO",
+        "valorAprobatorio": "Asistencia y evidencia de prueba",
+        "modalidad": "Presencial",
+        "nombre": "Saberes del territorio",
+        "descripcion": "Descripción de prueba.",
+        "rea": "Reconoce las prácticas agropecuarias de su vereda.",
+        "duracion": {
+          "valor": 4,
+          "unidad": "días"
+        },
+        "habilidades": [
+          "Observación del territorio"
+        ],
+        "competencias": [
+          "Trabajo con la comunidad"
+        ],
+        "caducidad": false,
+        "tiempo": "",
+        "perfilAcreditado": "Participó en las experiencias del momento y registró evidencias de sus actuaciones.",
+        "imagen": "reconocimiento-1.png",
+        "vobos": [
+          {
+            "rol": "CoordinadorCAC",
+            "persona": "per-017",
+            "nombre": "Liliana Rocío Peña Castro",
+            "cargo": "Coordinadora CAC",
+            "fecha": "2026-12-01T10:00:00",
+            "firma": true
+          },
+          {
+            "rol": "Decano",
+            "persona": "per-018",
+            "nombre": "Hernando José Salcedo Vega",
+            "cargo": "Decano",
+            "fecha": "2026-12-01T10:00:00",
+            "firma": true
+          },
+          {
+            "rol": "DireccionInteraccionSocial",
+            "persona": "per-019",
+            "nombre": "Valentina Ospina Arango",
+            "cargo": "Directora de Interacción Social",
+            "fecha": "2026-12-01T10:00:00",
+            "firma": true
+          }
+        ],
+        "historial": [
+          {
+            "fecha": "2026-11-30T10:00:00",
+            "accion": "Enviada a Vo. Bo.",
+            "persona": "per-016"
+          }
+        ],
+        "valorPrueba": true
+      },
+      {
+        "id": "sol-cac-02",
+        "idOrigen": null,
+        "fuente": "CMA",
+        "estado": "APROBADA",
+        "fechaCreacion": "2025-11-10T08:00:00",
+        "fechaActualizacion": "2025-11-10T08:00:00",
+        "usuarioActualizacion": "sistema",
+        "tipo": "INSIGNIA",
+        "pad": "pad-cac-001",
+        "momento": "mom-01",
+        "experiencias": [
+          "exp-01"
+        ],
+        "solicitante": {
+          "sede": "Sede de prueba",
+          "facultad": "Facultad de Ciencias Agropecuarias",
+          "programa": "Zootecnia",
+          "nombre": "Mateo Sebastián Ochoa Ruiz",
+          "identificacion": "PRUEBA-1118785",
+          "correo": "mateo.ochoa@prueba.local"
+        },
+        "resultadoGlobal": "NO_COMPLETO",
+        "valorAprobatorio": "Asistencia y evidencia de prueba",
+        "modalidad": "Presencial",
+        "nombre": "Recorrido comunitario",
+        "descripcion": "Descripción de prueba.",
+        "rea": "Reconoce las prácticas agropecuarias de su vereda.",
+        "duracion": {
+          "valor": 4,
+          "unidad": "días"
+        },
+        "habilidades": [
+          "Observación del territorio"
+        ],
+        "competencias": [
+          "Trabajo con la comunidad"
+        ],
+        "caducidad": false,
+        "tiempo": "",
+        "perfilAcreditado": "Participó en las experiencias del momento y registró evidencias de sus actuaciones.",
+        "imagen": "reconocimiento-2.png",
+        "vobos": [
+          {
+            "rol": "CoordinadorCAC",
+            "persona": "per-017",
+            "nombre": "Liliana Rocío Peña Castro",
+            "cargo": "Coordinadora CAC",
+            "fecha": "2026-12-01T10:00:00",
+            "firma": true
+          },
+          {
+            "rol": "Decano",
+            "persona": "per-018",
+            "nombre": "Hernando José Salcedo Vega",
+            "cargo": "Decano",
+            "fecha": "2026-12-01T10:00:00",
+            "firma": true
+          },
+          {
+            "rol": "DireccionInteraccionSocial",
+            "persona": "per-019",
+            "nombre": "Valentina Ospina Arango",
+            "cargo": "Directora de Interacción Social",
+            "fecha": "2026-12-01T10:00:00",
+            "firma": true
+          }
+        ],
+        "historial": [
+          {
+            "fecha": "2026-11-30T10:00:00",
+            "accion": "Enviada a Vo. Bo.",
+            "persona": "per-016"
+          }
+        ],
+        "valorPrueba": true
+      },
+      {
+        "id": "sol-cac-03",
+        "idOrigen": null,
+        "fuente": "CMA",
+        "estado": "APROBADA",
+        "fechaCreacion": "2025-11-10T08:00:00",
+        "fechaActualizacion": "2025-11-10T08:00:00",
+        "usuarioActualizacion": "sistema",
+        "tipo": "INSIGNIA",
+        "pad": "pad-cac-001",
+        "momento": "mom-01",
+        "experiencias": [
+          "exp-02"
+        ],
+        "solicitante": {
+          "sede": "Sede de prueba",
+          "facultad": "Facultad de Ciencias Agropecuarias",
+          "programa": "Zootecnia",
+          "nombre": "Mateo Sebastián Ochoa Ruiz",
+          "identificacion": "PRUEBA-1118785",
+          "correo": "mateo.ochoa@prueba.local"
+        },
+        "resultadoGlobal": "NO_COMPLETO",
+        "valorAprobatorio": "Asistencia y evidencia de prueba",
+        "modalidad": "Presencial",
+        "nombre": "Encuentro de saberes",
+        "descripcion": "Descripción de prueba.",
+        "rea": "Reconoce las prácticas agropecuarias de su vereda.",
+        "duracion": {
+          "valor": 4,
+          "unidad": "días"
+        },
+        "habilidades": [
+          "Observación del territorio"
+        ],
+        "competencias": [
+          "Trabajo con la comunidad"
+        ],
+        "caducidad": false,
+        "tiempo": "",
+        "perfilAcreditado": "Participó en las experiencias del momento y registró evidencias de sus actuaciones.",
+        "imagen": "reconocimiento-3.png",
+        "vobos": [
+          {
+            "rol": "CoordinadorCAC",
+            "persona": "per-017",
+            "nombre": "Liliana Rocío Peña Castro",
+            "cargo": "Coordinadora CAC",
+            "fecha": "2026-12-01T10:00:00",
+            "firma": true
+          },
+          {
+            "rol": "Decano",
+            "persona": "per-018",
+            "nombre": "Hernando José Salcedo Vega",
+            "cargo": "Decano",
+            "fecha": "2026-12-01T10:00:00",
+            "firma": true
+          },
+          {
+            "rol": "DireccionInteraccionSocial",
+            "persona": "per-019",
+            "nombre": "Valentina Ospina Arango",
+            "cargo": "Directora de Interacción Social",
+            "fecha": "2026-12-01T10:00:00",
+            "firma": true
+          }
+        ],
+        "historial": [
+          {
+            "fecha": "2026-11-30T10:00:00",
+            "accion": "Enviada a Vo. Bo.",
+            "persona": "per-016"
+          }
+        ],
+        "valorPrueba": true
+      }
+    ]
+  }
+}

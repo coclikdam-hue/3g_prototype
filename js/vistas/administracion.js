@@ -11,7 +11,7 @@ const MODULOS = [
   { titulo: 'Administración del PAD', texto: 'Listado, creación, responsables y estados del PAD CADI (fase B).', ic: 'documento', ruta: '#/planeacion', grupos: ADMIN_PAD, fuente: 'E2 RF-AG-001 a 013' },
   { titulo: 'Parametrizar CAI', texto: 'Ruta de Aprendizaje desde un PAD semilla y CAI Genérico, con su idioma (fase A).', ic: 'nodos', ruta: '#/administracion/parametrizacion-cai', grupos: ['AdministradorCAI'], fuente: 'E2 RF-CAI-PAR-001 a 004' },
   { titulo: 'Administración del CAI', texto: 'Listado, creación por tipo, responsables y competencias del CAI (fase B).', ic: 'documento', ruta: '#/planeacion/cai', grupos: ['AdministradorCAI'], fuente: 'E2 RF-CAI-ADM-001 a 011' },
-  { titulo: 'Parametrización CAC', texto: 'Campo de Aprendizaje Cultural desde un PAD semilla.', ic: 'hoja', grupos: ['AdministradorCAC'], incremento: 7, fuente: 'E2 RF-CMA-PAR-009 a 011' },
+  { titulo: 'Administrador CAC', texto: 'Parametrización desde un PAD semilla, idioma, datos y Líder del CAC (fase A).', ic: 'hoja', ruta: '#/planeacion/cac', grupos: ['AdministradorCAC'], fuente: 'E2 RF-CMA-PAR-009 a 011; RF-CAC-ADM-001 a 006' },
   { titulo: 'Competencias, capacidades y niveles', texto: 'Catálogos de parametrización académica.', ic: 'diana', grupos: ['AdministradorParametrizacion'], incremento: 8, fuente: 'E2 RF-PC-001 a 006' },
   { titulo: 'Gestión de responsables de campos', texto: 'Asignación de responsables (Responsable de Campos).', ic: 'usuarios', grupos: ['ResponsableCampos'], incremento: 8, fuente: 'E2 RF-CMA-GES-001 a 005', estadoInfo: 'REQUIERE_VALIDACION', nota: 'No tiene historia propia en el plan de incrementos; ubicación por definir.' },
 ];

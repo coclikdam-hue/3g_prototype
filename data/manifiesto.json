@@ -209,6 +209,31 @@
     "competenciasCai": {
       "archivo": "catalogos/competencias-cai.json",
       "tipo": "catalogo"
+    },
+    "tiposAporte": {
+      "archivo": "catalogos/tipos-aporte.json",
+      "tipo": "catalogo"
+    },
+    "enfoquesEvidencia": {
+      "archivo": "catalogos/enfoques-evidencia.json",
+      "tipo": "catalogo"
+    },
+    "postuladosTrashumana": {
+      "archivo": "catalogos/postulados-trashumana.json",
+      "tipo": "catalogo"
+    },
+    "poblacionObjetivo": {
+      "archivo": "catalogos/poblacion-objetivo.json",
+      "tipo": "catalogo"
+    },
+    "ambitosCac": {
+      "archivo": "catalogos/ambitos-cac.json",
+      "tipo": "catalogo"
+    },
+    "reconocimientosCac": {
+      "archivo": "cma/reconocimientos-cac.json",
+      "tipo": "cma",
+      "prefijo": "rec"
     }
   },
   "documentos": {
@@ -251,6 +276,18 @@
       "nombre": "CAI Genérico en revisión",
       "descripcion": "«Viviendo el MEDIT» completo y «En revisión», listo para que el Administrador CAI o el Revisor General lo observe o lo apruebe.",
       "archivo": "escenarios/cai-generico-en-revision.json"
+    },
+    {
+      "id": "recorrido-cac",
+      "nombre": "Recorrido CAC",
+      "descripcion": "Deja el CAC «Saberes agropecuarios y territorio» al inicio: etapa 1 completa y una experiencia por completar.",
+      "archivo": "escenarios/recorrido-cac.json"
+    },
+    {
+      "id": "cac-listo",
+      "nombre": "CAC con las cuatro etapas completas",
+      "descripcion": "Estructura, articulación y solicitudes con Vo. Bo. completos: listo para finalizar, publicar y generar reconocimientos.",
+      "archivo": "escenarios/cac-listo.json"
     }
   ]
 }

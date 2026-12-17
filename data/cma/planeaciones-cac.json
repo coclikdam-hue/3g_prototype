@@ -1,1 +1,153 @@
-[]
+[
+  {
+    "id": "pln-cac-001",
+    "idOrigen": null,
+    "fuente": "CMA",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "pad": "pad-cac-001",
+    "general": {
+      "justificacion": "Justificación de prueba del CAC: articula saberes agropecuarios con la comunidad del territorio.",
+      "reaGeneral": {
+        "verbo": "Analiza",
+        "descripcion": "las prácticas agropecuarias del territorio, mediante encuentros de saberes, en comunidades rurales."
+      },
+      "problemas": [
+        "prob-01"
+      ],
+      "aportes": [
+        "apo-2",
+        "apo-3"
+      ],
+      "postulado": "ptr-08",
+      "enfoque": "enf-1"
+    },
+    "momentos": [
+      {
+        "id": "mom-01",
+        "nombre": "Momento de prueba 1",
+        "rea": "Reconoce las prácticas agropecuarias de su vereda.",
+        "experiencias": [
+          {
+            "id": "exp-01",
+            "numero": 1,
+            "nombre": "Recorrido por la finca comunitaria",
+            "descripcion": "Experiencia de prueba del CAC.",
+            "grupo": "EXTERNA",
+            "poblacion": "pob-e23",
+            "poblacionOtra": "",
+            "caracterizacion": {
+              "perfil": "Productores de la vereda",
+              "cantidad": 20,
+              "rol": "Participantes",
+              "condiciones": "Inscripción previa"
+            },
+            "lider": "per-016",
+            "fases": {
+              "f1": "Descripción de prueba de la fase 1 para la experiencia.",
+              "f2": "Descripción de prueba de la fase 2 para la experiencia.",
+              "f3": "Descripción de prueba de la fase 3 para la experiencia.",
+              "f4": "Descripción de prueba de la fase 4 para la experiencia.",
+              "f5": "Descripción de prueba de la fase 5 para la experiencia.",
+              "f6": "Descripción de prueba de la fase 6 para la experiencia.",
+              "f7": "Descripción de prueba de la fase 7 para la experiencia.",
+              "f8": "Descripción de prueba de la fase 8 para la experiencia.",
+              "f9": "Descripción de prueba de la fase 9 para la experiencia."
+            },
+            "fases78": "",
+            "actividades": [
+              {
+                "id": "act-cac-01",
+                "nombre": "Actividad de prueba 1",
+                "unidad": "semanas",
+                "duracion": 2,
+                "inicio": 1,
+                "horasSesion": null,
+                "sesionesCantidad": 2,
+                "modalidad": "Presencial",
+                "ambito": "",
+                "sesiones": [
+                  {
+                    "numero": 1,
+                    "etiqueta": "Sesión 1",
+                    "lugares": [
+                      {
+                        "grupo": "UNIVERSIDAD",
+                        "opcion": "Unidad agroambiental"
+                      }
+                    ]
+                  },
+                  {
+                    "numero": 2,
+                    "etiqueta": "Sesión 2",
+                    "lugares": [
+                      {
+                        "grupo": "UNIVERSIDAD",
+                        "opcion": "Unidad agroambiental"
+                      }
+                    ]
+                  }
+                ],
+                "descripcion": "Recorrido guiado y registro de saberes locales.",
+                "evidencia": "Bitácora de actuaciones observadas en el recorrido.",
+                "recursos": [],
+                "software": [],
+                "softwareOtro": "",
+                "f4": true,
+                "f5": false,
+                "trabajoF4": "El participante registra sus observaciones del recorrido.",
+                "trabajoF5": "",
+                "integrantes": null,
+                "instrumentos": [
+                  {
+                    "id": "i-cac-01",
+                    "instrumento": "ins-1",
+                    "instruccion": "Diligenciar al finalizar cada sesión.",
+                    "adjuntos": []
+                  }
+                ],
+                "completa": true
+              }
+            ],
+            "completa": true
+          },
+          {
+            "id": "exp-02",
+            "numero": 2,
+            "nombre": "Encuentro de saberes con productores",
+            "descripcion": "Experiencia de prueba del CAC.",
+            "grupo": "EXTERNA",
+            "poblacion": "pob-e23",
+            "poblacionOtra": "",
+            "caracterizacion": {
+              "perfil": "Productores de la vereda",
+              "cantidad": 20,
+              "rol": "Participantes",
+              "condiciones": "Inscripción previa"
+            },
+            "lider": "per-016",
+            "fases": {
+              "f1": "Descripción de prueba de la fase 1 para la experiencia.",
+              "f2": "Descripción de prueba de la fase 2 para la experiencia.",
+              "f3": "Descripción de prueba de la fase 3 para la experiencia.",
+              "f4": "",
+              "f5": "",
+              "f6": "",
+              "f7": "",
+              "f8": "",
+              "f9": ""
+            },
+            "fases78": "",
+            "actividades": [],
+            "completa": false
+          }
+        ]
+      }
+    ],
+    "articulaciones": [],
+    "noAplica": false,
+    "valorPrueba": true
+  }
+]

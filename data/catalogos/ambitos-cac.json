@@ -1,0 +1,28 @@
+[
+  {
+    "id": "amb-1",
+    "idOrigen": null,
+    "fuente": "Valor de prueba (F-Q-33)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Ámbito de aplicación de prueba 1",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE",
+    "nota": "E2 RF-CAC-ACT-002 pide mostrar «las opciones disponibles para el CAC» sin listarlas."
+  },
+  {
+    "id": "amb-2",
+    "idOrigen": null,
+    "fuente": "Valor de prueba (F-Q-33)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Ámbito de aplicación de prueba 2",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE",
+    "nota": "E2 RF-CAC-ACT-002 pide mostrar «las opciones disponibles para el CAC» sin listarlas."
+  }
+]

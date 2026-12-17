@@ -164,5 +164,37 @@
     "fuente": "E7 50:51; 55:08; 1:10:09; F-Q-21",
     "estadoInfo": "REQUIERE_VALIDACION",
     "descripcion": "Duraciones mencionadas en reunión. Se muestran como ayuda, no como validación (F-Q-21)."
+  },
+  {
+    "id": "estado-finalizacion-cac",
+    "valor": "PLANEACION_FINALIZADA",
+    "valorPrueba": true,
+    "fuente": "HU-72 CA2; F-Q-09",
+    "estadoInfo": "INFORMACION_FALTANTE",
+    "descripcion": "Estado del CAC al finalizar la planeación (catálogo provisional, por definir)."
+  },
+  {
+    "id": "estado-publicacion-cac",
+    "valor": "PUBLICADO_EJECUCION",
+    "valorPrueba": true,
+    "fuente": "HU-72 CA2-CA3; F-Q-09",
+    "estadoInfo": "INFORMACION_FALTANTE",
+    "descripcion": "Estado del CAC al publicarlo para su ejecución (catálogo provisional, por definir)."
+  },
+  {
+    "id": "plataforma-ejecucion-cac",
+    "valor": "Moodle o APP CAC – por validar",
+    "valorPrueba": true,
+    "fuente": "HU-72 CA3; F-Q-09",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "descripcion": "Plataforma de destino de la publicación del CAC."
+  },
+  {
+    "id": "finalizar-requiere-reconocimiento-cac",
+    "valor": true,
+    "valorPrueba": true,
+    "fuente": "HU-72 CA1; F-Q-09",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "descripcion": "La etapa 4 cuenta como completa con al menos una solicitud con los tres Vo. Bo."
   }
 ]

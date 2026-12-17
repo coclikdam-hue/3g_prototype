@@ -1,0 +1,35 @@
+[
+  {
+    "id": "enf-1",
+    "idOrigen": null,
+    "fuente": "E2 RF-CAC-006 (p. 50)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Actuaciones",
+    "estadoInfo": "DOCUMENTADO"
+  },
+  {
+    "id": "enf-2",
+    "idOrigen": null,
+    "fuente": "E2 RF-CAC-006 (p. 50)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Decisiones",
+    "estadoInfo": "DOCUMENTADO"
+  },
+  {
+    "id": "enf-3",
+    "idOrigen": null,
+    "fuente": "E2 RF-CAC-006 (p. 50)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Relaciones",
+    "estadoInfo": "DOCUMENTADO"
+  }
+]

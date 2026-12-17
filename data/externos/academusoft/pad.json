@@ -112,5 +112,43 @@
     "tipoCampo": "CAI",
     "valorPrueba": true,
     "nota": "PAD de prueba de una Ruta de Aprendizaje (E7 52:22)."
+  },
+  {
+    "id": "acpad-cac-001",
+    "idOrigen": "ACAD-CAC-001",
+    "fuente": "Academusoft",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "codigo": "CAC-AGR-001",
+    "nombre": "Saberes agropecuarios y territorio",
+    "programa": "prog-zoo",
+    "planEstudios": "Plan 2024-1",
+    "ubicacionSemestral": 3,
+    "creditos": 2,
+    "prerrequisitos": [],
+    "modalidad": "PREGRADO",
+    "valorPrueba": true,
+    "tipoCampo": "CAC"
+  },
+  {
+    "id": "acpad-cac-002",
+    "idOrigen": "ACAD-CAC-002",
+    "fuente": "Academusoft",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "codigo": "CAC-AGR-002",
+    "nombre": "Cultura del agua en comunidades rurales",
+    "programa": "prog-zoo",
+    "planEstudios": "Plan 2024-1",
+    "ubicacionSemestral": 5,
+    "creditos": 2,
+    "prerrequisitos": [],
+    "modalidad": "PREGRADO",
+    "valorPrueba": true,
+    "tipoCampo": "CAC"
   }
 ]

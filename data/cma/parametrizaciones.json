@@ -140,5 +140,30 @@
     "criteriosPendientes": "F-Q-11",
     "valorPrueba": true,
     "nota": "CAI Genérico de prueba a cargo de la Oficina de Desarrollo Académico (E7 1:09:11–1:09:40). Créditos: valor de prueba."
+  },
+  {
+    "id": "par-cac-001",
+    "idOrigen": null,
+    "fuente": "CMA",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "tipoCampo": "CAC",
+    "origenDatos": "ACADEMICO",
+    "semilla": {
+      "idOrigen": "ACAD-CAC-001",
+      "codigo": "CAC-AGR-001",
+      "nombre": "Saberes agropecuarios y territorio",
+      "programa": "prog-zoo",
+      "facultad": "fac-agr"
+    },
+    "asociaciones": [
+      "prog-zoo"
+    ],
+    "idioma": "ES",
+    "criteriosValidados": false,
+    "aviso": "Criterios del CAC no documentados (F-Q-11)",
+    "valorPrueba": true
   }
 ]

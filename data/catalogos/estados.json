@@ -136,6 +136,32 @@
       "fuente": "E1 RF-AG-012; F-C-01",
       "estadoInfo": "INFORMACION_FALTANTE",
       "nota": "Sin transiciones documentadas; no se simula (F-Q-02)."
+    },
+    {
+      "id": "PLANEACION_FINALIZADA",
+      "codigo": "PLANEACION_FINALIZADA",
+      "nombre": "Planeación finalizada (CAC)",
+      "editable": false,
+      "activo": true,
+      "color": "lila",
+      "cma19": false,
+      "cma20": false,
+      "fuente": "HU-72 CA2 (catálogo provisional)",
+      "estadoInfo": "INFORMACION_FALTANTE",
+      "nota": "Estado provisional del CAC, por definir (F-Q-09)."
+    },
+    {
+      "id": "PUBLICADO_EJECUCION",
+      "codigo": "PUBLICADO_EJECUCION",
+      "nombre": "Publicado para ejecución (CAC)",
+      "editable": false,
+      "activo": true,
+      "color": "verde",
+      "cma19": false,
+      "cma20": false,
+      "fuente": "HU-72 CA2 y CA3 (catálogo provisional)",
+      "estadoInfo": "INFORMACION_FALTANTE",
+      "nota": "Estado provisional del CAC, por definir (F-Q-09)."
     }
   ],
   "transiciones": [
@@ -147,11 +173,12 @@
       "a": "EN_EDICION",
       "accion": "registrar",
       "nombre": "Registrar PAD",
-      "tareas": "CADI T_B05; CAI T_B06",
+      "tareas": "CADI T_B05; CAI T_B06; CAC T_A07",
       "topico": "cma.pad.registrar",
       "aplicaA": [
         "CADI",
-        "CAI"
+        "CAI",
+        "CAC"
       ],
       "grupos": [
         "AdministradorGeneral",
@@ -159,7 +186,8 @@
         "CoordinadorPrograma",
         "AdministradorDirectorPosgrado",
         "CoordinadorPosgrado",
-        "AdministradorCAI"
+        "AdministradorCAI",
+        "AdministradorCAC"
       ],
       "estadoInfo": "REQUIERE_VALIDACION",
       "nota": "Lo ejecuta el sistema al terminar la creación (T_B05); los perfiles de HU-13 lo disparan, incluidos los coordinadores, que no cambian estados manualmente (reglas 3 y 5). Automático por validar (F-Q-06).",
@@ -402,6 +430,44 @@
         "CADI_POSGRADO"
       ],
       "requiereRegla": "efad-no-revisa-posgrado"
+    },
+    {
+      "id": "t-finalizar-cac",
+      "de": [
+        "EN_EDICION"
+      ],
+      "a": "PLANEACION_FINALIZADA",
+      "accion": "finalizar",
+      "nombre": "Finalizar planeación del CAC",
+      "tareas": "CAC T_F01 a T_F03",
+      "topico": "cma.estado.cac",
+      "aplicaA": [
+        "CAC"
+      ],
+      "grupos": [
+        "LiderCAC"
+      ],
+      "estadoInfo": "PROPUESTA_TECNICA",
+      "nota": "Finalización y estados del CAC por definir (F-Q-09)."
+    },
+    {
+      "id": "t-publicar-cac",
+      "de": [
+        "PLANEACION_FINALIZADA"
+      ],
+      "a": "PUBLICADO_EJECUCION",
+      "accion": "publicar",
+      "nombre": "Publicar el CAC para su ejecución",
+      "tareas": "CAC T_F04",
+      "topico": "cma.cac.publicar-ejecucion",
+      "aplicaA": [
+        "CAC"
+      ],
+      "grupos": [
+        "LiderCAC"
+      ],
+      "estadoInfo": "PROPUESTA_TECNICA",
+      "nota": "Plataforma de destino por validar (F-Q-09)."
     }
   ]
 }
