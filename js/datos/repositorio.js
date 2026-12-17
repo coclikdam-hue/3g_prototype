@@ -69,6 +69,11 @@ export const escenarios = () => adaptador.escenarios();
  */
 export async function cargarEscenario(id) {
   const esc = await adaptador.leerEscenario(id);
+  // «eliminar»: [{ entidad, filtros }]; un filtro { distinto: v } excluye ese valor.
+  for (const { entidad, filtros } of esc.eliminar || []) {
+    const f = Object.fromEntries(Object.entries(filtros || {}).map(([k, v]) => [k, v && typeof v === 'object' && 'distinto' in v ? (x) => x !== v.distinto : v]));
+    for (const r of await adaptador.listar(entidad, f)) await eliminar(entidad, r.id);
+  }
   for (const [entidad, registros] of Object.entries(esc.cambios || {})) {
     for (const r of registros) {
       const existe = await adaptador.obtener(entidad, r.id);

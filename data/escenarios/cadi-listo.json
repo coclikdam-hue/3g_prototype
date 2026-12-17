@@ -619,5 +619,28 @@
         "fuenteDatos": "M02, M04 y M05 (datos de ejemplo de HU-18 a HU-25); textos de actividades de prueba"
       }
     ]
-  }
+  },
+  "eliminar": [
+    {
+      "entidad": "revisiones",
+      "filtros": {
+        "pad": "pad-0018"
+      }
+    },
+    {
+      "entidad": "correspondencias",
+      "filtros": {
+        "pad": "pad-0018"
+      }
+    },
+    {
+      "entidad": "bitacora",
+      "filtros": {
+        "pad": "pad-0018",
+        "estadoAnterior": {
+          "distinto": null
+        }
+      }
+    }
+  ]
 }

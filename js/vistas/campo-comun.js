@@ -14,7 +14,7 @@ import { icono } from '../componentes/iconos.js';
 import * as ui from '../componentes/ui.js';
 
 /** Incremento construido: los apartados de incrementos posteriores se muestran deshabilitados. */
-export const INCREMENTO = 4;
+export const INCREMENTO = 5;
 
 export const NIVEL = (pad) => (String(pad.tipo || '').endsWith('POSGRADO') ? 'Posgrado' : 'Pregrado');
 
@@ -73,10 +73,11 @@ export function completitud(planeacion, apartados, etapas) {
 export async function cargar(id) {
   const pad = await repo.obtener('pads', id);
   if (!pad || !filtrarPorAmbito([pad]).length) return null;
-  const [pl, apartados, etapas, programa, facultad, par, reglas] = await Promise.all([
+  const [pl, apartados, etapas, programa, facultad, par, reglas, observaciones] = await Promise.all([
     repo.listar('planeaciones', { pad: id }), repo.listar('apartadosCadi'), repo.listar('etapasProblema'),
     repo.obtener('programas', pad.programa), repo.obtener('facultades', pad.facultad),
     pad.parametrizacion ? repo.obtener('parametrizaciones', pad.parametrizacion) : null, repo.listar('reglas'),
+    repo.listar('revisiones', { pad: id }),
   ]);
   apartados.sort((a, b) => a.orden - b.orden);
   const planeacion = pl[0] || planeacionVacia(pad);
@@ -88,6 +89,7 @@ export async function cargar(id) {
     : !editableEstado ? `El PAD está en «${estadoCatalogo(pad.estado)?.nombre}»: la edición está bloqueada (E7 47:53).` : '';
   return {
     pad, planeacion, apartados, etapas, programa, facultad, par,
+    observaciones: observaciones.sort((x, y) => String(x.fecha).localeCompare(y.fecha)),
     regla: (rid) => reglas.find((r) => r.id === rid)?.valor,
     editable: esGestor && editableEstado, motivo,
     comp: completitud(planeacion, apartados, etapas),
@@ -120,12 +122,27 @@ export const PESTANAS = [
   { id: 'recursos', texto: 'Recursos', icono: 'libro' },
   { id: 'acciones', texto: 'Acciones formativas', icono: 'planta' },
   { id: 'evidencias', texto: 'Evidencias', icono: 'imagen', deshabilitada: true, nota: 'Fuera del alcance: la evidencia y la valoración ocurren en Moodle (D-12)' },
-  { id: 'revision', texto: 'Revisión', icono: 'lupa', deshabilitada: true, nota: 'Se construye en el Incremento 5 (HU-40 a HU-43)' },
-  { id: 'publicacion', texto: 'Publicación', icono: 'enviar', deshabilitada: true, nota: 'Virtualización: registro del ID Moodle, Incremento 5 (D-12)' },
+  { id: 'revision', texto: 'Revisión', icono: 'lupa' },
+  { id: 'publicacion', texto: 'Publicación', icono: 'enviar', nota: 'Virtualización: registro del ID del curso Moodle (D-12)' },
 ];
 
+/** Observaciones sin atender por apartado (HU-42 CA1). Las observaciones generales van a «revision». */
+export const obsPendientes = (ctx, claves) => (ctx.observaciones || []).filter((o) => o.devuelta && !o.atendida && (!claves || claves.includes(o.apartado)));
+const clavesDeRuta = (ctx, ruta) => (ruta === 'revision' ? ['general'] : ctx.apartados.filter((a) => a.ruta === ruta).map((a) => a.clave));
+
 export function pestanasCampo(ctx, activa) {
-  return ui.pestanas(PESTANAS, activa).replace('class="pestanas"', 'class="pestanas pestanas--campo"').replace(/data-pestana="([a-z]+)"/g, (m, id) => `${m} data-ir="#/campos/${esc(ctx.pad.id)}/${id}"`);
+  let html = ui.pestanas(PESTANAS, activa).replace('class="pestanas"', 'class="pestanas pestanas--campo"').replace(/data-pestana="([a-z]+)"/g, (m, id) => `${m} data-ir="#/campos/${esc(ctx.pad.id)}/${id}"`);
+  // Marca de observaciones pendientes en cada pestaña (HU-42 CA1)
+  PESTANAS.forEach((p) => {
+    const n = obsPendientes(ctx, clavesDeRuta(ctx, p.id)).length;
+    if (n) html = html.replace(new RegExp(`(data-pestana="${p.id}"[^>]*>)([\\s\\S]*?)(</button>)`), `$1$2<span class="pestana__obs" title="${n} observación(es) sin atender">${n}</span>$3`);
+  });
+  const obs = activa ? obsPendientes(ctx, clavesDeRuta(ctx, activa)) : [];
+  const nombre = (clave) => ctx.apartados.find((a) => a.clave === clave)?.nombre || 'General';
+  const aviso = obs.length && activa !== 'revision' ? `<div class="obs-aviso" role="note">${icono('alerta', 18)}<div><b>Observaciones del revisor (${obs.length})</b>
+    <ul>${obs.map((o) => `<li><b>${esc(nombre(o.apartado))}:</b> ${esc(o.observacion)} <small class="texto-3">· nivel ${esc(o.nivel)}</small></li>`).join('')}</ul>
+    <a href="#/campos/${esc(ctx.pad.id)}/revision">Marcar como atendidas en la pestaña Revisión</a></div></div>` : '';
+  return html + aviso;
 }
 
 export function montarNavegacion(cont) {

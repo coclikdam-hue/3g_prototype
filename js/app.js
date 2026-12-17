@@ -29,6 +29,8 @@ import * as campoActividad from './vistas/campo-actividad.js';
 import * as campoRecursos from './vistas/campo-recursos.js';
 import * as campoAcciones from './vistas/campo-acciones.js';
 import * as campoDocumento from './vistas/campo-documento.js';
+import * as campoRevision from './vistas/campo-revision.js';
+import * as campoPublicacion from './vistas/campo-publicacion.js';
 
 const MODULOS = ['recursos', 'analitica', 'credenciales'];
 const MENU = ['campos', 'planeacion', 'recursos', 'analitica', 'credenciales', 'administracion'];
@@ -54,7 +56,7 @@ async function arrancar() {
 
   enrutador.ruta('/inicio', (c) => inicio.render(c), { titulo: 'Inicio' });
   MODULOS.forEach((m) => enrutador.ruta(`/${m}`, (c) => modulo.render(c, { idMenu: m }), { titulo: m }));
-  enrutador.ruta('/campos', (c) => misCampos.render(c), { titulo: 'Mis campos' });
+  enrutador.ruta('/campos', (c, p) => misCampos.render(c, p), { titulo: 'Mis campos' });
   enrutador.ruta('/campos/:id', (c, p) => campoTablero.render(c, p), { titulo: 'Tablero del campo' });
   enrutador.ruta('/campos/:id/contexto', (c, p) => campoContexto.render(c, p), { titulo: 'Contexto académico' });
   enrutador.ruta('/campos/:id/pad', (c, p) => campoPad.render(c, p), { titulo: 'PAD' });
@@ -64,6 +66,8 @@ async function arrancar() {
   enrutador.ruta('/campos/:id/actividades', (c, p) => campoActividades.render(c, p), { titulo: 'Etapas y actividades' });
   enrutador.ruta('/campos/:id/actividad/:act', (c, p) => campoActividad.render(c, p), { titulo: 'Actividad' });
   enrutador.ruta('/campos/:id/acciones', (c, p) => campoAcciones.render(c, p), { titulo: 'Acciones formativas' });
+  enrutador.ruta('/campos/:id/revision', (c, p) => campoRevision.render(c, p), { titulo: 'Revisión' });
+  enrutador.ruta('/campos/:id/publicacion', (c, p) => campoPublicacion.render(c, p), { titulo: 'Publicación' });
   enrutador.ruta('/campos/:id/documento', (c, p) => campoDocumento.render(c, p), { titulo: 'Descargar PDF' });
   enrutador.ruta('/campos/:id/recursos', (c, p) => campoRecursos.render(c, p), { titulo: 'Recursos del campo' });
   enrutador.ruta('/administracion', (c) => administracion.render(c), { titulo: 'Administración' });

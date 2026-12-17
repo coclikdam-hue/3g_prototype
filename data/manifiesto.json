@@ -217,6 +217,18 @@
       "nombre": "CADI con estructura completa",
       "descripcion": "pad-0018 con las fases de la MCA descritas y todas las actividades completas; solo faltan las acciones formativas antes de finalizar.",
       "archivo": "escenarios/cadi-listo.json"
+    },
+    {
+      "id": "cadi-en-revision",
+      "nombre": "CADI en revisión",
+      "descripcion": "pad-0018 completo y en «En revisión», listo para que el Revisor Facultad lo observe o lo apruebe.",
+      "archivo": "escenarios/cadi-en-revision.json"
+    },
+    {
+      "id": "recorrido-cadi",
+      "nombre": "Recorrido CADI completo",
+      "descripcion": "Deja pad-0018 al inicio (En edición, planeación completa y sin observaciones) para repetir la demostración de principio a fin.",
+      "archivo": "escenarios/recorrido-cadi.json"
     }
   ]
 }

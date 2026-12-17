@@ -207,10 +207,14 @@
         "RevisorPosgrados",
         "RevisorEFAD",
         "AdministradorCAI",
-        "RevisorGeneral"
+        "RevisorGeneral",
+        "CoordinadorPrograma",
+        "CoordinadorPosgrado"
       ],
       "estadoInfo": "CONTRADICCION_DOCUMENTAL",
-      "nota": "Permisos del coordinador en contradicción (F-C-03, F-Q-04). Observar desde «En revisión (observado)» es propuesta técnica."
+      "nota": "Permisos del coordinador en contradicción (F-C-03, F-Q-04). Observar desde «En revisión (observado)» es propuesta técnica.",
+      "permiteConRegla": "coordinador-puede-observar",
+      "notaRegla": "F-C-03: el coordinador «observa o devuelve» (E7), pero E2 reglas 3 y 5 le impiden cambiar estados. Se decide con la regla de prueba coordinador-puede-observar (F-Q-04)."
     },
     {
       "id": "t-reenviar",
@@ -332,6 +336,72 @@
       ],
       "estadoInfo": "REQUIERE_VALIDACION",
       "nota": "Virtualización del CAI por validar (F-Q-20)."
+    },
+    {
+      "id": "t-aprobar-posgrado",
+      "de": [
+        "EN_REVISION",
+        "EN_REVISION_OBS"
+      ],
+      "a": "APROBADO_FACULTAD",
+      "accion": "aprobarFacultad",
+      "nombre": "Aprobar en nivel Posgrados",
+      "tareas": "CADI T_D07 (Posgrado)",
+      "topico": "cma.estado.aprobado-facultad",
+      "aplicaA": [
+        "CADI"
+      ],
+      "soloTipo": [
+        "CADI_POSGRADO"
+      ],
+      "grupos": [
+        "RevisorPosgrados"
+      ],
+      "estadoInfo": "INFORMACION_FALTANTE",
+      "nota": "Estado destino de Posgrados no documentado; por defecto «Aprobado–Facultad» (F-Q-16)."
+    },
+    {
+      "id": "t-observar-efad",
+      "de": [
+        "APROBADO_FACULTAD"
+      ],
+      "a": "OBSERVADO",
+      "accion": "observar",
+      "nombre": "Observar en nivel EFAD",
+      "tareas": "CADI T_D08, G_D05 [Observado]",
+      "topico": "cma.estado.observado",
+      "aplicaA": [
+        "CADI",
+        "CAI"
+      ],
+      "grupos": [
+        "RevisorEFAD"
+      ],
+      "estadoInfo": "CONTRADICCION_DOCUMENTAL",
+      "nota": "Permisos del coordinador en contradicción (F-C-03, F-Q-04). Observar desde «En revisión (observado)» es propuesta técnica."
+    },
+    {
+      "id": "t-virtualizar-sin-efad",
+      "de": [
+        "APROBADO_FACULTAD"
+      ],
+      "a": "APROBADO_VIRTUALIZADO",
+      "accion": "virtualizar",
+      "nombre": "Virtualizar sin revisión EFAD",
+      "tareas": "CADI T_E02–T_E04 (si la EFAD no revisa Posgrado)",
+      "topico": "cma.estado.aprobado-virtualizado",
+      "aplicaA": [
+        "CADI"
+      ],
+      "grupos": [
+        "Virtualidad"
+      ],
+      "estadoInfo": "REQUIERE_VALIDACION",
+      "nota": "F-Q-01",
+      "soloTipo": [
+        "CADI_POSGRADO"
+      ],
+      "requiereRegla": "efad-no-revisa-posgrado"
     }
   ]
 }

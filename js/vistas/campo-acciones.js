@@ -42,7 +42,7 @@ export async function render(cont, { id }) {
 
         <section class="tarjeta">
           <div class="fila fila--entre"><h2 class="tarjeta__titulo" style="margin:0">${icono('chispa', 22)}Mejoras de aprendizaje
-            ${ui.marca('CONTRADICCION_DOCUMENTAL', 'E1 RF-CADIP-032 y RF-CADIPOS-035 dicen «seleccionar» mejoras; E2 RF-CADIP-025 dice «registrar». Se seleccionan de un catálogo de prueba (Q-4.2-05).')}</h2>
+            ${ui.marca('DOCUMENTADO', 'E1 RF-CADIP-032 y RF-CADIPOS-035: «seleccionar las mejoras de aprendizaje aplicables». E2 RF-CADIP-025 dice «registrar». Decisión del 17-12-2026: como el profesor elige de una lista, se usa «seleccionar».')}</h2>
             <span id="cuenta-mejoras"></span></div>
           <p class="subtitulo">Seleccione como mínimo ${c.MIN_MEJORAS} mejoras (RF-CADIP-025).</p>
           <ul class="lista-checks">${mejoras.map((m) => `<li><label class="check"><input type="checkbox" name="mejora" value="${esc(m.id)}" data-editar ${a.mejoras.includes(m.id) ? 'checked' : ''}>

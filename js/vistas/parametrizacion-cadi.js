@@ -227,8 +227,8 @@ async function pasoManual(zona, cont) {
       <div class="campo"><label class="obligatorio">Código</label><input class="control" name="codigo" data-obligatorio placeholder="Ej.: PAD-CADI-0031"></div>
       <div class="campo"><label class="obligatorio">Nombre</label><input class="control" name="nombre" data-obligatorio></div>
       <div class="campo"><label class="obligatorio">Programa</label><select class="control" name="programa" data-obligatorio><option value="">Seleccione…</option>${programas.map((p) => `<option value="${esc(p.id)}">${esc(p.nombre)}</option>`).join('')}</select></div>
-      <div class="rejilla rejilla--2"><div class="campo"><label class="obligatorio">Ubicación semestral</label>${ui.numero('ubicacionSemestral', 1, { min: 1, max: 12 })}</div>
-        <div class="campo"><label class="obligatorio">Créditos</label>${ui.numero('creditos', 2, { min: 1, max: 12 })}</div></div>
+      <div class="rejilla rejilla--2"><div class="campo"><label class="obligatorio">${icono('calendario', 18)}Ubicación semestral</label>${ui.numero('ubicacionSemestral', 1, { min: 1, max: 12 })}</div>
+        <div class="campo"><label class="obligatorio">${icono('base', 18)}Créditos</label>${ui.numero('creditos', 2, { min: 1, max: 12 })}</div></div>
       <div class="fila" style="grid-column:1/-1;justify-content:space-between"><button type="button" class="btn btn--suave" id="cancelar">Volver a la consulta</button><button class="btn btn--primario">${icono('flecha', 18)}Continuar al resumen</button></div>
     </form></section>`;
   ui.montarNumeros(zona);

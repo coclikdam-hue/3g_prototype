@@ -80,5 +80,29 @@
     "fuente": "HU-38 CA3; F-Q-12",
     "estadoInfo": "REQUIERE_VALIDACION",
     "descripcion": "Exige al finalizar como mínimo una solución de problema y dos experiencias formativas. Desactivada por defecto."
+  },
+  {
+    "id": "coordinador-puede-observar",
+    "valor": false,
+    "valorPrueba": true,
+    "fuente": "F-C-03; F-Q-04; E7 46:39; E2 reglas 3 y 5",
+    "estadoInfo": "CONTRADICCION_DOCUMENTAL",
+    "descripcion": "Permite que el Coordinador de programa o de Posgrado devuelva el PAD con observaciones aunque no cambia estados."
+  },
+  {
+    "id": "estado-aprobacion-posgrado",
+    "valor": "APROBADO_FACULTAD",
+    "valorPrueba": true,
+    "fuente": "HU-43 CA2; F-Q-16",
+    "estadoInfo": "INFORMACION_FALTANTE",
+    "descripcion": "Estado al que pasa un CADI de Posgrado aprobado por el nivel Posgrados."
+  },
+  {
+    "id": "efad-no-revisa-posgrado",
+    "valor": false,
+    "valorPrueba": true,
+    "fuente": "HU-44 CA3; F-Q-01",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "descripcion": "Si está activa, los CADI de Posgrado aprobados por Posgrados saltan la revisión EFAD y pasan a Virtualidad."
   }
 ]

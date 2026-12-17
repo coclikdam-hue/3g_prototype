@@ -10,8 +10,17 @@ import { icono } from '../componentes/iconos.js';
 import { catalogo } from '../flujo/maquina-estados.js';
 import * as ui from '../componentes/ui.js';
 import { completitud, NIVEL, planeacionVacia } from './campo-comun.js';
+import * as bandejas from './bandejas.js';
+import { REVISORES } from '../servicios/revision.js';
 
-export async function render(cont) {
+export async function render(cont, { query = {} } = {}) {
+  const grupo = perfilActivo()?.grupo;
+  const conBandeja = REVISORES.includes(grupo) || grupo === 'Virtualidad';
+  if (conBandeja && query.vista !== 'todos') {
+    await (grupo === 'Virtualidad' ? bandejas.virtualidad(cont) : bandejas.revision(cont));
+    cont.querySelector('header')?.insertAdjacentHTML('beforeend', '<p style="margin:6px 0 0"><a href="#/campos?vista=todos">Ver todos los campos del ámbito (consulta)</a></p>');
+    return;
+  }
   const [pads, programas, planeaciones, apartados, etapas] = await Promise.all([
     repo.listar('pads'), repo.listar('programas'), repo.listar('planeaciones'), repo.listar('apartadosCadi'), repo.listar('etapasProblema')]);
   const p = perfilActivo();
@@ -25,7 +34,7 @@ export async function render(cont) {
   });
   cont.innerHTML = `${ui.migas([{ texto: 'Mis campos' }])}
     <header class="fila fila--entre" style="margin-bottom:16px">
-      <div><h1 class="titulo-seccion" style="margin:0">Mis campos</h1>
+      <div>${conBandeja ? `<p style="margin:0 0 6px"><a href="#/campos">${icono('flecha', 14, 'ico--girar')} Volver a la bandeja</a></p>` : ''}<h1 class="titulo-seccion" style="margin:0">Mis campos</h1>
       <p class="subtitulo">${esGestor ? 'Campos de aprendizaje asignados para su planeación.' : `Campos del ámbito del perfil ${esc(p?.rotulo)} (consulta).`}
         ${ui.marca('DOCUMENTADO', 'E2 RF-CMA-GES-001 a 003 (p. 8)')}</p></div>
     </header>

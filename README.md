@@ -19,8 +19,9 @@ python -m http.server 8000      # o: npx http-server -p 8000
 | 1. CADI fases A y B: parametrización y registro de PAD | HU-08 a HU-15 | Aprobado |
 | 2. CADI: Mis campos y planeación «Este es tu CADI» | HU-16 a HU-22 | Aprobado |
 | 3. CADI fase C: Estructura (problema, experiencias, actividades, recursos) | HU-23 a HU-35 | Aprobado |
-| 4. CADI: acciones formativas y finalización | HU-36 a HU-39 | Construido, en revisión |
-| 5 a 8 | HU-40 a HU-77 | Pendientes |
+| 4. CADI: acciones formativas y finalización | HU-36 a HU-39 | Aprobado |
+| 5. CADI: revisión, aprobación y virtualización (fases D y E) | HU-40 a HU-46 | Construido, en revisión |
+| 6 a 8 | HU-47 a HU-77 | Pendientes |
 
 ## Estructura (sección 2.1)
 - `index.html` — SPA con menú lateral, encabezado y contenedor de vistas.
@@ -69,6 +70,13 @@ Los registros llevan `id`, `idOrigen`, `fuente`, `estado`, `fechaCreacion`, `fec
 - Escenarios de demostración en `data/escenarios/` (lanzador ▦): «CADI incompleto» (REA al 90 % y etapa 4 sin actividad) y «CADI con estructura completa» (solo faltan las acciones formativas). «Restablecer datos de demostración» los deshace.
 - Catálogos nuevos (valores de prueba): `postulados.json`, `mejoras.json`. Regla nueva: `minimos-problema-experiencias` (desactivada, F-Q-12).
 
+## Rutas del incremento 5
+- `#/campos` para Revisor Facultad, Revisor Posgrados y Revisor EFAD muestra la bandeja de revisión de su nivel; para Virtualidad, la bandeja de PAD por virtualizar. «Ver todos los campos del ámbito» abre la lista de consulta (`#/campos?vista=todos`).
+- `#/campos/:id/revision` → pestaña Revisión: el revisor agrega observaciones por apartado, devuelve o aprueba; el profesor ve las observaciones, las marca como atendidas y vuelve a finalizar. Las pestañas y el tablero marcan los apartados con observaciones sin atender.
+- `#/campos/:id/publicacion` → pestaña Publicación: «Simular montaje» en Moodle, registro obligatorio del ID del curso y cierre en «Aprobado–Virtualizado», con la trazabilidad completa.
+- Escenarios nuevos: «CADI en revisión» y «Recorrido CADI completo» (deja pad-0018 al inicio y borra sus observaciones, correspondencias y cambios de estado posteriores al registro).
+- Transiciones nuevas en `estados.json`: aprobación de Posgrados, observación EFAD y virtualización sin EFAD (solo con la regla `efad-no-revisa-posgrado`). Reglas nuevas: `coordinador-puede-observar` (desactivada, F-C-03), `estado-aprobacion-posgrado` (F-Q-16), `efad-no-revisa-posgrado` (desactivada, F-Q-01). Se cambian en la consola de depuración.
+
 ## Herramientas
 - `#/componentes` — galería de componentes (HU-05).
 - `#/depuracion` — entidades cargadas, motor de estados con permisos y bitácora, sistemas simulados y tópicos.
@@ -92,6 +100,10 @@ Los registros llevan `id`, `idOrigen`, `fuente`, `estado`, `fechaCreacion`, `fec
 - Objetivos de las etapas y secciones de la semana no documentados: se muestran «por definir».
 - Pantallas pequeñas (≤ 760 px): el menú lateral se abre con el botón de menú del encabezado; pestañas, pasos y tablas se desplazan en horizontal; los bloques se apilan (`css/movil.css`, propuesta técnica: los mockups solo muestran escritorio).
 - Los adjuntos (recursos propios, instrumentos) solo guardan el nombre del archivo; vista y descarga simuladas.
-- Las mejoras se seleccionan de un catálogo de prueba: E1 dice «seleccionar» y E2 dice «registrar» (contradicción marcada).
+- Mejoras: se usa «seleccionar» porque el profesor elige de una lista (E1 RF-CADIP-032 y RF-CADIPOS-035, «mejoras de aprendizaje aplicables»); E2 RF-CADIP-025 dice «registrar». Decisión del 17-12-2026. El catálogo sigue con valores de prueba (Q-4.2-05).
 - Antes de pasar a «En revisión» se pide confirmación (propuesta del prototipo); el paso automático sigue por validar (F-Q-03).
 - El PDF usa la impresión del navegador; las URL del CGCA quedan visibles y enlazadas.
+- Orden de revisión Facultad (Pregrado) o Posgrados → EFAD → Virtualidad (propuesta, F-Q-01). Posgrados aprueba a «Aprobado–Facultad» por defecto (F-Q-16).
+- Las observaciones se acumulan como «sin enviar» y se envían al devolver; «Aprobar» se deshabilita mientras haya observaciones sin enviar. Al devolver se notifica al profesor en la campana.
+- El coordinador puede registrar observaciones; devolver depende de la regla de prueba `coordinador-puede-observar` (contradicción F-C-03).
+- El montaje en Moodle es manual y fuera del CMA; el prototipo lo simula y no ofrece exportación (F-Q-08).

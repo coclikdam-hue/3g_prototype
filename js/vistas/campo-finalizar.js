@@ -74,6 +74,7 @@ export function finalizar(ctx, alTerminar) {
     titulo: 'Finalizar planeación',
     cuerpo: `${ui.aviso('Todos los apartados obligatorios están completos.', '', 'checkCirculo')}
       <p>Al confirmar, el PAD pasa a <b>«${esc(estadoCatalogo(destino)?.nombre)}»</b> y la edición queda bloqueada hasta que un revisor lo observe (E7 47:53).</p>
+      ${c.obsPendientes(ctx).length ? ui.aviso(`Quedan ${c.obsPendientes(ctx).length} observación(es) sin marcar como atendidas. Puede enviar igual; el revisor las verá.`, 'ambar', 'alerta') : ''}
       <p class="subtitulo">Paso automático a «En revisión» ${ui.marca('REQUIERE_VALIDACION', 'F-Q-03')}. La confirmación previa es una propuesta técnica del prototipo.</p>`,
     pie: '<button class="btn btn--suave" data-cerrar>Cancelar</button><button class="btn btn--primario" id="ok-finalizar">Enviar a revisión</button>',
   });

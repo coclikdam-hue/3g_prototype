@@ -1,6 +1,7 @@
 /* Estructura general: menú lateral, encabezado y área de contenido (HU-02). */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
+:root { color-scheme: light; } /* el prototipo solo tiene tema claro: evita controles oscuros del sistema */
 body { font-family: var(--fuente); font-size: var(--t-md); color: var(--texto); background: var(--fondo); -webkit-font-smoothing: antialiased; }
 button, input, select, textarea { font: inherit; color: inherit; }
 a { color: var(--verde-primario); }

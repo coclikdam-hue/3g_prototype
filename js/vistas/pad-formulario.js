@@ -123,10 +123,10 @@ async function pintar(cont) {
           <div class="campo"><label class="${obl('programa')}">${icono('birrete', 18)}Programa ${desdePar('programa')}</label>
             <select class="control" name="programa"><option value="">Seleccione…</option>${progs.map((x) => `<option value="${esc(x.id)}" ${x.id === p.programa ? 'selected' : ''}>${esc(x.nombre)}</option>`).join('')}</select></div>
           <div class="rejilla rejilla--2">
-            <div class="campo"><label class="${obl('creditos')}">Créditos ${desdePar('creditos')}</label>${ui.numero('creditos', p.creditos ?? '', { min: 1, max: 12 })}</div>
-            <div class="campo"><label class="${obl('ubicacionSemestral')}">Ubicación semestral ${desdePar('ubicacionSemestral')}</label>${ui.numero('ubicacionSemestral', p.ubicacionSemestral ?? '', { min: 1, max: 12 })}</div>
+            <div class="campo"><label class="${obl('creditos')}">${icono('base', 18)}Créditos ${desdePar('creditos')}</label>${ui.numero('creditos', p.creditos ?? '', { min: 1, max: 12 })}</div>
+            <div class="campo"><label class="${obl('ubicacionSemestral')}">${icono('calendario', 18)}Ubicación semestral ${desdePar('ubicacionSemestral')}</label>${ui.numero('ubicacionSemestral', p.ubicacionSemestral ?? '', { min: 1, max: 12 })}</div>
           </div>
-          <div class="campo"><label class="${obl('relacion')}">Relación ${ui.marca('INFORMACION_FALTANTE', 'Significado y valores del campo «Relación» no definidos (Q-HU-02)')}</label><input class="control" name="relacion" value="${esc(p.relacion)}" placeholder="Valor de prueba"></div>
+          <div class="campo"><label class="${obl('relacion')}">${icono('sincronizar', 18)}Relación ${ui.marca('INFORMACION_FALTANTE', 'Significado y valores del campo «Relación» no definidos (Q-HU-02)')}</label><input class="control" name="relacion" value="${esc(p.relacion)}" placeholder="Valor de prueba"></div>
           <div class="campo" style="grid-column:1/-1"><label class="${obl('prerrequisitos')}">${icono('nodos', 18)}Prerrequisitos ${desdePar('prerrequisitos')}</label><div id="prerrequisitos"></div></div>
           ${regla('campos-propuestos-m03') ? `
           <div class="campo"><label>Título del PAD ${ui.marca('REQUIERE_VALIDACION', 'Campo del mockup M03 sin respaldo documental (D-05)')}</label><input class="control" name="tituloPad" value="${esc(p.tituloPad)}"></div>

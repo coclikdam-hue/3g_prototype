@@ -9,10 +9,13 @@ import { ahora } from '../nucleo/util.js';
 
 let estados = [];
 let transiciones = [];
+let reglas = [];
+const regla = (id) => reglas.find((r) => r.id === id)?.valor;
 
 export async function iniciar() {
   estados = await repo.listar('estados');
   transiciones = await repo.listar('transiciones');
+  reglas = await repo.listar('reglas');
 }
 
 export const catalogo = () => estados;
@@ -26,7 +29,9 @@ function evaluar(t, registro, perfil) {
   if (!t.aplicaA.includes(tipoCampo)) return `La transición «${t.nombre}» no aplica a ${tipoCampo}.`;
   if (t.soloTipo && !t.soloTipo.includes(registro.tipo)) return `«${t.nombre}» solo aplica a ${t.soloTipo.join(', ')}.`;
   if (!perfil) return 'No hay perfil activo.';
-  if (perfil.cambiaEstados === false && t.ejecuta !== 'Sistema') return `El perfil ${perfil.rotulo} puede consultar y gestionar, pero no cambiar estados (E2 reglas 3 y 5).`;
+  if (t.requiereRegla && !regla(t.requiereRegla)) return `«${t.nombre}» solo aplica si la regla «${t.requiereRegla}» está activa (${t.nota || 'por validar'}).`;
+  const excepcion = t.permiteConRegla && regla(t.permiteConRegla);
+  if (perfil.cambiaEstados === false && t.ejecuta !== 'Sistema' && !excepcion) return `El perfil ${perfil.rotulo} puede consultar y gestionar, pero no cambiar estados (E2 reglas 3 y 5).`;
   if (!t.grupos.includes(perfil.grupo)) return `«${t.nombre}» la ejecuta: ${t.grupos.join(', ')}.`;
   return null;
 }
@@ -50,13 +55,15 @@ export async function cambiarEstado(registro, destino, perfil, { comentario = ''
   const dest = estado(destino);
   if (!dest) return { ok: false, motivo: `El estado «${destino}» no existe en el catálogo.` };
   if (!dest.activo) return { ok: false, motivo: `El estado «${dest.nombre}» está inactivo: no tiene transiciones documentadas (F-Q-02).` };
-  const t = transiciones.find((x) => x.de.includes(actual) && x.a === destino && x.aplicaA.includes(registro.tipoCampo || 'CADI'));
-  if (!t) {
+  reglas = await repo.listar('reglas'); // las reglas de prueba se pueden cambiar en la sesión
+  // Puede haber varias transiciones al mismo destino (p. ej. Facultad o Posgrados): se usa la primera permitida.
+  const candidatas = transiciones.filter((x) => x.de.includes(actual) && x.a === destino && x.aplicaA.includes(registro.tipoCampo || 'CADI'));
+  if (!candidatas.length) {
     const de = actual ? estado(actual)?.nombre || actual : '(sin estado)';
     return { ok: false, motivo: `No hay una transición definida de «${de}» a «${dest.nombre}».` };
   }
-  const motivo = evaluar(t, registro, perfil);
-  if (motivo) return { ok: false, motivo };
+  const t = candidatas.find((x) => !evaluar(x, registro, perfil));
+  if (!t) return { ok: false, motivo: evaluar(candidatas[0], registro, perfil) };
 
   const guardado = await repo.guardar(entidad, { ...registro, estado: destino });
   await repo.guardar('bitacora', {

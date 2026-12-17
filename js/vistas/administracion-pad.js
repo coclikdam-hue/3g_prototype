@@ -81,7 +81,7 @@ function acciones(f) {
   return `<div class="acciones">
     ${editable ? ui.accion('lapiz', 'Editar', `data-editar="${esc(f.id)}" data-grupos="${g}"`) : ui.accion('lapiz', `Editar: no disponible en estado «${motor.estado(f.estado)?.nombre}»`, 'disabled')}
     ${ui.accion('usuarios', 'Responsables', `data-responsables="${esc(f.id)}"`)}
-    ${tieneGrupo(REVISORES) ? ui.accion('lupa', 'Revisar: se construye en el Incremento 5 (HU-40)', 'disabled') : ''}
+    ${tieneGrupo(REVISORES) ? ui.accion('lupa', 'Revisar (HU-40)', `data-revisar="${esc(f.id)}"`) : ''}
     ${ui.accion('sincronizar', cambia ? 'Gestionar estado' : 'Gestionar estado: su perfil no cambia estados (E2 reglas 3 y 5)', `data-estado="${esc(f.id)}" ${cambia && tieneGrupo(ADMIN_PAD) ? '' : 'disabled'}`)}
     ${ui.accion('historial', 'Versiones (bitácora)', `data-versiones="${esc(f.id)}"`)}
     ${ui.accion('documento', 'Descargar PDF de la planeación (HU-39)', `data-pdf="${esc(f.id)}"`)}
@@ -92,6 +92,7 @@ function acciones(f) {
 }
 
 function conectarAcciones(tb, cont) {
+  tb.querySelectorAll('[data-revisar]').forEach((b) => b.addEventListener('click', () => { location.hash = `#/campos/${b.dataset.revisar}/revision`; }));
   tb.querySelectorAll('[data-pdf]').forEach((b) => b.addEventListener('click', () => { location.hash = `#/campos/${b.dataset.pdf}/documento`; }));
   tb.querySelectorAll('[data-editar]').forEach((b) => b.addEventListener('click', () => { location.hash = `#/planeacion/${b.dataset.editar}/editar`; }));
   tb.querySelectorAll('[data-responsables]').forEach((b) => b.addEventListener('click', () => responsables(b.dataset.responsables, cont)));

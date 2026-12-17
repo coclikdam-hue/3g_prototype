@@ -24,7 +24,8 @@ export async function render(cont, { id }) {
   const bit = await bitacora(pad.id);
   const ultima = bit.length ? bit.reduce((a, b) => (a.fecha > b.fecha ? a : b)).fecha : pad.fechaActualizacion;
   const actualizacion = [ultima, planeacion.fechaActualizacion].filter(Boolean).sort().pop();
-  const iTramo = Math.max(0, TRAMOS.findIndex((t) => t.estados.includes(pad.estado)));
+  // «Aprobado–Virtualizado» cierra el flujo: los tres tramos quedan completados (HU-46 CA2).
+  const iTramo = pad.estado === 'APROBADO_VIRTUALIZADO' ? TRAMOS.length : Math.max(0, TRAMOS.findIndex((t) => t.estados.includes(pad.estado)));
   const est = estadoCatalogo(pad.estado);
   const proxima = comp.pendientes[0];
 
@@ -41,11 +42,13 @@ export async function render(cont, { id }) {
   const fila = (a) => {
     const ok = c.COMPLETO[a.clave]?.(planeacion, etapas);
     const disponible = a.incremento && a.incremento <= c.INCREMENTO;
+    const nObs = c.obsPendientes(ctx, [a.clave]).length;
+    const marcaObs = nObs ? `<span class="estructura__obs" title="${nObs} observación(es) del revisor sin atender">${icono('alerta', 16)}</span>` : '';
     const marcaEstado = a.incremento == null ? `<span title="${esc(a.nota)}">${ui.chip('Fuera del alcance', 'gris')}</span>`
       : ok ? `<span class="estructura__ok" title="Completo">${icono('checkCirculo', 20)}</span>`
         : `<span class="estructura__pend" title="${a.obligatorio ? 'Obligatorio pendiente' : 'Opcional'}"></span>`;
     const nombre = `${icono(a.icono, 18)}<span>${esc(a.nombre)}${a.obligatorio || a.incremento == null ? '' : ` <small class="texto-3">(${a.clave === 'contexto' ? 'consulta' : 'opcional'})</small>`}</span>`;
-    return `<li>${disponible ? `<a href="#/campos/${esc(pad.id)}/${esc(a.ruta)}">${nombre}</a>`
+    return `<li>${disponible ? `<a href="#/campos/${esc(pad.id)}/${esc(a.ruta)}">${nombre}${marcaObs}</a>`
       : `<span class="estructura__off" title="${esc(a.incremento ? `Se construye en el Incremento ${a.incremento}` : a.nota)}">${nombre}</span>`}${marcaEstado}</li>`;
   };
   const grupos = [...new Set(apartados.map((a) => a.etapa))];

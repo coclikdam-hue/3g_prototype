@@ -297,3 +297,17 @@ a.sin-permiso { opacity: .5; pointer-events: none; }
   .doc a::after { content: ''; }
 }
 .doc__act p, .doc__act ul { margin: 4px 0; }
+
+/* ---------- Incremento 5: revisión, observaciones y virtualización ---------- */
+.pestana__obs { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: var(--ambar-500); color: #fff; font-size: 11.5px; font-weight: 600; display: inline-grid; place-items: center; }
+.obs-aviso { display: flex; gap: 10px; align-items: flex-start; margin: -6px 0 16px; padding: 12px 14px; border-radius: var(--r-lg); background: var(--ambar-50); border: 1px solid #f1d9a6; font-size: 13.5px; }
+.obs-aviso > .ico { color: var(--ambar-500); flex: none; margin-top: 1px; }
+.obs-aviso ul { margin: 6px 0; padding-left: 18px; }
+.obs-lista { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.obs { border: 1px solid #f1d9a6; background: var(--ambar-50); border-radius: var(--r-md); padding: 10px 12px; font-size: 13.5px; }
+.obs p { margin: 6px 0 4px; }
+.obs--atendida { border-color: var(--verde-claro); background: var(--verde-25); }
+.apt-rev__resumen { margin: 8px 0 0; font-size: 13.5px; color: var(--texto-2); }
+.estructura__obs { color: var(--ambar-500); display: inline-flex; margin-left: 6px; vertical-align: middle; }
+.pasos-virt { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 16px; }
+.pasos-virt li { padding-left: 4px; }
