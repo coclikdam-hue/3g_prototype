@@ -1,0 +1,67 @@
+[
+  {
+    "id": "sw-1",
+    "idOrigen": null,
+    "fuente": "E2 RF-CADIP-016; catálogo pendiente (Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Software interno de prueba A",
+    "tipo": "Interno",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE"
+  },
+  {
+    "id": "sw-2",
+    "idOrigen": null,
+    "fuente": "E2 RF-CADIP-016; catálogo pendiente (Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Software interno de prueba B",
+    "tipo": "Interno",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE"
+  },
+  {
+    "id": "sw-3",
+    "idOrigen": null,
+    "fuente": "E2 RF-CADIP-016; catálogo pendiente (Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Software externo de prueba C",
+    "tipo": "Externo",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE"
+  },
+  {
+    "id": "sw-4",
+    "idOrigen": null,
+    "fuente": "E2 RF-CADIP-016; catálogo pendiente (Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Software externo de prueba D",
+    "tipo": "Externo",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE"
+  },
+  {
+    "id": "sw-5",
+    "idOrigen": null,
+    "fuente": "E2 RF-CADIP-016; catálogo pendiente (Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Otro",
+    "tipo": "—",
+    "valorPrueba": false,
+    "estadoInfo": "DOCUMENTADO"
+  }
+]

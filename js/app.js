@@ -23,6 +23,10 @@ import * as campoContexto from './vistas/campo-contexto.js';
 import * as campoPad from './vistas/campo-pad.js';
 import * as campoRea from './vistas/campo-rea.js';
 import * as campoFases from './vistas/campo-fases.js';
+import * as campoProblema from './vistas/campo-problema.js';
+import * as campoActividades from './vistas/campo-actividades.js';
+import * as campoActividad from './vistas/campo-actividad.js';
+import * as campoRecursos from './vistas/campo-recursos.js';
 
 const MODULOS = ['recursos', 'analitica', 'credenciales'];
 const MENU = ['campos', 'planeacion', 'recursos', 'analitica', 'credenciales', 'administracion'];
@@ -54,6 +58,10 @@ async function arrancar() {
   enrutador.ruta('/campos/:id/pad', (c, p) => campoPad.render(c, p), { titulo: 'PAD' });
   enrutador.ruta('/campos/:id/rea', (c, p) => campoRea.render(c, p), { titulo: 'REA' });
   enrutador.ruta('/campos/:id/fases', (c, p) => campoFases.render(c, p), { titulo: 'Fases de la MCA' });
+  enrutador.ruta('/campos/:id/problema', (c, p) => campoProblema.render(c, p), { titulo: 'Problema / Experiencia' });
+  enrutador.ruta('/campos/:id/actividades', (c, p) => campoActividades.render(c, p), { titulo: 'Etapas y actividades' });
+  enrutador.ruta('/campos/:id/actividad/:act', (c, p) => campoActividad.render(c, p), { titulo: 'Actividad' });
+  enrutador.ruta('/campos/:id/recursos', (c, p) => campoRecursos.render(c, p), { titulo: 'Recursos del campo' });
   enrutador.ruta('/administracion', (c) => administracion.render(c), { titulo: 'Administración' });
   enrutador.ruta('/administracion/parametrizacion-cadi', (c, p) => parametrizacionCadi.listado(c, { nueva: p.query.nueva }), { titulo: 'Parametrización CADI' });
   enrutador.ruta('/administracion/parametrizacion-cadi/nueva', (c) => parametrizacionCadi.asistente(c), { titulo: 'Nueva parametrización CADI' });

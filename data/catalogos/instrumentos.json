@@ -1,0 +1,50 @@
+[
+  {
+    "id": "ins-1",
+    "idOrigen": null,
+    "fuente": "E2 RF-CADIP-018; catálogo pendiente (Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Instrumento de prueba 1",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE"
+  },
+  {
+    "id": "ins-2",
+    "idOrigen": null,
+    "fuente": "E2 RF-CADIP-018; catálogo pendiente (Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Instrumento de prueba 2",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE"
+  },
+  {
+    "id": "ins-3",
+    "idOrigen": null,
+    "fuente": "E2 RF-CADIP-018; catálogo pendiente (Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Instrumento de prueba 3",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE"
+  },
+  {
+    "id": "ins-4",
+    "idOrigen": null,
+    "fuente": "E2 RF-CADIP-018; catálogo pendiente (Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Instrumento de prueba 4",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE"
+  }
+]

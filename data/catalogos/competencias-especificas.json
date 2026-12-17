@@ -1,0 +1,96 @@
+[
+  {
+    "id": "ce-1",
+    "idOrigen": null,
+    "fuente": "E2 RF-CADIP-021; catálogo pendiente (Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "combinatoria": "Combinatoria de prueba 1",
+    "programa": "prog-sis",
+    "modulos": [
+      {
+        "nombre": "Módulo de prueba 1.1",
+        "competencias": [
+          {
+            "nombre": "Competencia de prueba 1.1",
+            "afirmaciones": [
+              "Afirmación 1.1.1",
+              "Afirmación 1.1.2"
+            ],
+            "evidencias": [
+              "Evidencia 1.1.1",
+              "Evidencia 1.1.2"
+            ]
+          }
+        ]
+      },
+      {
+        "nombre": "Módulo de prueba 1.2",
+        "competencias": [
+          {
+            "nombre": "Competencia de prueba 1.2",
+            "afirmaciones": [
+              "Afirmación 1.2.1",
+              "Afirmación 1.2.2"
+            ],
+            "evidencias": [
+              "Evidencia 1.2.1",
+              "Evidencia 1.2.2"
+            ]
+          }
+        ]
+      }
+    ],
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE"
+  },
+  {
+    "id": "ce-2",
+    "idOrigen": null,
+    "fuente": "E2 RF-CADIP-021; catálogo pendiente (Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "combinatoria": "Combinatoria de prueba 2",
+    "programa": "prog-ind",
+    "modulos": [
+      {
+        "nombre": "Módulo de prueba 2.1",
+        "competencias": [
+          {
+            "nombre": "Competencia de prueba 2.1",
+            "afirmaciones": [
+              "Afirmación 2.1.1",
+              "Afirmación 2.1.2"
+            ],
+            "evidencias": [
+              "Evidencia 2.1.1",
+              "Evidencia 2.1.2"
+            ]
+          }
+        ]
+      },
+      {
+        "nombre": "Módulo de prueba 2.2",
+        "competencias": [
+          {
+            "nombre": "Competencia de prueba 2.2",
+            "afirmaciones": [
+              "Afirmación 2.2.1",
+              "Afirmación 2.2.2"
+            ],
+            "evidencias": [
+              "Evidencia 2.2.1",
+              "Evidencia 2.2.2"
+            ]
+          }
+        ]
+      }
+    ],
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE"
+  }
+]

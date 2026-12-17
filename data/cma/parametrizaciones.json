@@ -57,5 +57,32 @@
     "independienteDe": null,
     "pendienteRegistroAcademico": true,
     "valorPrueba": true
+  },
+  {
+    "id": "par-cadi-0025",
+    "idOrigen": null,
+    "fuente": "CMA",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-12T08:30:00",
+    "fechaActualizacion": "2025-11-12T08:30:00",
+    "usuarioActualizacion": "per-007",
+    "tipoCampo": "CADI",
+    "modalidad": "PREGRADO",
+    "padSemilla": null,
+    "semilla": {
+      "codigo": "PAD-CADI-0025",
+      "nombre": "Campo de prueba 25 (parametrizado en inglés)",
+      "programa": "prog-sis",
+      "planEstudios": "Plan 2024-1",
+      "ubicacionSemestral": 5,
+      "creditos": 3,
+      "prerrequisitos": []
+    },
+    "asociaciones": [],
+    "origenDatos": "CMA",
+    "idioma": "EN",
+    "independienteDe": null,
+    "pendienteRegistroAcademico": false,
+    "valorPrueba": true
   }
 ]

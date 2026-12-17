@@ -19,7 +19,7 @@ export function pasosPlaneacion(ctx, actual) {
     <h3 class="tarjeta__titulo" style="font-size:17px">Pasos de la planeación ${ui.marca('REQUIERE_VALIDACION', 'D-04: los 7 pasos de M03 se agrupan en las etapas documentadas (E2 RF-CADIP-001 a 026)')}</h3>
     ${grupos.map((g) => `<p class="estructura__grupo">${esc(g)}</p><ol class="pasos-pad__lista">${apartados.filter((a) => a.etapa === g).map((a) => {
       const ok = c.COMPLETO[a.clave]?.(planeacion, etapas);
-      const disp = a.incremento <= 2;
+      const disp = a.incremento <= c.INCREMENTO;
       const cls = `${a.clave === actual || (a.ruta === actual && a.clave !== 'reaGeneral') ? 'actual' : ''} ${ok ? 'hecho' : ''} ${disp ? '' : 'off'}`;
       const cuerpo = `<span class="pasos-pad__num">${ok ? icono('check', 14) : icono(a.icono, 15)}</span><span>${esc(a.nombre)}</span>`;
       return `<li class="${cls}">${disp ? `<a href="#/campos/${esc(pad.id)}/${esc(a.ruta)}">${cuerpo}</a>` : `<span title="Incremento ${a.incremento}">${cuerpo}</span>`}</li>`;

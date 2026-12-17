@@ -13,6 +13,9 @@ import { esc, fmtFecha } from '../nucleo/util.js';
 import { icono } from '../componentes/iconos.js';
 import * as ui from '../componentes/ui.js';
 
+/** Incremento construido: los apartados de incrementos posteriores se muestran deshabilitados. */
+export const INCREMENTO = 3;
+
 export const NIVEL = (pad) => (String(pad.tipo || '').endsWith('POSGRADO') ? 'Posgrado' : 'Pregrado');
 
 /** Planeación vacía para un PAD que aún no tiene registro en data/cma/planeaciones. */
@@ -31,8 +34,9 @@ export const COMPLETO = {
   fasesMca: (p) => [2, 3, 4, 5, 6, 7, 8, 9].every((n) => String(p.fasesMca?.[n] || '').trim()),
   problema: (p) => (p.problemas || []).length > 0,
   experiencias: (p) => (p.experiencias || []).length > 0,
-  actividades: (p, etapas = []) => etapas.length > 0 && etapas.every((e) => (p.actividades || []).some((a) => a.etapa === e.numero)),
-  recursos: (p) => (p.recursos || []).length > 0,
+  actividades: (p, etapas = []) => etapas.length > 0 && etapas.every((e) => (p.actividades || []).some((a) => a.etapa === e.numero))
+    && (p.actividades || []).every((a) => a.completa),
+  recursos: (p) => (p.actividades || []).some((a) => (a.recursos || []).length > 0),
   acciones: (p) => (p.accionesFormativas || []).length > 0,
   evidencias: () => false,
 };
@@ -93,9 +97,9 @@ export const PESTANAS = [
   { id: 'pad', texto: 'PAD', icono: 'documento' },
   { id: 'rea', texto: 'REA', icono: 'diana' },
   { id: 'fases', texto: 'Fases MCA', icono: 'nodos' },
-  { id: 'problema', texto: 'Problema / Experiencia', icono: 'bandera', deshabilitada: true, nota: 'Se construye en el Incremento 3 (HU-23 y HU-24)' },
-  { id: 'actividades', texto: 'Actividades', icono: 'lista', deshabilitada: true, nota: 'Se construye en el Incremento 3 (HU-25 a HU-28)' },
-  { id: 'recursos', texto: 'Recursos', icono: 'libro', deshabilitada: true, nota: 'Se construye en el Incremento 3 (HU-29 en adelante)' },
+  { id: 'problema', texto: 'Problema / Experiencia', icono: 'bandera' },
+  { id: 'actividades', texto: 'Actividades', icono: 'lista' },
+  { id: 'recursos', texto: 'Recursos', icono: 'libro' },
   { id: 'evidencias', texto: 'Evidencias', icono: 'imagen', deshabilitada: true, nota: 'Fuera del alcance: la evidencia y la valoración ocurren en Moodle (D-12)' },
   { id: 'revision', texto: 'Revisión', icono: 'lupa', deshabilitada: true, nota: 'Se construye en el Incremento 5 (HU-40 a HU-43)' },
   { id: 'publicacion', texto: 'Publicación', icono: 'enviar', deshabilitada: true, nota: 'Virtualización: registro del ID Moodle, Incremento 5 (D-12)' },
@@ -109,6 +113,9 @@ export function montarNavegacion(cont) {
   cont.querySelectorAll('[data-ir]').forEach((b) => b.addEventListener('click', () => { location.hash = b.dataset.ir; }));
   cont.querySelector('[data-equipo]')?.addEventListener('click', () => verEquipo(cont.__ctx));
   cont.querySelector('[data-versiones]')?.addEventListener('click', () => verVersiones(cont.__ctx));
+  // En móvil las pestañas se desplazan en horizontal: deja visible la pestaña activa.
+  const tira = cont.querySelector('.pestanas--campo'); const act = tira?.querySelector('[aria-selected="true"]');
+  if (tira && act && tira.scrollWidth > tira.clientWidth) tira.scrollLeft = act.offsetLeft - (tira.clientWidth - act.offsetWidth) / 2;
 }
 
 export function migasCampo(ctx, actual) {

@@ -7,6 +7,7 @@ import * as parametrizacion from './parametrizacion.js';
 import * as pad from './pad.js';
 import * as notificacion from './notificacion.js';
 import * as planeacion from './planeacion.js';
+import * as cgca from './cgca.js';
 import * as estado from './estado.js';
 import * as cac from './cac.js';
 import * as personas from './personas.js';
@@ -21,6 +22,8 @@ export const TOPICOS = [
   { topico: 'cma.pad.registrar', funcion: 'registrarPad', fn: pad.registrarPad, tareas: 'CADI T_B05; CAI T_B06' },
   { topico: 'cma.notificacion.profesor-asignado', funcion: 'notificar', fn: notificacion.notificar, tareas: 'CADI T_B06', aviso: 'F-Q-06' },
   { topico: 'cma.notificacion.asignacion-cai', funcion: 'notificar', fn: notificacion.notificar, tareas: 'CAI T_B07', aviso: 'F-Q-06' },
+  { topico: 'cma.cgca.consultar-recursos', funcion: 'consultarRecursosCgca', fn: cgca.consultarRecursosCgca, tareas: 'CADI T_C14 (MF03/MF04)', externo: 'CGCA', aviso: 'Integración por validar' },
+  { topico: 'cma.banco-problemas.consultar', funcion: 'consultarBancoProblemas', fn: cgca.consultarBancoProblemas, tareas: 'CADI T_C07', externo: 'Banco de Problemas', aviso: 'Q-HU-01' },
   { topico: 'cma.planeacion.validar-rea', funcion: 'validarRea', fn: planeacion.validarRea, tareas: 'CADI T_C05' },
   { topico: 'cma.planeacion.generar-semanas', funcion: 'generarSemanas', fn: planeacion.generarSemanas, tareas: 'CADI T_C11; CAI T_C11' },
   { topico: 'cma.planeacion.generar-sesiones', funcion: 'generarSesiones', fn: planeacion.generarSesiones, tareas: 'CAC T_C12' },

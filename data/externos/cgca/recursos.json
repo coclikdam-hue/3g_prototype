@@ -10,7 +10,9 @@
     "titulo": "Recurso bibliográfico de prueba A",
     "tipo": "Libro electrónico",
     "proveedor": "prov-01",
-    "valorPrueba": true
+    "valorPrueba": true,
+    "autor": "Autor de prueba 1",
+    "url": "https://cgca.prueba.local/recurso/CGCA-REC-001"
   },
   {
     "id": "rec-02",
@@ -23,7 +25,9 @@
     "titulo": "Recurso bibliográfico de prueba B",
     "tipo": "Artículo",
     "proveedor": "prov-01",
-    "valorPrueba": true
+    "valorPrueba": true,
+    "autor": "Autor de prueba 2",
+    "url": "https://cgca.prueba.local/recurso/CGCA-REC-002"
   },
   {
     "id": "rec-03",
@@ -36,6 +40,8 @@
     "titulo": "Recurso de prueba C",
     "tipo": "Base de datos",
     "proveedor": "prov-02",
-    "valorPrueba": true
+    "valorPrueba": true,
+    "autor": "Autor de prueba 3",
+    "url": "https://cgca.prueba.local/recurso/CGCA-REC-003"
   }
 ]

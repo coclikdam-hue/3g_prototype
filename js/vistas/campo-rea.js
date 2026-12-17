@@ -62,7 +62,7 @@ export async function render(cont, { id }) {
           </section>
         </div>
         <section class="tarjeta tarjeta--compacta">
-          <div class="fila" style="gap:14px;flex-wrap:nowrap">${icono('diana', 26)}<b style="white-space:nowrap">Contribución total del campo</b>
+          <div class="fila fila-total" style="gap:14px">${icono('diana', 26)}<b style="white-space:nowrap">Contribución total del campo</b>
             <div style="flex:1">${ui.barra(Math.min(val.total, 100), ok ? '' : 'rojo')}</div>
             <b class="${ok ? 'texto-verde' : 'texto-rojo'}" style="font-size:20px" data-total>${val.total}%</b>
             ${ok ? ui.chip('Cumplida', 'verde', 'checkCirculo') : ui.chip('Incompleta', 'rojo', 'alerta')}</div>

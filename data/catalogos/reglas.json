@@ -56,5 +56,21 @@
     "fuente": "E2 RF-CADIP-005; Q-7.1-05",
     "estadoInfo": "REQUIERE_VALIDACION",
     "descripcion": "Muestra la redacción guiada de REA con IA simulada en el modal «Agregar REA»."
+  },
+  {
+    "id": "fecha-inicio-periodo",
+    "valor": "2026-02-03",
+    "valorPrueba": true,
+    "fuente": "HU-27 CA4; D-14",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "descripcion": "Fecha de inicio del periodo de prueba para mostrar fechas en el cronograma (vacío para solo «Semana n»)."
+  },
+  {
+    "id": "semanas-periodo",
+    "valor": 16,
+    "valorPrueba": true,
+    "fuente": "D-14",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "descripcion": "Número de semanas del periodo en la línea de tiempo."
   }
 ]

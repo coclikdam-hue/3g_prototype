@@ -39,7 +39,7 @@ export async function render(cont, { id }) {
 
   const fila = (a) => {
     const ok = c.COMPLETO[a.clave]?.(planeacion, etapas);
-    const disponible = a.incremento && a.incremento <= 2;
+    const disponible = a.incremento && a.incremento <= c.INCREMENTO;
     const marcaEstado = a.incremento == null ? `<span title="${esc(a.nota)}">${ui.chip('Fuera del alcance', 'gris')}</span>`
       : ok ? `<span class="estructura__ok" title="Completo">${icono('checkCirculo', 20)}</span>`
         : `<span class="estructura__pend" title="${a.obligatorio ? 'Obligatorio pendiente' : 'Opcional'}"></span>`;
@@ -50,7 +50,7 @@ export async function render(cont, { id }) {
   const grupos = [...new Set(apartados.map((a) => a.etapa))];
 
   const actividadesPorEtapa = (n) => (planeacion.actividades || []).filter((a) => a.etapa === n).length;
-  const nRecursos = (planeacion.recursos || []).length;
+  const nRecursos = (planeacion.actividades || []).reduce((n, a) => n + (a.recursos || []).length, 0);
   const nActividades = (planeacion.actividades || []).length;
 
   cont.innerHTML = `${c.migasCampo(ctx)}${c.encabezado(ctx)}
@@ -83,7 +83,7 @@ export async function render(cont, { id }) {
         <div class="rejilla rejilla--4" style="margin-top:12px">${etapas.map((e) => `<article class="etapa">
           <div class="fila" style="gap:10px"><span class="etapa__num">${e.numero}</span><b>${esc(e.nombre)}</b></div>
           <div class="fila fila--entre etapa__pie">${ui.chip(actividadesPorEtapa(e.numero) ? 'Con actividades' : 'Sin actividades', actividadesPorEtapa(e.numero) ? 'verde' : 'gris')}
-          <span title="Las actividades se registran en el Incremento 3 (HU-25)">${actividadesPorEtapa(e.numero)} actividades</span></div></article>`).join('')}</div>
+          <a href="#/campos/${esc(pad.id)}/actividades">${actividadesPorEtapa(e.numero)} actividad${actividadesPorEtapa(e.numero) === 1 ? '' : 'es'} ${icono('chevronDerecha', 14)}</a></div></article>`).join('')}</div>
       </section>
 
       ${c.pestanasCampo(ctx, '')}
@@ -110,7 +110,7 @@ export async function render(cont, { id }) {
           ${[['usuarios', 'Colaboración', 'Participación del equipo'], ['capas', 'Trazabilidad', 'Registro y versiones'], ['insignia', 'Calidad de datos', 'Consistencia y completitud']].map(([ic, t, s]) =>
             `<div class="indicador">${icono(ic, 22)}<div><b>${t}</b><small>${s}</small></div><span class="texto-3">por definir</span></div>`).join('')}
           <div class="indicador indicador--accion">${icono('checkCirculo', 22)}<div><b>Próxima acción</b><small>${proxima ? esc(proxima.nombre) : 'Planeación completa'}</small></div>
-            ${proxima ? (proxima.incremento <= 2 ? `<a class="btn btn--primario btn--sm" href="#/campos/${esc(pad.id)}/${esc(proxima.ruta)}">Realizar ahora ${icono('chevronDerecha', 14)}</a>`
+            ${proxima ? (proxima.incremento <= c.INCREMENTO ? `<a class="btn btn--primario btn--sm" href="#/campos/${esc(pad.id)}/${esc(proxima.ruta)}">Realizar ahora ${icono('chevronDerecha', 14)}</a>`
               : `<span class="texto-3" title="Se construye en el Incremento ${proxima.incremento}">Incremento ${proxima.incremento}</span>`) : ''}</div>
         </section>
       </div>

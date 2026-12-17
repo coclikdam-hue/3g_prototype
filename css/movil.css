@@ -1,0 +1,100 @@
+/*
+ * Adaptación a pantallas pequeñas (HU-02 CA6) [PROPUESTA TÉCNICA].
+ * Conserva la línea gráfica de los mockups (M01–M06), que solo muestran escritorio:
+ * el menú lateral se vuelve desplegable y los bloques se apilan en una columna.
+ */
+.boton-menu, .menu-velo { display: none; }
+
+@media (max-width: 1100px) {
+  .enc-campo { flex-wrap: wrap; }
+  .enc-campo__texto { flex: 1 1 320px; }
+}
+
+@media (max-width: 760px) {
+  /* Menú lateral desplegable */
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .menu { position: fixed; left: 0; top: 0; bottom: 0; height: auto; width: min(280px, 86vw); padding: 18px 12px 16px; z-index: 70;
+    transform: translateX(-102%); transition: transform .22s ease; box-shadow: var(--sombra-3); }
+  body.menu-abierto .menu { transform: none; }
+  body.menu-abierto { overflow: hidden; }
+  .menu__marca > div, .menu__lema, .usuario > div, .usuario > .ico, .menu__pie span { display: block; }
+  .nav a span { display: inline; }
+  .menu__marca { justify-content: flex-start; padding: 0 8px; }
+  .usuario { justify-content: flex-start; padding: 8px; }
+  .nav a { justify-content: flex-start; padding: 10px 14px; }
+  .menu__pie { justify-content: flex-start; padding: 18px 8px 0; }
+  .menu-velo { display: block; position: fixed; inset: 0; z-index: 65; background: rgba(0, 30, 26, .45); }
+  .menu-velo[hidden] { display: none; }
+  .selector-perfil { width: calc(100vw - 16px); max-height: calc(100vh - 16px); z-index: 80; }
+
+  /* Encabezado */
+  .boton-menu { display: grid; flex: none; }
+  .encabezado { gap: 6px; padding: 0 8px; height: 60px; }
+  .encabezado__u { padding-right: 0; border-right: 0; }
+  .encabezado__u img { height: 38px; }
+  .encabezado__acciones { gap: 2px; }
+  .desplegable { position: fixed; left: 8px; right: 8px; top: 64px; width: auto; max-height: calc(100vh - 80px); overflow: auto; }
+
+  /* Contenido */
+  .contenido { padding: 14px 12px 28px; }
+  .tarjeta { padding: 14px; }
+  .pie-prototipo { padding: 10px 12px; gap: 6px 14px; }
+  .enc-campo { flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+  .enc-campo__icono { width: 50px; height: 48px; }
+  .enc-campo__icono svg { width: 26px; height: 26px; }
+  .enc-campo__texto { flex: 1 1 0; }
+  .enc-campo__titulo { font-size: 24px; overflow-wrap: anywhere; }
+  .enc-campo__acciones { margin-left: 0; width: 100%; flex-wrap: wrap; }
+  .enc-campo__acciones > * { flex: 1 1 auto; justify-content: center; }
+  .fila { flex-wrap: wrap; }
+  .chip, .marca { max-width: 100%; white-space: normal; }
+  .fila-total { flex-wrap: wrap; }
+  .fila-total > div[style*="flex:1"] { flex: 1 1 100%; order: 3; }
+
+  /* Pestañas y pasos: desplazamiento horizontal en lugar de desbordar la página */
+  .pestanas, .pestanas--campo { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  .pestana { flex: none; }
+  .pasos { overflow-x: auto; scrollbar-width: thin; }
+  .pasos__item { flex: none; padding: 6px 10px; }
+
+  /* Tablas y filtros */
+  .tabla-filtros { align-items: stretch; }
+  .tabla-filtros label { flex: 1 1 100%; }
+  .tabla-filtros label select.control { flex: 1; width: 100% !important; }
+  .tabla-filtros .buscador { width: 100% !important; display: flex; }
+  .tabla-contenedor, .tabla-desliza { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+
+  /* Modales */
+  .modal-fondo { padding: 8px; align-items: end; }
+  .modal, .modal--ancho { width: 100%; max-height: 94vh; border-radius: var(--r-lg); }
+  .modal__cabeza { padding: 14px 16px; }
+  .modal__cuerpo { padding: 14px 16px; }
+  .modal__pie { padding: 12px 16px; flex-wrap: wrap; }
+  .modal__pie .btn { flex: 1 1 auto; justify-content: center; }
+
+  /* Inicio */
+  .inicio-hero h1 { font-size: 44px; letter-spacing: -1px; }
+  .inicio-hero h2 { font-size: 22px; }
+  .inicio-hero p { font-size: 16px; }
+  .inicio-hero__chip { font-size: 15px; padding: 6px 16px; }
+  .rejilla--6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .banner-inicio { flex-direction: column; align-items: flex-start; gap: 14px; padding: 16px; min-height: 0; }
+  .banner-inicio__u img { height: 64px; }
+  .banner-inicio__u span { font-size: 16px; }
+  .banner-inicio__u b { font-size: 20px; }
+  .banner-inicio__sellos { flex-wrap: wrap; }
+  .banner-inicio__lema { font-size: 17px; }
+
+  /* Mapas del campo y del problema */
+  .mapa { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .mapa__nodo, .mapa__centro { min-width: 0; padding: 8px 6px; font-size: 12px; overflow-wrap: anywhere; }
+  .mapa-problema { grid-template-columns: minmax(0, 1fr); }
+  .mapa-problema::before { display: none; }
+  .mp-centro { grid-column: auto; grid-row: auto; min-height: 120px; order: -1; }
+}
+
+@media (max-width: 420px) {
+  .encabezado__u img { height: 34px; }
+  .enc-campo__titulo { font-size: 22px; }
+  .inicio-hero h1 { font-size: 38px; }
+}

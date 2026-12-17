@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ur-1",
+    "idOrigen": null,
+    "fuente": "Catálogo pendiente (Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Unidad regional de prueba 1",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE"
+  },
+  {
+    "id": "ur-2",
+    "idOrigen": null,
+    "fuente": "Catálogo pendiente (Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Unidad regional de prueba 2",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE"
+  },
+  {
+    "id": "ur-3",
+    "idOrigen": null,
+    "fuente": "Catálogo pendiente (Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Unidad regional de prueba 3",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE"
+  }
+]

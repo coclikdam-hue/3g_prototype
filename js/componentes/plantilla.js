@@ -25,8 +25,10 @@ export async function montar(raiz) {
       <ul class="nav" id="nav"></ul>
       <div class="menu__pie"><img src="assets/img/UCdeC_logo.png" alt="Escudo de la Universidad de Cundinamarca"><span>Universidad de<b>CUNDINAMARCA</b></span></div>
     </aside>
+    <div class="menu-velo" id="menu-velo" hidden></div>
     <div class="principal">
       <header class="encabezado">
+        <button class="boton-icono boton-menu" id="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">${icono('lista', 24)}</button>
         <a class="encabezado__u" href="#/inicio"><img src="assets/img/UCdeC_logo.png" alt="Escudo de la Universidad de Cundinamarca"><span>Universidad de<b>CUNDINAMARCA</b></span></a>
         <h2 class="encabezado__titulo">CMA 3.0 — Campo Multidimensional de Aprendizaje</h2>
         <div class="encabezado__acciones">
@@ -74,7 +76,20 @@ async function pintarNotificaciones() {
 
 export function cerrarFlotantes() { document.querySelectorAll('.desplegable, .selector-perfil').forEach((d) => d.remove()); $('#btn-usuario').setAttribute('aria-expanded', 'false'); }
 
+/** Menú lateral desplegable en pantallas pequeñas (HU-02 CA6). */
+export function alternarMenu(abrir = !document.body.classList.contains('menu-abierto')) {
+  document.body.classList.toggle('menu-abierto', abrir);
+  $('#menu-velo').hidden = !abrir;
+  $('#btn-menu').setAttribute('aria-expanded', String(abrir));
+  $('#btn-menu').setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Abrir menú');
+}
+
 function conectar() {
+  $('#btn-menu').addEventListener('click', () => alternarMenu());
+  $('#menu-velo').addEventListener('click', () => alternarMenu(false));
+  $('#nav').addEventListener('click', (e) => { if (e.target.closest('a')) alternarMenu(false); });
+  window.addEventListener('hashchange', () => alternarMenu(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('menu-abierto')) alternarMenu(false); });
   document.addEventListener('click', (e) => { if (!e.target.closest('.desplegable, .selector-perfil, #btn-usuario, #btn-notif, #btn-apps')) cerrarFlotantes(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarFlotantes(); });
 
@@ -86,8 +101,8 @@ function conectar() {
     sesion.listaPerfiles().forEach((p) => { (grupos[p.proceso] ||= []).push(p); });
     const caja = document.createElement('div');
     caja.className = 'selector-perfil';
-    caja.style.left = `${Math.min(r.left + 6, innerWidth - 392)}px`;
-    caja.style.top = `${Math.min(r.bottom + 6, innerHeight - 420)}px`;
+    caja.style.left = `${Math.max(8, Math.min(r.left + 6, innerWidth - 392))}px`;
+    caja.style.top = `${Math.max(8, Math.min(r.bottom + 6, innerHeight - 420))}px`;
     caja.innerHTML = `<h4 style="margin-top:4px">Perfil simulado ${marca('PROPUESTA_TECNICA', 'Simula el ingreso con cuenta institucional (E7 00:02:37)')}</h4>
       ${Object.entries(grupos).map(([proc, ps]) => `<h4>${esc(proc)}</h4>${ps.map((p) => {
         const per = sesion.persona(p.persona);

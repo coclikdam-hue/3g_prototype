@@ -41,7 +41,7 @@ export function migas(items) {
 export function encabezadoCampo({ icono: ic = 'campo', rotulo, titulo, subtitulo = '', chips = [], acciones = '' }) {
   return `<header class="enc-campo">
     <div class="enc-campo__icono">${icono(ic, 38)}</div>
-    <div style="min-width:0">
+    <div class="enc-campo__texto">
       ${rotulo ? `<div class="enc-campo__rotulo">${esc(rotulo)}</div>` : ''}
       <h1 class="enc-campo__titulo">${esc(titulo)}</h1>
       ${subtitulo ? `<p class="subtitulo" style="margin:-2px 0 8px">${esc(subtitulo)}</p>` : ''}

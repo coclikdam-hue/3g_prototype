@@ -1,0 +1,86 @@
+[
+  {
+    "id": "dim-1",
+    "idOrigen": null,
+    "fuente": "MEDIT 2.ª ed. (E10 p. 28 y 38); D-16",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Persona",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "valorPrueba": true
+  },
+  {
+    "id": "dim-2",
+    "idOrigen": null,
+    "fuente": "MEDIT 2.ª ed. (E10 p. 28 y 38); D-16",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Aula",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "valorPrueba": true
+  },
+  {
+    "id": "dim-3",
+    "idOrigen": null,
+    "fuente": "MEDIT 2.ª ed. (E10 p. 28 y 38); D-16",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Cultura",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "valorPrueba": true
+  },
+  {
+    "id": "dim-4",
+    "idOrigen": null,
+    "fuente": "MEDIT 2.ª ed. (E10 p. 28 y 38); D-16",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Familia",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "valorPrueba": true
+  },
+  {
+    "id": "dim-5",
+    "idOrigen": null,
+    "fuente": "MEDIT 2.ª ed. (E10 p. 28 y 38); D-16",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Naturaleza",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "valorPrueba": true
+  },
+  {
+    "id": "dim-6",
+    "idOrigen": null,
+    "fuente": "MEDIT 2.ª ed. (E10 p. 28 y 38); D-16",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Institución",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "valorPrueba": true
+  },
+  {
+    "id": "dim-7",
+    "idOrigen": null,
+    "fuente": "MEDIT 2.ª ed. (E10 p. 28 y 38); D-16",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Sociedad",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "valorPrueba": true
+  }
+]

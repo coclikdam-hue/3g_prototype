@@ -1,0 +1,151 @@
+[
+  {
+    "id": "sp-1",
+    "idOrigen": null,
+    "fuente": "E2 RF-CADIP-007 y 022",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Lectura Crítica",
+    "conComponentes": true,
+    "estadoInfo": "DOCUMENTADO",
+    "componentes": [
+      {
+        "id": "sp-1-c1",
+        "nombre": "Componente de prueba 1",
+        "afirmaciones": [
+          "Afirmación de prueba 1.1",
+          "Afirmación de prueba 1.2"
+        ],
+        "evidencias": [
+          "Evidencia de prueba 1.1",
+          "Evidencia de prueba 1.2"
+        ],
+        "valorPrueba": true
+      },
+      {
+        "id": "sp-1-c2",
+        "nombre": "Componente de prueba 2",
+        "afirmaciones": [
+          "Afirmación de prueba 2.1",
+          "Afirmación de prueba 2.2"
+        ],
+        "evidencias": [
+          "Evidencia de prueba 2.1",
+          "Evidencia de prueba 2.2"
+        ],
+        "valorPrueba": true
+      }
+    ],
+    "notaComponentes": "Componentes, afirmaciones y evidencias de prueba (Q-4.2-05)"
+  },
+  {
+    "id": "sp-2",
+    "idOrigen": null,
+    "fuente": "E2 RF-CADIP-007 y 022",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Razonamiento Cuantitativo",
+    "conComponentes": true,
+    "estadoInfo": "DOCUMENTADO",
+    "componentes": [
+      {
+        "id": "sp-2-c1",
+        "nombre": "Componente de prueba 1",
+        "afirmaciones": [
+          "Afirmación de prueba 1.1",
+          "Afirmación de prueba 1.2"
+        ],
+        "evidencias": [
+          "Evidencia de prueba 1.1",
+          "Evidencia de prueba 1.2"
+        ],
+        "valorPrueba": true
+      },
+      {
+        "id": "sp-2-c2",
+        "nombre": "Componente de prueba 2",
+        "afirmaciones": [
+          "Afirmación de prueba 2.1",
+          "Afirmación de prueba 2.2"
+        ],
+        "evidencias": [
+          "Evidencia de prueba 2.1",
+          "Evidencia de prueba 2.2"
+        ],
+        "valorPrueba": true
+      }
+    ],
+    "notaComponentes": "Componentes, afirmaciones y evidencias de prueba (Q-4.2-05)"
+  },
+  {
+    "id": "sp-3",
+    "idOrigen": null,
+    "fuente": "E2 RF-CADIP-007 y 022",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Competencias Ciudadanas",
+    "conComponentes": true,
+    "estadoInfo": "DOCUMENTADO",
+    "componentes": [
+      {
+        "id": "sp-3-c1",
+        "nombre": "Componente de prueba 1",
+        "afirmaciones": [
+          "Afirmación de prueba 1.1",
+          "Afirmación de prueba 1.2"
+        ],
+        "evidencias": [
+          "Evidencia de prueba 1.1",
+          "Evidencia de prueba 1.2"
+        ],
+        "valorPrueba": true
+      },
+      {
+        "id": "sp-3-c2",
+        "nombre": "Componente de prueba 2",
+        "afirmaciones": [
+          "Afirmación de prueba 2.1",
+          "Afirmación de prueba 2.2"
+        ],
+        "evidencias": [
+          "Evidencia de prueba 2.1",
+          "Evidencia de prueba 2.2"
+        ],
+        "valorPrueba": true
+      }
+    ],
+    "notaComponentes": "Componentes, afirmaciones y evidencias de prueba (Q-4.2-05)"
+  },
+  {
+    "id": "sp-4",
+    "idOrigen": null,
+    "fuente": "E2 RF-CADIP-007 y 022",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Inglés",
+    "conComponentes": false,
+    "estadoInfo": "DOCUMENTADO",
+    "soloNivelDesempeno": true
+  },
+  {
+    "id": "sp-5",
+    "idOrigen": null,
+    "fuente": "E2 RF-CADIP-007 y 022",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Comunicación Escrita",
+    "conComponentes": false,
+    "estadoInfo": "DOCUMENTADO",
+    "soloNivelDesempeno": true
+  }
+]

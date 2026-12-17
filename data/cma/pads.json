@@ -235,5 +235,39 @@
     ],
     "fechaAsignacion": "2025-11-20T09:00:00",
     "informacionDiligenciada": false
+  },
+  {
+    "id": "pad-0025",
+    "idOrigen": null,
+    "fuente": "CMA",
+    "estado": "EN_EDICION",
+    "fechaCreacion": "2025-11-12T09:00:00",
+    "fechaActualizacion": "2025-11-12T09:00:00",
+    "usuarioActualizacion": "per-002",
+    "tipo": "CADI_PREGRADO",
+    "tipoCampo": "CADI",
+    "campo": "Campo de prueba 25 (parametrizado en inglés)",
+    "codigo": "PAD-CADI-0025",
+    "facultad": "fac-ing",
+    "programa": "prog-sis",
+    "responsable": "per-001",
+    "ubicacionSemestral": 5,
+    "creditos": 3,
+    "valorPrueba": true,
+    "tipoCadi": "CADI",
+    "relacion": "Valor de prueba",
+    "prerrequisitos": [],
+    "parametrizacion": "par-cadi-0025",
+    "responsables": [
+      {
+        "persona": "per-001",
+        "rol": "Líder",
+        "correo": "laura.rios@prueba.local",
+        "fechaAsignacion": "2025-11-12T09:00:00"
+      }
+    ],
+    "fechaAsignacion": "2025-11-12T09:00:00",
+    "informacionDiligenciada": false,
+    "nota": "PAD de prueba para el escenario 1 de lengua extranjera (HU-26 CA1)"
   }
 ]

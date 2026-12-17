@@ -1,0 +1,75 @@
+{
+  "_fuente": "E2 RF-CADIP-010. Habilidades y descripción de niveles no enumeradas en E2: valores de prueba (Q-4.2-05).",
+  "opciones": [
+    {
+      "id": "NO",
+      "es": "No",
+      "en": "No"
+    },
+    {
+      "id": "PARCIAL",
+      "es": "Parcialmente",
+      "en": "Partially"
+    },
+    {
+      "id": "TOTAL",
+      "es": "Totalmente",
+      "en": "Fully"
+    }
+  ],
+  "habilidades": [
+    {
+      "id": "hab-1",
+      "es": "Habilidad de prueba 1",
+      "en": "Test skill 1",
+      "valorPrueba": true
+    },
+    {
+      "id": "hab-2",
+      "es": "Habilidad de prueba 2",
+      "en": "Test skill 2",
+      "valorPrueba": true
+    },
+    {
+      "id": "hab-3",
+      "es": "Habilidad de prueba 3",
+      "en": "Test skill 3",
+      "valorPrueba": true
+    },
+    {
+      "id": "hab-4",
+      "es": "Habilidad de prueba 4",
+      "en": "Test skill 4",
+      "valorPrueba": true
+    }
+  ],
+  "niveles": [
+    {
+      "nivel": 1,
+      "idioma": "ES",
+      "nombre": "Nivel 1 (descripción por definir)"
+    },
+    {
+      "nivel": 2,
+      "idioma": "ES",
+      "nombre": "Nivel 2 (descripción por definir)"
+    },
+    {
+      "nivel": 3,
+      "idioma": "EN",
+      "nombre": "Level 3 (description to be defined)"
+    },
+    {
+      "nivel": 4,
+      "idioma": "EN",
+      "nombre": "Level 4 (description to be defined)"
+    },
+    {
+      "nivel": 5,
+      "idioma": "EN",
+      "nombre": "Level 5 (description to be defined)",
+      "soloEscenario1": true
+    }
+  ],
+  "justificacionMinPalabras": 50
+}

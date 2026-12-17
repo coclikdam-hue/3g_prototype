@@ -50,6 +50,7 @@
 .enc-campo { display: flex; gap: 18px; align-items: center; margin-bottom: var(--e-5); }
 .enc-campo__icono { width: 78px; height: 74px; flex: none; border-radius: var(--r-lg); display: grid; place-items: center; color: var(--blanco);
   background: linear-gradient(150deg, #0a7a5e, var(--verde-menu)); box-shadow: var(--sombra-2); }
+.enc-campo__texto { min-width: 0; }
 .enc-campo__rotulo { color: var(--verde-primario); font-weight: 500; font-size: 14.5px; }
 .enc-campo__titulo { margin: 0 0 8px; font-size: var(--t-2xl); line-height: 1.1; font-weight: 600; color: var(--verde-900); letter-spacing: -.3px; }
 .enc-campo__acciones { margin-left: auto; display: flex; gap: 10px; align-self: center; }
