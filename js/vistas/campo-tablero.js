@@ -7,6 +7,7 @@ import { icono } from '../componentes/iconos.js';
 import { bitacora, estado as estadoCatalogo } from '../flujo/maquina-estados.js';
 import * as ui from '../componentes/ui.js';
 import * as c from './campo-comun.js';
+import { finalizar } from './campo-finalizar.js';
 
 /** Ruta del campo (CA3): tres tramos con los estados reales del catálogo. */
 const TRAMOS = [
@@ -109,12 +110,15 @@ export async function render(cont, { id }) {
           <h3 class="tarjeta__titulo">${icono('barras', 20)}Indicadores del campo ${ui.marca('PROPUESTA_TECNICA', 'D-11: fórmulas no documentadas')}</h3>
           ${[['usuarios', 'Colaboración', 'Participación del equipo'], ['capas', 'Trazabilidad', 'Registro y versiones'], ['insignia', 'Calidad de datos', 'Consistencia y completitud']].map(([ic, t, s]) =>
             `<div class="indicador">${icono(ic, 22)}<div><b>${t}</b><small>${s}</small></div><span class="texto-3">por definir</span></div>`).join('')}
-          <div class="indicador indicador--accion">${icono('checkCirculo', 22)}<div><b>Próxima acción</b><small>${proxima ? esc(proxima.nombre) : 'Planeación completa'}</small></div>
-            ${proxima ? (proxima.incremento <= c.INCREMENTO ? `<a class="btn btn--primario btn--sm" href="#/campos/${esc(pad.id)}/${esc(proxima.ruta)}">Realizar ahora ${icono('chevronDerecha', 14)}</a>`
-              : `<span class="texto-3" title="Se construye en el Incremento ${proxima.incremento}">Incremento ${proxima.incremento}</span>`) : ''}</div>
+          <div class="indicador indicador--accion">${icono('checkCirculo', 22)}<div><b>Próxima acción</b><small>${!ctx.editable ? esc(ctx.motivo) : proxima ? esc(proxima.nombre) : 'Planeación completa: finalícela para enviarla a revisión'}</small></div>
+            <div class="fila" style="gap:6px;justify-content:flex-end">
+            ${ctx.editable && proxima ? (proxima.incremento <= c.INCREMENTO ? `<a class="btn btn--suave btn--sm" href="#/campos/${esc(pad.id)}/${esc(proxima.ruta)}">Realizar ahora ${icono('chevronDerecha', 14)}</a>`
+              : `<span class="texto-3" title="Se construye en el Incremento ${proxima.incremento}">Incremento ${proxima.incremento}</span>`) : ''}
+            ${ctx.editable ? `<button class="btn btn--primario btn--sm" data-finalizar>${icono('enviar', 14)}Finalizar planeación</button>` : ''}</div></div>
         </section>
       </div>
     </div>
   </div>`;
   c.montarNavegacion(cont);
+  cont.querySelector('[data-finalizar]')?.addEventListener('click', () => finalizar(ctx, () => render(cont, { id })));
 }

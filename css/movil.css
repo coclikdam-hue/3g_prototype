@@ -46,6 +46,7 @@
   .enc-campo__titulo { font-size: 24px; overflow-wrap: anywhere; }
   .enc-campo__acciones { margin-left: 0; width: 100%; flex-wrap: wrap; }
   .enc-campo__acciones > * { flex: 1 1 auto; justify-content: center; }
+  .enc-campo__acciones > .ancla { flex: none; }
   .fila { flex-wrap: wrap; }
   .chip, .marca { max-width: 100%; white-space: normal; }
   .fila-total { flex-wrap: wrap; }

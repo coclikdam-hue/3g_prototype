@@ -61,4 +61,21 @@ export function restablecer() {
   location.reload();
 }
 
+export const escenarios = () => adaptador.escenarios();
+
+/**
+ * Carga un escenario de demostración [PROPUESTA TÉCNICA]: cada registro del escenario se fusiona
+ * con el registro del mismo id (o se crea). Se deshace con «Restablecer datos de demostración».
+ */
+export async function cargarEscenario(id) {
+  const esc = await adaptador.leerEscenario(id);
+  for (const [entidad, registros] of Object.entries(esc.cambios || {})) {
+    for (const r of registros) {
+      const existe = await adaptador.obtener(entidad, r.id);
+      await guardar(entidad, { ...(existe || {}), ...r });
+    }
+  }
+  return esc;
+}
+
 export const nombreAdaptador = config.adaptador;

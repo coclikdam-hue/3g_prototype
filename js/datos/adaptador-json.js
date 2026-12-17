@@ -93,6 +93,14 @@ export function entidadesModificadas() {
   return [...cache.keys()].filter((e) => almacen.get(claveAlmacen(e)) !== null);
 }
 
+/** Escenarios de demostración declarados en el manifiesto (sección 2.1, data/escenarios). */
+export function escenarios() { return structuredClone(manifiesto?.escenarios || []); }
+export async function leerEscenario(id) {
+  const e = (manifiesto?.escenarios || []).find((x) => x.id === id);
+  if (!e) throw new Error(`Escenario no registrado en el manifiesto: ${id}`);
+  return leerJson(e.archivo);
+}
+
 export function restablecer() {
   almacen.keys()
     .filter((k) => k.startsWith(`${config.prefijoAlmacen}datos:`))

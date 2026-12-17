@@ -14,7 +14,7 @@ import { icono } from '../componentes/iconos.js';
 import * as ui from '../componentes/ui.js';
 
 /** Incremento construido: los apartados de incrementos posteriores se muestran deshabilitados. */
-export const INCREMENTO = 3;
+export const INCREMENTO = 4;
 
 export const NIVEL = (pad) => (String(pad.tipo || '').endsWith('POSGRADO') ? 'Posgrado' : 'Pregrado');
 
@@ -22,8 +22,26 @@ export const NIVEL = (pad) => (String(pad.tipo || '').endsWith('POSGRADO') ? 'Po
 export const planeacionVacia = (pad) => ({
   id: null, pad: pad.id, tipoCampo: pad.tipoCampo || 'CADI', justificacion: '',
   reaGeneral: { verbo: '', descripcion: '' }, rea: [], fasesMca: {},
-  problemas: [], experiencias: [], actividades: [], recursos: [], accionesFormativas: [],
+  problemas: [], experiencias: [], actividades: [], recursos: [], accionesFormativas: accionesVacias(),
 });
+
+/** Acciones formativas (HU-36, HU-37; E2 RF-CADIP-025). Admite el arreglo vacío de datos anteriores. */
+export const accionesVacias = () => ({ postulado: '', mejoras: [], generaTransformacion: null, tipoTransformacion: '', descripcionTransformacion: '' });
+export const acciones = (p) => (Array.isArray(p.accionesFormativas) || !p.accionesFormativas ? accionesVacias() : { ...accionesVacias(), ...p.accionesFormativas });
+export const MIN_MEJORAS = 2;
+
+/** Pendientes de las acciones formativas (CA2 de HU-36; CA2 y CA3 de HU-37). */
+export function pendientesAcciones(p) {
+  const a = acciones(p); const pend = [];
+  if (!a.postulado) pend.push('Postulado de Persona Transhumana');
+  if ((a.mejoras || []).length < MIN_MEJORAS) pend.push(`Mínimo ${MIN_MEJORAS} mejoras (hay ${(a.mejoras || []).length})`);
+  if (a.generaTransformacion == null) pend.push('Indicar si se generan transformaciones');
+  if (a.generaTransformacion === true) {
+    if (!a.tipoTransformacion) pend.push('Tipo de transformación');
+    if (!String(a.descripcionTransformacion || '').trim()) pend.push('Descripción de la transformación');
+  }
+  return pend;
+}
 
 /** Reglas de completitud por apartado (HU-38 CA2; E2 RF-CADIP-002 a 026). */
 export const COMPLETO = {
@@ -37,7 +55,7 @@ export const COMPLETO = {
   actividades: (p, etapas = []) => etapas.length > 0 && etapas.every((e) => (p.actividades || []).some((a) => a.etapa === e.numero))
     && (p.actividades || []).every((a) => a.completa),
   recursos: (p) => (p.actividades || []).some((a) => (a.recursos || []).length > 0),
-  acciones: (p) => (p.accionesFormativas || []).length > 0,
+  acciones: (p) => pendientesAcciones(p).length === 0,
   evidencias: () => false,
 };
 
@@ -100,6 +118,7 @@ export const PESTANAS = [
   { id: 'problema', texto: 'Problema / Experiencia', icono: 'bandera' },
   { id: 'actividades', texto: 'Actividades', icono: 'lista' },
   { id: 'recursos', texto: 'Recursos', icono: 'libro' },
+  { id: 'acciones', texto: 'Acciones formativas', icono: 'planta' },
   { id: 'evidencias', texto: 'Evidencias', icono: 'imagen', deshabilitada: true, nota: 'Fuera del alcance: la evidencia y la valoración ocurren en Moodle (D-12)' },
   { id: 'revision', texto: 'Revisión', icono: 'lupa', deshabilitada: true, nota: 'Se construye en el Incremento 5 (HU-40 a HU-43)' },
   { id: 'publicacion', texto: 'Publicación', icono: 'enviar', deshabilitada: true, nota: 'Virtualización: registro del ID Moodle, Incremento 5 (D-12)' },
@@ -113,6 +132,13 @@ export function montarNavegacion(cont) {
   cont.querySelectorAll('[data-ir]').forEach((b) => b.addEventListener('click', () => { location.hash = b.dataset.ir; }));
   cont.querySelector('[data-equipo]')?.addEventListener('click', () => verEquipo(cont.__ctx));
   cont.querySelector('[data-versiones]')?.addEventListener('click', () => verVersiones(cont.__ctx));
+  cont.querySelector('[data-opciones]')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const ancla = e.currentTarget.parentElement;
+    const abierto = ancla.querySelector('.desplegable'); document.querySelectorAll('.desplegable').forEach((d) => d.remove()); if (abierto) return;
+    ancla.insertAdjacentHTML('beforeend', `<div class="desplegable" role="menu"><h4>Opciones del campo</h4>
+      <a class="desplegable__item" role="menuitem" href="#/campos/${esc(cont.__ctx.pad.id)}/documento">${icono('documento', 18)}<div>Descargar PDF<small>Planeación con actividades, recursos y URL del CGCA (HU-39)</small></div></a></div>`);
+  });
   // En móvil las pestañas se desplazan en horizontal: deja visible la pestaña activa.
   const tira = cont.querySelector('.pestanas--campo'); const act = tira?.querySelector('[aria-selected="true"]');
   if (tira && act && tira.scrollWidth > tira.clientWidth) tira.scrollLeft = act.offsetLeft - (tira.clientWidth - act.offsetWidth) / 2;
@@ -135,7 +161,8 @@ export function encabezado(ctx, { titulo, icono: ic = 'campo', conEstado = false
   return ui.encabezadoCampo({
     icono: ic, rotulo: `Campo de Aprendizaje (${pad.tipoCampo || 'CADI'})`, titulo: titulo || pad.campo, chips,
     acciones: `<button class="btn btn--borde" data-equipo>${icono('usuarios', 18)}Equipo (${(pad.responsables || []).length})</button>
-      <button class="btn btn--borde" data-versiones>${icono('historial', 18)}Versiones</button>`,
+      <button class="btn btn--borde" data-versiones>${icono('historial', 18)}Versiones</button>
+      <div class="ancla"><button class="btn btn--borde btn--icono" data-opciones aria-label="Más opciones" aria-haspopup="true" title="Más opciones">${icono('puntos', 18)}</button></div>`,
   });
 }
 

@@ -1,0 +1,623 @@
+{
+  "id": "cadi-listo",
+  "nombre": "CADI con estructura completa",
+  "descripcion": "pad-0018 con las fases de la MCA descritas y todas las actividades completas; solo faltan las acciones formativas antes de finalizar.",
+  "hu": "HU-36 a HU-38",
+  "estadoInfo": "PROPUESTA_TECNICA",
+  "cambios": {
+    "pads": [
+      {
+        "id": "pad-0018",
+        "estado": "EN_EDICION"
+      }
+    ],
+    "planeaciones": [
+      {
+        "id": "pln-0018",
+        "idOrigen": null,
+        "fuente": "CMA",
+        "estado": "ACTIVO",
+        "fechaCreacion": "2025-11-12T09:00:00",
+        "fechaActualizacion": "2025-11-25T10:24:00",
+        "usuarioActualizacion": "per-001",
+        "pad": "pad-0018",
+        "tipoCampo": "CADI",
+        "justificacion": "El CADI aborda la brecha digital entre zonas urbanas y rurales, analizando sus causas, manifestaciones y efectos en el acceso, uso y apropiación de tecnologías. Se articula con el programa de Ingeniería de Sistemas al promover el diseño de soluciones tecnológicas inclusivas, sostenibles y contextualizadas, que contribuyan a la equidad educativa y al desarrollo territorial de la región.",
+        "reaGeneral": {
+          "verbo": "Contribuir",
+          "descripcion": "a la comprensión y solución de brechas digitales mediante el análisis crítico, el diseño de soluciones y la valoración de su impacto social."
+        },
+        "rea": [
+          {
+            "codigo": "REA-01",
+            "verbo": "Analiza",
+            "descripcion": "las brechas digitales en contextos urbanos y rurales, identificando sus causas y actores.",
+            "porcentaje": 40,
+            "orden": 1
+          },
+          {
+            "codigo": "REA-02",
+            "verbo": "Diseña",
+            "descripcion": "propuestas de solución tecnológica pertinentes, con enfoque colaborativo e inclusivo.",
+            "porcentaje": 25,
+            "orden": 2
+          },
+          {
+            "codigo": "REA-03",
+            "verbo": "Implementa",
+            "descripcion": "soluciones que aborden la brecha digital, aplicando criterios de viabilidad, usabilidad y sostenibilidad.",
+            "porcentaje": 20,
+            "orden": 3
+          },
+          {
+            "codigo": "REA-04",
+            "verbo": "Valora",
+            "descripcion": "los resultados e impacto de las soluciones en la reducción de la brecha digital, argumentando su aporte social.",
+            "porcentaje": 15,
+            "orden": 4
+          }
+        ],
+        "fasesMca": {
+          "2": "Texto de prueba de la fase 2.",
+          "3": "Texto de prueba de la fase 3.",
+          "4": "Texto de prueba de la fase 4.",
+          "5": "Texto de prueba de la fase 5.",
+          "6": "Texto de prueba de la fase 6.",
+          "7": "Texto de prueba de la fase 7.",
+          "8": "Texto de prueba de la fase 8.",
+          "9": "Texto de prueba de la fase 9."
+        },
+        "problemas": [
+          {
+            "id": "sol-01",
+            "unidadRegional": "ur-1",
+            "problema": "prob-01",
+            "lineaTraslocal": "lt-1",
+            "dimensiones": [
+              "dim-7",
+              "dim-6"
+            ],
+            "rea": "REA-01",
+            "competencias": [],
+            "valorPrueba": true,
+            "nota": "Unidad, línea y dimensiones son valores de prueba (Q-4.2-05, D-16)"
+          }
+        ],
+        "experiencias": [
+          {
+            "id": "exp-01",
+            "nombre": "Visita a una planta de procesamiento para conocer el proceso productivo",
+            "descripcion": "Experiencia formativa fuera del aula (ejemplo de E7 1:40:16). Su relación con este CADI es ilustrativa.",
+            "rea": "REA-02",
+            "dimensiones": [
+              "dim-6"
+            ],
+            "competencias": [],
+            "valorPrueba": true
+          }
+        ],
+        "actividades": [
+          {
+            "id": "act-01",
+            "nombre": "Diagnóstico de la brecha digital",
+            "duracionSemanas": 1,
+            "semanaInicio": 1,
+            "lenguaExtranjera": "NO",
+            "habilidades": [],
+            "nivelIntegracion": null,
+            "justificacionLengua": "",
+            "etapa": 1,
+            "experiencia": null,
+            "rea": "REA-01",
+            "bloques": [
+              {
+                "semana": 1,
+                "etiqueta": "Semana 1",
+                "registro": ""
+              }
+            ],
+            "lugares": [
+              {
+                "grupo": "UNIVERSIDAD",
+                "opcion": "Aula"
+              },
+              {
+                "grupo": "ENTORNO_DIGITAL",
+                "opcion": "Plataforma educativa"
+              }
+            ],
+            "descripcion": "Descripción de prueba de la actividad.",
+            "recursos": [
+              {
+                "id": "r-1",
+                "tipo": "CGCA",
+                "ref": "rec-01",
+                "nombre": "Recurso bibliográfico de prueba A",
+                "autor": "Autor de prueba 1",
+                "url": "https://cgca.prueba.local/recurso/CGCA-REC-001",
+                "instruccion": "Instrucción de uso de prueba."
+              }
+            ],
+            "software": [
+              "sw-1"
+            ],
+            "softwareOtro": "",
+            "fases45": {
+              "f4": true,
+              "f5": true,
+              "trabajoAutonomo": "Texto de prueba.",
+              "tamanoGrupo": 4,
+              "trabajoColaborativo": "Texto de prueba."
+            },
+            "instrumentos": [
+              {
+                "id": "i-1",
+                "instrumento": "ins-1",
+                "descripcion": "Descripción de prueba.",
+                "instruccion": "Instrucción de prueba.",
+                "adjuntos": []
+              }
+            ],
+            "fase7": "Texto de prueba.",
+            "fase8": "Texto de prueba.",
+            "trabajoProfesor": "Texto de prueba.",
+            "competenciasEspecificas": [],
+            "completa": true,
+            "valorPrueba": true
+          },
+          {
+            "id": "act-02",
+            "nombre": "Mapeo de actores y causas",
+            "duracionSemanas": 1,
+            "semanaInicio": 2,
+            "lenguaExtranjera": "NO",
+            "habilidades": [],
+            "nivelIntegracion": null,
+            "justificacionLengua": "",
+            "etapa": null,
+            "experiencia": "exp-01",
+            "rea": "REA-02",
+            "bloques": [
+              {
+                "semana": 2,
+                "etiqueta": "Semana 2",
+                "registro": ""
+              }
+            ],
+            "lugares": [
+              {
+                "grupo": "UNIVERSIDAD",
+                "opcion": "Aula"
+              },
+              {
+                "grupo": "ENTORNO_DIGITAL",
+                "opcion": "Plataforma educativa"
+              }
+            ],
+            "descripcion": "Descripción de prueba de la actividad.",
+            "recursos": [],
+            "software": [
+              "sw-1"
+            ],
+            "softwareOtro": "",
+            "fases45": {
+              "f4": true,
+              "f5": true,
+              "trabajoAutonomo": "Texto de prueba.",
+              "tamanoGrupo": 4,
+              "trabajoColaborativo": "Texto de prueba."
+            },
+            "instrumentos": [
+              {
+                "id": "i-1",
+                "instrumento": "ins-1",
+                "descripcion": "Descripción de prueba.",
+                "instruccion": "Instrucción de prueba.",
+                "adjuntos": []
+              }
+            ],
+            "fase7": "Texto de prueba.",
+            "fase8": "Texto de prueba.",
+            "trabajoProfesor": "Texto de prueba.",
+            "competenciasEspecificas": [],
+            "completa": true,
+            "valorPrueba": true
+          },
+          {
+            "id": "act-03",
+            "nombre": "Diseño de la propuesta",
+            "duracionSemanas": 1,
+            "semanaInicio": 3,
+            "lenguaExtranjera": "NO",
+            "habilidades": [],
+            "nivelIntegracion": null,
+            "justificacionLengua": "",
+            "etapa": null,
+            "experiencia": "exp-01",
+            "rea": "REA-02",
+            "bloques": [
+              {
+                "semana": 3,
+                "etiqueta": "Semana 3",
+                "registro": ""
+              }
+            ],
+            "lugares": [
+              {
+                "grupo": "UNIVERSIDAD",
+                "opcion": "Aula"
+              },
+              {
+                "grupo": "ENTORNO_DIGITAL",
+                "opcion": "Plataforma educativa"
+              }
+            ],
+            "descripcion": "Descripción de prueba de la actividad.",
+            "recursos": [],
+            "software": [
+              "sw-1"
+            ],
+            "softwareOtro": "",
+            "fases45": {
+              "f4": true,
+              "f5": true,
+              "trabajoAutonomo": "Texto de prueba.",
+              "tamanoGrupo": 4,
+              "trabajoColaborativo": "Texto de prueba."
+            },
+            "instrumentos": [
+              {
+                "id": "i-1",
+                "instrumento": "ins-1",
+                "descripcion": "Descripción de prueba.",
+                "instruccion": "Instrucción de prueba.",
+                "adjuntos": []
+              }
+            ],
+            "fase7": "Texto de prueba.",
+            "fase8": "Texto de prueba.",
+            "trabajoProfesor": "Texto de prueba.",
+            "competenciasEspecificas": [],
+            "completa": true,
+            "valorPrueba": true
+          },
+          {
+            "id": "act-04",
+            "nombre": "Plan de trabajo y roles",
+            "duracionSemanas": 1,
+            "semanaInicio": 4,
+            "lenguaExtranjera": "NO",
+            "habilidades": [],
+            "nivelIntegracion": null,
+            "justificacionLengua": "",
+            "etapa": 2,
+            "experiencia": null,
+            "rea": "REA-01",
+            "bloques": [
+              {
+                "semana": 4,
+                "etiqueta": "Semana 4",
+                "registro": ""
+              }
+            ],
+            "lugares": [
+              {
+                "grupo": "UNIVERSIDAD",
+                "opcion": "Aula"
+              },
+              {
+                "grupo": "ENTORNO_DIGITAL",
+                "opcion": "Plataforma educativa"
+              }
+            ],
+            "descripcion": "Descripción de prueba de la actividad.",
+            "recursos": [
+              {
+                "id": "r-1",
+                "tipo": "CGCA",
+                "ref": "rec-01",
+                "nombre": "Recurso bibliográfico de prueba A",
+                "autor": "Autor de prueba 1",
+                "url": "https://cgca.prueba.local/recurso/CGCA-REC-001",
+                "instruccion": "Instrucción de uso de prueba."
+              }
+            ],
+            "software": [
+              "sw-1"
+            ],
+            "softwareOtro": "",
+            "fases45": {
+              "f4": true,
+              "f5": true,
+              "trabajoAutonomo": "Texto de prueba.",
+              "tamanoGrupo": 4,
+              "trabajoColaborativo": "Texto de prueba."
+            },
+            "instrumentos": [
+              {
+                "id": "i-1",
+                "instrumento": "ins-1",
+                "descripcion": "Descripción de prueba.",
+                "instruccion": "Instrucción de prueba.",
+                "adjuntos": []
+              }
+            ],
+            "fase7": "Texto de prueba.",
+            "fase8": "Texto de prueba.",
+            "trabajoProfesor": "Texto de prueba.",
+            "competenciasEspecificas": [],
+            "completa": true,
+            "valorPrueba": true
+          },
+          {
+            "id": "act-05",
+            "nombre": "Desarrollo de la solución",
+            "duracionSemanas": 2,
+            "semanaInicio": 5,
+            "lenguaExtranjera": "NO",
+            "habilidades": [],
+            "nivelIntegracion": null,
+            "justificacionLengua": "",
+            "etapa": 3,
+            "experiencia": null,
+            "rea": "REA-01",
+            "bloques": [
+              {
+                "semana": 5,
+                "etiqueta": "Semana 5",
+                "registro": ""
+              },
+              {
+                "semana": 6,
+                "etiqueta": "Semana 6",
+                "registro": ""
+              }
+            ],
+            "lugares": [
+              {
+                "grupo": "UNIVERSIDAD",
+                "opcion": "Aula"
+              },
+              {
+                "grupo": "ENTORNO_DIGITAL",
+                "opcion": "Plataforma educativa"
+              }
+            ],
+            "descripcion": "Descripción de prueba de la actividad.",
+            "recursos": [
+              {
+                "id": "r-1",
+                "tipo": "CGCA",
+                "ref": "rec-01",
+                "nombre": "Recurso bibliográfico de prueba A",
+                "autor": "Autor de prueba 1",
+                "url": "https://cgca.prueba.local/recurso/CGCA-REC-001",
+                "instruccion": "Instrucción de uso de prueba."
+              }
+            ],
+            "software": [
+              "sw-1"
+            ],
+            "softwareOtro": "",
+            "fases45": {
+              "f4": true,
+              "f5": true,
+              "trabajoAutonomo": "Texto de prueba.",
+              "tamanoGrupo": 4,
+              "trabajoColaborativo": "Texto de prueba."
+            },
+            "instrumentos": [
+              {
+                "id": "i-1",
+                "instrumento": "ins-1",
+                "descripcion": "Descripción de prueba.",
+                "instruccion": "Instrucción de prueba.",
+                "adjuntos": []
+              }
+            ],
+            "fase7": "Texto de prueba.",
+            "fase8": "Texto de prueba.",
+            "trabajoProfesor": "Texto de prueba.",
+            "competenciasEspecificas": [],
+            "completa": true,
+            "valorPrueba": true
+          },
+          {
+            "id": "act-06",
+            "nombre": "Implementación y pruebas",
+            "duracionSemanas": 1,
+            "semanaInicio": 7,
+            "lenguaExtranjera": "NO",
+            "habilidades": [],
+            "nivelIntegracion": null,
+            "justificacionLengua": "",
+            "etapa": null,
+            "experiencia": "exp-01",
+            "rea": "REA-02",
+            "bloques": [
+              {
+                "semana": 7,
+                "etiqueta": "Semana 7",
+                "registro": ""
+              }
+            ],
+            "lugares": [
+              {
+                "grupo": "UNIVERSIDAD",
+                "opcion": "Aula"
+              },
+              {
+                "grupo": "ENTORNO_DIGITAL",
+                "opcion": "Plataforma educativa"
+              }
+            ],
+            "descripcion": "Descripción de prueba de la actividad.",
+            "recursos": [],
+            "software": [
+              "sw-1"
+            ],
+            "softwareOtro": "",
+            "fases45": {
+              "f4": true,
+              "f5": true,
+              "trabajoAutonomo": "Texto de prueba.",
+              "tamanoGrupo": 4,
+              "trabajoColaborativo": "Texto de prueba."
+            },
+            "instrumentos": [
+              {
+                "id": "i-1",
+                "instrumento": "ins-1",
+                "descripcion": "Descripción de prueba.",
+                "instruccion": "Instrucción de prueba.",
+                "adjuntos": []
+              }
+            ],
+            "fase7": "Texto de prueba.",
+            "fase8": "Texto de prueba.",
+            "trabajoProfesor": "Texto de prueba.",
+            "competenciasEspecificas": [],
+            "completa": true,
+            "valorPrueba": true
+          },
+          {
+            "id": "act-07",
+            "nombre": "Recolección de evidencias",
+            "duracionSemanas": 1,
+            "semanaInicio": 8,
+            "lenguaExtranjera": "NO",
+            "habilidades": [],
+            "nivelIntegracion": null,
+            "justificacionLengua": "",
+            "etapa": 4,
+            "experiencia": null,
+            "rea": "REA-01",
+            "bloques": [
+              {
+                "semana": 8,
+                "etiqueta": "Semana 8",
+                "registro": ""
+              }
+            ],
+            "lugares": [
+              {
+                "grupo": "UNIVERSIDAD",
+                "opcion": "Aula"
+              },
+              {
+                "grupo": "ENTORNO_DIGITAL",
+                "opcion": "Plataforma educativa"
+              }
+            ],
+            "descripcion": "Descripción de prueba de la actividad.",
+            "recursos": [
+              {
+                "id": "r-1",
+                "tipo": "CGCA",
+                "ref": "rec-01",
+                "nombre": "Recurso bibliográfico de prueba A",
+                "autor": "Autor de prueba 1",
+                "url": "https://cgca.prueba.local/recurso/CGCA-REC-001",
+                "instruccion": "Instrucción de uso de prueba."
+              }
+            ],
+            "software": [
+              "sw-1"
+            ],
+            "softwareOtro": "",
+            "fases45": {
+              "f4": true,
+              "f5": true,
+              "trabajoAutonomo": "Texto de prueba.",
+              "tamanoGrupo": 4,
+              "trabajoColaborativo": "Texto de prueba."
+            },
+            "instrumentos": [
+              {
+                "id": "i-1",
+                "instrumento": "ins-1",
+                "descripcion": "Descripción de prueba.",
+                "instruccion": "Instrucción de prueba.",
+                "adjuntos": []
+              }
+            ],
+            "fase7": "Texto de prueba.",
+            "fase8": "Texto de prueba.",
+            "trabajoProfesor": "Texto de prueba.",
+            "competenciasEspecificas": [],
+            "completa": true,
+            "valorPrueba": true
+          },
+          {
+            "id": "act-08",
+            "nombre": "Análisis de impacto y cierre",
+            "duracionSemanas": 1,
+            "semanaInicio": 9,
+            "lenguaExtranjera": "NO",
+            "habilidades": [],
+            "nivelIntegracion": null,
+            "justificacionLengua": "",
+            "etapa": null,
+            "experiencia": "exp-01",
+            "rea": "REA-02",
+            "bloques": [
+              {
+                "semana": 9,
+                "etiqueta": "Semana 9",
+                "registro": ""
+              }
+            ],
+            "lugares": [
+              {
+                "grupo": "UNIVERSIDAD",
+                "opcion": "Aula"
+              },
+              {
+                "grupo": "ENTORNO_DIGITAL",
+                "opcion": "Plataforma educativa"
+              }
+            ],
+            "descripcion": "Descripción de prueba de la actividad.",
+            "recursos": [],
+            "software": [
+              "sw-1"
+            ],
+            "softwareOtro": "",
+            "fases45": {
+              "f4": true,
+              "f5": true,
+              "trabajoAutonomo": "Texto de prueba.",
+              "tamanoGrupo": 4,
+              "trabajoColaborativo": "Texto de prueba."
+            },
+            "instrumentos": [
+              {
+                "id": "i-1",
+                "instrumento": "ins-1",
+                "descripcion": "Descripción de prueba.",
+                "instruccion": "Instrucción de prueba.",
+                "adjuntos": []
+              }
+            ],
+            "fase7": "Texto de prueba.",
+            "fase8": "Texto de prueba.",
+            "trabajoProfesor": "Texto de prueba.",
+            "competenciasEspecificas": [],
+            "completa": true,
+            "valorPrueba": true
+          }
+        ],
+        "recursos": [],
+        "accionesFormativas": {
+          "postulado": "",
+          "mejoras": [],
+          "generaTransformacion": null,
+          "tipoTransformacion": "",
+          "descripcionTransformacion": ""
+        },
+        "valorPrueba": true,
+        "fuenteDatos": "M02, M04 y M05 (datos de ejemplo de HU-18 a HU-25); textos de actividades de prueba"
+      }
+    ]
+  }
+}

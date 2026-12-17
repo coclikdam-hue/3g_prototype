@@ -72,5 +72,13 @@
     "fuente": "D-14",
     "estadoInfo": "REQUIERE_VALIDACION",
     "descripcion": "Número de semanas del periodo en la línea de tiempo."
+  },
+  {
+    "id": "minimos-problema-experiencias",
+    "valor": false,
+    "valorPrueba": true,
+    "fuente": "HU-38 CA3; F-Q-12",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "descripcion": "Exige al finalizar como mínimo una solución de problema y dos experiencias formativas. Desactivada por defecto."
   }
 ]

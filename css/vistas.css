@@ -121,7 +121,8 @@
 .indicador { display: grid; grid-template-columns: 24px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--borde); color: var(--verde-900); }
 .indicador div { display: flex; flex-direction: column; }
 .indicador small { color: var(--texto-2); }
-.indicador--accion { border-bottom: 0; }
+.indicador--accion { border-bottom: 0; grid-template-columns: 24px 1fr; }
+.indicador--accion > .fila { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
 
 /* Contexto académico M02 */
 .origen { margin-left: auto; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: var(--r-pill); }
@@ -250,3 +251,49 @@ a.opcion-mini { text-decoration: none; color: var(--texto); align-items: center;
 a.opcion-mini:hover { border-color: var(--verde-500); background: var(--verde-25); }
 a.sin-permiso { opacity: .5; pointer-events: none; }
 .fila-total { flex-wrap: nowrap; }
+
+/* ---------- Incremento 4: acciones formativas, finalización y documento PDF ---------- */
+.btn--icono { padding: 0 10px; }
+.lista-checks { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.check { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; font-size: 14px; }
+.lista-checks .check { padding: 10px 12px; border: 1px solid var(--borde); border-radius: var(--r-md); background: var(--superficie); }
+.lista-checks .check:has(input:checked) { border-color: var(--verde-claro); background: var(--verde-25); }
+.check input { margin-top: 2px; accent-color: var(--verde-primario); }
+.ayuda { font-size: 12.5px; color: var(--texto-3); margin: 6px 0 0; }
+.campo legend { font-weight: 500; font-size: 14px; margin-bottom: 8px; padding: 0; }
+.pend-grupo { margin: 16px 0 6px; font-size: 12px; letter-spacing: .5px; text-transform: uppercase; color: var(--texto-3); }
+.pend-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pend-lista > li { border: 1px solid var(--borde); border-radius: var(--r-md); padding: 10px 12px; }
+.pend-detalle { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: var(--texto-2); }
+.pend-mini { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13px; }
+.pend-mini li { display: flex; gap: 6px; align-items: center; }
+.pend-mini .ico { color: var(--ambar-500); flex: none; }
+
+/* Documento imprimible (HU-39) */
+.doc-barra { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.doc { background: #fff; color: #1c2b28; max-width: 900px; margin: 0 auto; padding: 36px 44px; border: 1px solid var(--borde); border-radius: var(--r-lg); box-shadow: var(--sombra-1); font-size: 13.5px; line-height: 1.45; }
+.doc__cab { display: flex; gap: 16px; align-items: center; border-bottom: 2px solid var(--verde-menu); padding-bottom: 12px; margin-bottom: 16px; }
+.doc__cab img { height: 54px; }
+.doc__cab h1 { margin: 0; font-size: 21px; color: var(--verde-900); }
+.doc__cab p { margin: 2px 0 0; color: var(--texto-2); font-size: 12.5px; }
+.doc h2 { font-size: 16px; color: var(--verde-900); margin: 20px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--borde); break-after: avoid; }
+.doc h3 { font-size: 14px; margin: 14px 0 6px; break-after: avoid; }
+.doc table { width: 100%; border-collapse: collapse; margin: 6px 0; }
+.doc th, .doc td { border: 1px solid #cfdcd8; padding: 5px 8px; text-align: left; vertical-align: top; font-size: 12.5px; }
+.doc th { background: #eef5f3; font-weight: 600; }
+.doc .doc__datos td:first-child { width: 30%; font-weight: 600; background: #f6faf9; }
+.doc__act { border: 1px solid #cfdcd8; border-radius: 8px; padding: 10px 12px; margin: 10px 0; break-inside: avoid; }
+.doc a { color: #0b6b55; word-break: break-all; }
+.doc__pie { margin-top: 22px; font-size: 11.5px; color: var(--texto-3); border-top: 1px solid var(--borde); padding-top: 8px; }
+
+@media print {
+  @page { margin: 14mm; }
+  body { background: #fff !important; }
+  .menu, .menu-velo, .encabezado, .pie-prototipo, .doc-barra, .toasts, .migas { display: none !important; }
+  .app { display: block; }
+  .principal { background: none !important; }
+  .contenido { padding: 0 !important; }
+  .doc { border: 0; box-shadow: none; padding: 0; max-width: none; }
+  .doc a::after { content: ''; }
+}
+.doc__act p, .doc__act ul { margin: 4px 0; }

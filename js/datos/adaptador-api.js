@@ -23,3 +23,5 @@ export function documento(nombre) { pendiente('documento'); }
 export function definiciones() { return {}; }
 export function entidadesModificadas() { return []; }
 export function restablecer() {}
+export function escenarios() { return []; }
+export async function leerEscenario() { pendiente('leerEscenario'); }

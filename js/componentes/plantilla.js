@@ -140,8 +140,15 @@ function conectar() {
       <h4>Herramientas del prototipo</h4>
       <a class="desplegable__item" href="#/componentes">${icono('componentes', 18)}<div>Componentes de la línea gráfica<small>HU-05</small></div></a>
       <a class="desplegable__item" href="#/depuracion">${icono('consola', 18)}<div>Consola de depuración<small>Entidades, estados y sistemas simulados (HU-01, HU-06, HU-07)</small></div></a>
+      ${repo.escenarios().map((e) => `<button class="desplegable__item" data-escenario="${esc(e.id)}">${icono('sincronizar', 18)}<div>Escenario: ${esc(e.nombre)}<small>${esc(e.descripcion)}</small></div></button>`).join('')}
       <button class="desplegable__item" id="btn-restablecer">${icono('restablecer', 18)}<div>Restablecer datos de demostración<small>Borra lo guardado en esta sesión y recarga los JSON</small></div></button>
     </div>`);
+    document.querySelectorAll('[data-escenario]').forEach((b) => b.addEventListener('click', async () => {
+      cerrarFlotantes();
+      const e = await repo.cargarEscenario(b.dataset.escenario);
+      toast(`Escenario cargado: ${e.nombre}. «Restablecer datos de demostración» lo deshace.`, 'ok', 5000);
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    }));
     $('#btn-restablecer').addEventListener('click', () => {
       const m = modal({ titulo: 'Restablecer datos de demostración', cuerpo: '<p>Se borrarán los cambios guardados en este navegador y se recargarán los archivos JSON originales. El perfil activo se conserva.</p>',
         pie: '<button class="btn btn--suave" data-cerrar>Cancelar</button><button class="btn btn--primario" id="ok-restablecer">Restablecer</button>' });

@@ -84,7 +84,7 @@ function acciones(f) {
     ${tieneGrupo(REVISORES) ? ui.accion('lupa', 'Revisar: se construye en el Incremento 5 (HU-40)', 'disabled') : ''}
     ${ui.accion('sincronizar', cambia ? 'Gestionar estado' : 'Gestionar estado: su perfil no cambia estados (E2 reglas 3 y 5)', `data-estado="${esc(f.id)}" ${cambia && tieneGrupo(ADMIN_PAD) ? '' : 'disabled'}`)}
     ${ui.accion('historial', 'Versiones (bitácora)', `data-versiones="${esc(f.id)}"`)}
-    ${ui.accion('documento', 'Descargar reporte: se construye en el Incremento 4 (HU-39)', 'disabled')}
+    ${ui.accion('documento', 'Descargar PDF de la planeación (HU-39)', `data-pdf="${esc(f.id)}"`)}
     ${ui.accion('libro', 'Descargar recursos: se construye con los recursos de la Fase 2 (HU-29)', 'disabled')}
     ${f.informacionDiligenciada ? ui.accion('papelera', 'Eliminar: solo se permite si el PAD no tiene información diligenciada (RF-AG-013)', 'disabled').replace('class="btn-accion"', 'class="btn-accion btn-accion--peligro"')
       : ui.accion('papelera', 'Eliminar', `data-eliminar="${esc(f.id)}" data-grupos="${g}"`).replace('class="btn-accion"', 'class="btn-accion btn-accion--peligro"')}
@@ -92,6 +92,7 @@ function acciones(f) {
 }
 
 function conectarAcciones(tb, cont) {
+  tb.querySelectorAll('[data-pdf]').forEach((b) => b.addEventListener('click', () => { location.hash = `#/campos/${b.dataset.pdf}/documento`; }));
   tb.querySelectorAll('[data-editar]').forEach((b) => b.addEventListener('click', () => { location.hash = `#/planeacion/${b.dataset.editar}/editar`; }));
   tb.querySelectorAll('[data-responsables]').forEach((b) => b.addEventListener('click', () => responsables(b.dataset.responsables, cont)));
   tb.querySelectorAll('[data-versiones]').forEach((b) => b.addEventListener('click', async () => verBitacora(await repo.obtener('pads', b.dataset.versiones))));

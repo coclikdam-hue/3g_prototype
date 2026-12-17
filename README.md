@@ -1,1 +1,97 @@
-# cma3g_prototype
+# Prototipo CMA 3.0 — Campo Multidimensional de Aprendizaje
+
+Prototipo funcional en HTML, CSS y JavaScript puro (sin compilación), construido por incrementos
+según «Historias de Usuario CMA 3.0 - Prototipo» (77 historias, 9 incrementos).
+
+## Cómo abrirlo
+Necesita un servidor estático (los módulos ES y la lectura de JSON no funcionan con doble clic):
+
+```bash
+cd prototipo
+python -m http.server 8000      # o: npx http-server -p 8000
+# abrir http://localhost:8000
+```
+
+## Estado
+| Incremento | Historias | Estado |
+|---|---|---|
+| 0. Base visual, datos y simulación | HU-01 a HU-07 | Aprobado |
+| 1. CADI fases A y B: parametrización y registro de PAD | HU-08 a HU-15 | Aprobado |
+| 2. CADI: Mis campos y planeación «Este es tu CADI» | HU-16 a HU-22 | Aprobado |
+| 3. CADI fase C: Estructura (problema, experiencias, actividades, recursos) | HU-23 a HU-35 | Aprobado |
+| 4. CADI: acciones formativas y finalización | HU-36 a HU-39 | Construido, en revisión |
+| 5 a 8 | HU-40 a HU-77 | Pendientes |
+
+## Estructura (sección 2.1)
+- `index.html` — SPA con menú lateral, encabezado y contenedor de vistas.
+- `css/tokens.css` — colores, tipografía, radios y sombras (únicos valores visuales). `layout.css`, `componentes.css`, `vistas.css`.
+- `js/config.js` — adaptador de datos (`json` | `api`), demora simulada, interruptor de errores.
+- `js/datos/repositorio.js` — única puerta a los datos: `listar`, `obtener`, `guardar`, `eliminar`.
+- `js/datos/adaptador-json.js` — lee `data/` según `data/manifiesto.json`; guarda cambios en localStorage.
+- `js/datos/adaptador-api.js` — misma interfaz, vacía (interfaz real pendiente, Q-5.1-01).
+- `js/servicios/` — una función por tópico «cma.*» de los BPMN (registro en `topicos.js`), agrupadas por dominio.
+- `js/flujo/maquina-estados.js` — estados, transiciones por perfil y bitácora.
+- `js/nucleo/` — sesión (perfil simulado), permisos, enrutador y utilidades.
+- `js/componentes/` — íconos, componentes de la línea gráfica y plantilla.
+- `js/vistas/` — una vista por pantalla.
+- `data/catalogos`, `data/externos` (Academusoft, CGCA, Moodle, personas, Banco de Problemas), `data/cma`.
+
+## Reemplazar datos de prueba por datos reales
+1. Reemplazar los archivos de `data/externos/` por extractos con la misma estructura (conservar `idOrigen`), o
+2. Implementar `js/datos/adaptador-api.js` y cambiar `adaptador: 'json'` por `'api'` en `js/config.js`.
+
+Los registros llevan `id`, `idOrigen`, `fuente`, `estado`, `fechaCreacion`, `fechaActualizacion`,
+`usuarioActualizacion`; los valores sin respaldo documental llevan `valorPrueba: true`.
+
+## Rutas del incremento 1
+- `#/administracion` → Parametrización CADI (perfil Administrador CADI): listado, asistente, ruta manual, sincronizar con Académico.
+- `#/planeacion` → Administración de PAD (perfiles administradores), `#/planeacion/nuevo` registro de PAD, `#/planeacion/:id/editar`.
+- `#/depuracion` → «Reglas configurables» (campos propuestos M03, obligatorios de prueba).
+
+## Rutas del incremento 2
+- `#/campos` → Mis campos (perfil Gestor del Conocimiento; otros perfiles consultan su ámbito).
+- `#/campos/:id` → tablero del campo (M01); `/contexto` (M02), `/pad` justificación (M03), `/rea` (M04), `/fases` fases de la MCA.
+- Las planeaciones viven en `data/cma/planeaciones/<pad>.json`; el manifiesto admite `archivos: [...]` para entidades de varios archivos.
+- Catálogos nuevos: `verbos.json`, `fases-mca.json`, `etapas-problema.json`, `apartados-cadi.json`. Reglas nuevas: `ia-justificacion-posgrado`, `ia-redaccion-rea`.
+
+## Rutas del incremento 3
+- `#/campos/:id/problema` → Solución de problema / Experiencia de aprendizaje (M06), mapa del problema, etapas y control G_C05.
+- `#/campos/:id/actividad/:act` → asistente de actividad (`nueva` con `?etapa=N` o `?experiencia=id`, `&volver=`): información general e idioma, lugares, recursos CGCA/externos/propios, software, fases 4 y 5, instrumentos, fases 7 y 8, competencias (Pregrado).
+- `#/campos/:id/actividades` → lienzo por etapas, línea de tiempo, cronograma editable y tabla de actividades (M05).
+- `#/campos/:id/recursos` → recursos consolidados de todas las actividades.
+- Catálogos nuevos (valores de prueba salvo dimensiones MEDIT): `dimensiones`, `unidades-regionales`, `lineas-traslocales`, `software`, `instrumentos`, `lengua-extranjera`, `competencias-saberpro`, `competencias-especificas`.
+- `pad-0025` es un PAD de prueba parametrizado en inglés (escenario 1 de lengua extranjera).
+
+## Rutas del incremento 4
+- `#/campos/:id/acciones` → acciones formativas: postulado de Persona Transhumana, mínimo dos mejoras y transformaciones (G_C08); botón «Finalizar planeación».
+- «Finalizar planeación» (tablero y acciones) valida los apartados obligatorios (T_C24): con pendientes abre un modal agrupado por etapa con enlaces; sin pendientes pide confirmación y pasa el PAD a «En revisión» (o «En revisión (observado)») con la edición bloqueada y registro en la bitácora.
+- `#/campos/:id/documento` → documento imprimible de la planeación («Guardar como PDF»); se abre desde el menú «⋮» del encabezado del campo o desde «Descargar PDF» en Administración del PAD.
+- Escenarios de demostración en `data/escenarios/` (lanzador ▦): «CADI incompleto» (REA al 90 % y etapa 4 sin actividad) y «CADI con estructura completa» (solo faltan las acciones formativas). «Restablecer datos de demostración» los deshace.
+- Catálogos nuevos (valores de prueba): `postulados.json`, `mejoras.json`. Regla nueva: `minimos-problema-experiencias` (desactivada, F-Q-12).
+
+## Herramientas
+- `#/componentes` — galería de componentes (HU-05).
+- `#/depuracion` — entidades cargadas, motor de estados con permisos y bitácora, sistemas simulados y tópicos.
+- Lanzador (ícono de cuadrícula) → «Restablecer datos de demostración».
+
+## Decisiones vigentes
+- Nombres de personas ficticios en `data/externos/personas/funcionarios.json` (D-18), en lugar de los de los mockups.
+- Donde el mockup contradice la documentación se aplica lo documentado conservando el diseño (sección 2.7).
+- Tipografía Outfit (licencia SIL OFL) como equivalente libre; paleta muestreada de los mockups (Q-HU-06).
+- Parametrización CADI vive en Administración; la administración de PAD en Planeación.
+- Registro de PAD: Pregrado (Admin General, Decano, Coordinador); Posgrado (Director y Coordinador de Posgrado).
+- La lista de campos obligatorios del PAD es una regla de prueba editable (`data/catalogos/reglas.json`).
+- Descargas y «Revisar» se habilitan en incrementos posteriores.
+- Completitud = apartados obligatorios completos / obligatorios (D-11). La lista de 7 obligatorios sale de HU-38 CA2 y está marcada por validar.
+- Etapas del problema con los nombres de E2 RF-CADIP-009 (D-01); las 9 fases de la MCA van en su propia pestaña.
+- Avance general, Colaboración, Trazabilidad y Calidad de datos se muestran «por definir» (D-11). Evidencias queda fuera del alcance (D-12).
+- La IA (justificación Posgrado y redacción de REA) es simulada: arma la propuesta con lo escrito y nunca la aplica sin revisión.
+- pad-0018 se mantiene «En edición» para poder editar la planeación (el mockup M01 lo muestra «En revisión»).
+- Cuatro etapas por campo con una actividad cada una; el REA de la actividad se toma del REA de la solución o experiencia de origen.
+- PAD en español: lengua extranjera «No» o «Parcialmente» (justificación ≥ 50 palabras); PAD en inglés: «Totalmente» y nivel 5 forzados.
+- Objetivos de las etapas y secciones de la semana no documentados: se muestran «por definir».
+- Pantallas pequeñas (≤ 760 px): el menú lateral se abre con el botón de menú del encabezado; pestañas, pasos y tablas se desplazan en horizontal; los bloques se apilan (`css/movil.css`, propuesta técnica: los mockups solo muestran escritorio).
+- Los adjuntos (recursos propios, instrumentos) solo guardan el nombre del archivo; vista y descarga simuladas.
+- Las mejoras se seleccionan de un catálogo de prueba: E1 dice «seleccionar» y E2 dice «registrar» (contradicción marcada).
+- Antes de pasar a «En revisión» se pide confirmación (propuesta del prototipo); el paso automático sigue por validar (F-Q-03).
+- El PDF usa la impresión del navegador; las URL del CGCA quedan visibles y enlazadas.

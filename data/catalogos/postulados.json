@@ -1,0 +1,44 @@
+[
+  {
+    "id": "pos-1",
+    "idOrigen": null,
+    "fuente": "Valor de prueba (Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Postulado de prueba 1",
+    "comportamientos": "Comportamientos asociados de prueba 1",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE",
+    "nota": "E10 contiene la «Declaración persona transhumana», pero el catálogo del CMA no está documentado (Q-4.2-05)."
+  },
+  {
+    "id": "pos-2",
+    "idOrigen": null,
+    "fuente": "Valor de prueba (Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Postulado de prueba 2",
+    "comportamientos": "Comportamientos asociados de prueba 2",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE",
+    "nota": "E10 contiene la «Declaración persona transhumana», pero el catálogo del CMA no está documentado (Q-4.2-05)."
+  },
+  {
+    "id": "pos-3",
+    "idOrigen": null,
+    "fuente": "Valor de prueba (Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Postulado de prueba 3",
+    "comportamientos": "Comportamientos asociados de prueba 3",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE",
+    "nota": "E10 contiene la «Declaración persona transhumana», pero el catálogo del CMA no está documentado (Q-4.2-05)."
+  }
+]

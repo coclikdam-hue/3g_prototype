@@ -1,0 +1,62 @@
+[
+  {
+    "id": "mej-1",
+    "idOrigen": null,
+    "fuente": "Valor de prueba (Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Mejora de aprendizaje de prueba 1",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE"
+  },
+  {
+    "id": "mej-2",
+    "idOrigen": null,
+    "fuente": "Valor de prueba (Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Mejora de aprendizaje de prueba 2",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE"
+  },
+  {
+    "id": "mej-3",
+    "idOrigen": null,
+    "fuente": "Valor de prueba (Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Mejora de aprendizaje de prueba 3",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE"
+  },
+  {
+    "id": "mej-4",
+    "idOrigen": null,
+    "fuente": "Valor de prueba (Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Mejora de aprendizaje de prueba 4",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE"
+  },
+  {
+    "id": "mej-5",
+    "idOrigen": null,
+    "fuente": "Valor de prueba (Q-4.2-05)",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "nombre": "Mejora de aprendizaje de prueba 5",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE"
+  }
+]

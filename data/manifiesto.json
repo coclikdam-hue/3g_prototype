@@ -191,10 +191,32 @@
     "competenciasEspecificas": {
       "archivo": "catalogos/competencias-especificas.json",
       "tipo": "catalogo"
+    },
+    "postulados": {
+      "archivo": "catalogos/postulados.json",
+      "tipo": "catalogo"
+    },
+    "mejoras": {
+      "archivo": "catalogos/mejoras.json",
+      "tipo": "catalogo"
     }
   },
   "documentos": {
     "textosInicio": "catalogos/textos-inicio.json",
     "lenguaExtranjera": "catalogos/lengua-extranjera.json"
-  }
+  },
+  "escenarios": [
+    {
+      "id": "cadi-incompleto",
+      "nombre": "CADI incompleto",
+      "descripcion": "pad-0018 con REA que suman 90 % y la etapa 4 sin actividad, para ver el modal de pendientes al finalizar.",
+      "archivo": "escenarios/cadi-incompleto.json"
+    },
+    {
+      "id": "cadi-listo",
+      "nombre": "CADI con estructura completa",
+      "descripcion": "pad-0018 con las fases de la MCA descritas y todas las actividades completas; solo faltan las acciones formativas antes de finalizar.",
+      "archivo": "escenarios/cadi-listo.json"
+    }
+  ]
 }
