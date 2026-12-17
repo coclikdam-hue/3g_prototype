@@ -14,7 +14,7 @@ import { icono } from '../componentes/iconos.js';
 import * as ui from '../componentes/ui.js';
 
 /** Incremento construido: los apartados de incrementos posteriores se muestran deshabilitados. */
-export const INCREMENTO = 5;
+export const INCREMENTO = 6;
 
 export const NIVEL = (pad) => (String(pad.tipo || '').endsWith('POSGRADO') ? 'Posgrado' : 'Pregrado');
 
@@ -72,7 +72,7 @@ export function completitud(planeacion, apartados, etapas) {
  */
 export async function cargar(id) {
   const pad = await repo.obtener('pads', id);
-  if (!pad || !filtrarPorAmbito([pad]).length) return null;
+  if (!pad || (pad.tipoCampo || 'CADI') !== 'CADI' || !filtrarPorAmbito([pad]).length) return null;
   const [pl, apartados, etapas, programa, facultad, par, reglas, observaciones] = await Promise.all([
     repo.listar('planeaciones', { pad: id }), repo.listar('apartadosCadi'), repo.listar('etapasProblema'),
     repo.obtener('programas', pad.programa), repo.obtener('facultades', pad.facultad),

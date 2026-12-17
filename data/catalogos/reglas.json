@@ -104,5 +104,65 @@
     "fuente": "HU-44 CA3; F-Q-01",
     "estadoInfo": "REQUIERE_VALIDACION",
     "descripcion": "Si está activa, los CADI de Posgrado aprobados por Posgrados saltan la revisión EFAD y pasan a Virtualidad."
+  },
+  {
+    "id": "estado-aprobacion-cai",
+    "valor": "APROBADO",
+    "valorPrueba": true,
+    "fuente": "HU-58 CA2; F-Q-19",
+    "estadoInfo": "INFORMACION_FALTANTE",
+    "descripcion": "Estado al que lleva «Aprobar» en el CAI. Por defecto «Aprobado» (estado por definir, F-Q-19)."
+  },
+  {
+    "id": "virtualizacion-cai",
+    "valor": true,
+    "valorPrueba": true,
+    "fuente": "HU-59 CA1; F-Q-20",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "descripcion": "Activa la virtualización del CAI aprobado (registro del ID del curso Moodle). Se muestra con el aviso «virtualización de CAI por validar»."
+  },
+  {
+    "id": "obligatorios-cai-ruta",
+    "valor": [
+      "parametrizacion",
+      "campo",
+      "codigo",
+      "facultad",
+      "programa",
+      "responsable",
+      "correoResponsable"
+    ],
+    "valorPrueba": true,
+    "fuente": "E2 RF-CAI-ADM-001 a 006; HU-48 CA2",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "descripcion": "Campos obligatorios del CAI Ruta que valida T_B03."
+  },
+  {
+    "id": "obligatorios-cai-generico",
+    "valor": [
+      "parametrizacion",
+      "campo",
+      "codigo",
+      "oficina",
+      "correoArea"
+    ],
+    "valorPrueba": true,
+    "fuente": "E2 RF-CAI-ADM-001 a 006; HU-48 CA3",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "descripcion": "Campos obligatorios del CAI Genérico que valida T_B03 (la oficina a cargo es obligatoria)."
+  },
+  {
+    "id": "duraciones-cai",
+    "valor": {
+      "nivelatorioHoras": 48,
+      "nivelatorioLenguaHoras": 144,
+      "momentoHoras": 96,
+      "semanasRuta": 16,
+      "semanasGenerico": "2 a 4"
+    },
+    "valorPrueba": true,
+    "fuente": "E7 50:51; 55:08; 1:10:09; F-Q-21",
+    "estadoInfo": "REQUIERE_VALIDACION",
+    "descripcion": "Duraciones mencionadas en reunión. Se muestran como ayuda, no como validación (F-Q-21)."
   }
 ]

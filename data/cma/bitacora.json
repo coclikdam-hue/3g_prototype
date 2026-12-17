@@ -46,5 +46,43 @@
     "persona": "per-002",
     "fecha": "2025-11-12T09:00:00",
     "comentario": "Registro del PAD (CADI T_B05)"
+  },
+  {
+    "id": "bit-pad-cai-001-reg",
+    "idOrigen": null,
+    "fuente": "CMA",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-12T09:00:00",
+    "fechaActualizacion": "2025-11-12T09:00:00",
+    "usuarioActualizacion": "per-012",
+    "pad": "pad-cai-001",
+    "entidad": "pads",
+    "estadoAnterior": null,
+    "estadoNuevo": "EN_EDICION",
+    "perfil": "AdministradorCAI",
+    "persona": "per-012",
+    "fecha": "2025-11-12T09:00:00",
+    "comentario": "Registro del CAI (T_B06)",
+    "transicion": "t-registrar",
+    "topico": "cma.pad.registrar"
+  },
+  {
+    "id": "bit-pad-cai-002-reg",
+    "idOrigen": null,
+    "fuente": "CMA",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-12T10:00:00",
+    "fechaActualizacion": "2025-11-12T10:00:00",
+    "usuarioActualizacion": "per-012",
+    "pad": "pad-cai-002",
+    "entidad": "pads",
+    "estadoAnterior": null,
+    "estadoNuevo": "EN_EDICION",
+    "perfil": "AdministradorCAI",
+    "persona": "per-012",
+    "fecha": "2025-11-12T10:00:00",
+    "comentario": "Registro del CAI (T_B06)",
+    "transicion": "t-registrar",
+    "topico": "cma.pad.registrar"
   }
 ]

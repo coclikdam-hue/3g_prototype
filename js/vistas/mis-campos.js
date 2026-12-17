@@ -11,21 +11,27 @@ import { catalogo } from '../flujo/maquina-estados.js';
 import * as ui from '../componentes/ui.js';
 import { completitud, NIVEL, planeacionVacia } from './campo-comun.js';
 import * as bandejas from './bandejas.js';
-import { REVISORES } from '../servicios/revision.js';
+import { REVISORES, REVISORES_CAI } from '../servicios/revision.js';
+import * as cai from '../servicios/cai.js';
 
 export async function render(cont, { query = {} } = {}) {
   const grupo = perfilActivo()?.grupo;
-  const conBandeja = REVISORES.includes(grupo) || grupo === 'Virtualidad';
+  const conBandeja = REVISORES.includes(grupo) || REVISORES_CAI.includes(grupo) || grupo === 'Virtualidad';
   if (conBandeja && query.vista !== 'todos') {
-    await (grupo === 'Virtualidad' ? bandejas.virtualidad(cont) : bandejas.revision(cont));
+    await (grupo === 'Virtualidad' ? bandejas.virtualidad(cont) : REVISORES_CAI.includes(grupo) ? bandejas.revisionCai(cont) : bandejas.revision(cont));
     cont.querySelector('header')?.insertAdjacentHTML('beforeend', '<p style="margin:6px 0 0"><a href="#/campos?vista=todos">Ver todos los campos del ámbito (consulta)</a></p>');
     return;
   }
-  const [pads, programas, planeaciones, apartados, etapas] = await Promise.all([
-    repo.listar('pads'), repo.listar('programas'), repo.listar('planeaciones'), repo.listar('apartadosCadi'), repo.listar('etapasProblema')]);
+  const [pads, programas, planeaciones, apartados, etapas, oficinas] = await Promise.all([
+    repo.listar('pads'), repo.listar('programas'), repo.listar('planeaciones'), repo.listar('apartadosCadi'), repo.listar('etapasProblema'), repo.listar('oficinas')]);
   const p = perfilActivo();
-  const esGestor = p?.grupo === 'GestorConocimiento';
+  const esGestor = ['GestorConocimiento', 'ResponsableCAI'].includes(p?.grupo);
   const filas = filtrarPorAmbito(pads).map((pad) => {
+    if (pad.tipoCampo === 'CAI') {
+      const pl = cai.normalizar(planeaciones.find((x) => x.pad === pad.id) || cai.planeacionVaciaCai(pad));
+      const area = pad.tipoCAI === 'GENERICO' ? oficinas.find((o) => o.id === pad.oficina)?.nombre : pad.programa === cai.TRANSVERSAL ? 'Transversal' : programas.find((x) => x.id === pad.programa)?.nombre;
+      return { ...pad, nombrePrograma: area || '—', nivel: cai.TIPOS_CAI[pad.tipoCAI] || 'CAI', comp: cai.completitud(pl, pad) };
+    }
     const pl = planeaciones.find((x) => x.pad === pad.id) || planeacionVacia(pad);
     return {
       ...pad, nombrePrograma: programas.find((x) => x.id === pad.programa)?.nombre || '—', nivel: NIVEL(pad),

@@ -269,5 +269,82 @@
     "fechaAsignacion": "2025-11-12T09:00:00",
     "informacionDiligenciada": false,
     "nota": "PAD de prueba para el escenario 1 de lengua extranjera (HU-26 CA1)"
+  },
+  {
+    "id": "pad-cai-001",
+    "idOrigen": null,
+    "fuente": "CMA",
+    "fechaCreacion": "2025-11-12T08:00:00",
+    "fechaActualizacion": "2025-11-20T09:15:00",
+    "usuarioActualizacion": "per-012",
+    "estado": "EN_EDICION",
+    "tipoCampo": "CAI",
+    "tipo": "CAI_RUTA",
+    "tipoCAI": "RUTA",
+    "parametrizacion": "par-cai-001",
+    "campo": "Razonamiento lógico y cuantitativo",
+    "codigo": "CAI-RUTA-001",
+    "facultad": "TRANSVERSAL",
+    "programa": "TRANSVERSAL",
+    "relacion": "Valor de prueba",
+    "creditos": 2,
+    "responsable": "per-014",
+    "correoResponsable": "camilo.rincon@prueba.local",
+    "responsables": [
+      {
+        "persona": "per-014",
+        "rol": "Líder",
+        "correo": "camilo.rincon@prueba.local",
+        "fechaAsignacion": "2025-11-12T09:00:00"
+      }
+    ],
+    "fechaAsignacion": "2025-11-12T09:00:00",
+    "requiereCompetencias": true,
+    "competencias": [
+      {
+        "competencia": "cai-c1",
+        "nivel": 2
+      },
+      {
+        "competencia": "cai-c2",
+        "nivel": 1
+      }
+    ],
+    "informacionDiligenciada": true,
+    "valorPrueba": true
+  },
+  {
+    "id": "pad-cai-002",
+    "idOrigen": null,
+    "fuente": "CMA",
+    "fechaCreacion": "2025-11-12T08:00:00",
+    "fechaActualizacion": "2025-11-20T09:15:00",
+    "usuarioActualizacion": "per-012",
+    "estado": "EN_EDICION",
+    "tipoCampo": "CAI",
+    "tipo": "CAI_GENERICO",
+    "tipoCAI": "GENERICO",
+    "parametrizacion": "par-cai-002",
+    "campo": "Viviendo el MEDIT",
+    "codigo": "CAI-GEN-001",
+    "relacion": "Valor de prueba",
+    "creditos": 1,
+    "oficina": "ofi-001",
+    "correoArea": "desarrollo.academico@prueba.local",
+    "responsable": "per-014",
+    "responsables": [
+      {
+        "persona": "per-014",
+        "rol": "Responsable (oficina a cargo)",
+        "correo": "desarrollo.academico@prueba.local",
+        "fechaAsignacion": "2025-11-12T10:00:00"
+      }
+    ],
+    "fechaAsignacion": "2025-11-12T10:00:00",
+    "requiereCompetencias": false,
+    "competencias": [],
+    "informacionDiligenciada": false,
+    "valorPrueba": true,
+    "nota": "Quién diligencia la planeación del CAI Genérico no está documentado (F-Q-24): en el prototipo la diligencia el perfil Responsable CAI."
   }
 ]

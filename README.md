@@ -20,8 +20,9 @@ python -m http.server 8000      # o: npx http-server -p 8000
 | 2. CADI: Mis campos y planeación «Este es tu CADI» | HU-16 a HU-22 | Aprobado |
 | 3. CADI fase C: Estructura (problema, experiencias, actividades, recursos) | HU-23 a HU-35 | Aprobado |
 | 4. CADI: acciones formativas y finalización | HU-36 a HU-39 | Aprobado |
-| 5. CADI: revisión, aprobación y virtualización (fases D y E) | HU-40 a HU-46 | Construido, en revisión |
-| 6 a 8 | HU-47 a HU-77 | Pendientes |
+| 5. CADI: revisión, aprobación y virtualización (fases D y E) | HU-40 a HU-46 | Aprobado |
+| 6. CAI Ruta de Aprendizaje y Genérico | HU-47 a HU-59 | Construido, en revisión |
+| 7 y 8 | HU-60 a HU-77 | Pendientes |
 
 ## Estructura (sección 2.1)
 - `index.html` — SPA con menú lateral, encabezado y contenedor de vistas.
@@ -77,6 +78,14 @@ Los registros llevan `id`, `idOrigen`, `fuente`, `estado`, `fechaCreacion`, `fec
 - Escenarios nuevos: «CADI en revisión» y «Recorrido CADI completo» (deja pad-0018 al inicio y borra sus observaciones, correspondencias y cambios de estado posteriores al registro).
 - Transiciones nuevas en `estados.json`: aprobación de Posgrados, observación EFAD y virtualización sin EFAD (solo con la regla `efad-no-revisa-posgrado`). Reglas nuevas: `coordinador-puede-observar` (desactivada, F-C-03), `estado-aprobacion-posgrado` (F-Q-16), `efad-no-revisa-posgrado` (desactivada, F-Q-01). Se cambian en la consola de depuración.
 
+## Rutas del incremento 6 (CAI)
+- `#/administracion/parametrizacion-cai` → Parametrización CAI (Administrador CAI): Ruta de Aprendizaje asociada al pensum (consulta PAD CAI de Académico) o Genérico, en español o inglés.
+- `#/planeacion/cai` → Administración del CAI: registro por tipo (Ruta: facultad/programa o «Transversal» y líder; Genérico: oficina a cargo y correo del área) y competencias opcionales con nivel.
+- `#/campos/:id` dispara la vista según el tipo de campo (CADI o CAI). Rutas CAI: `/general` (información, justificación ≤ 4000, REA general), `/estructura` (Diagnóstico, Nivelatorio y momentos adicionales), `/momento/:m`, `/momento/:m/actividad/:act` (asistente de 6 pasos con lugar por semana), `/acciones`, `/revision`, `/publicacion`, `/documento` (completo o `?momento=`).
+- Revisión de un solo nivel «General (CAI)» (Administrador CAI y Revisor General); aprobación al estado de la regla `estado-aprobacion-cai` (F-Q-19); virtualización con la regla `virtualizacion-cai` y selección de instancia Moodle (Pregrado, Posgrado o Institución).
+- Datos nuevos: `oficinas.json`, `competencias-cai.json`, PAD CAI de Académico y pensum CAI, `pad-cai-001` (Ruta, parcial) y `pad-cai-002` (Genérico). Escenarios «CAI Ruta listo para acciones» y «CAI Genérico en revisión». Reglas: obligatorios por tipo y duraciones de prueba.
+- El idioma del campo (ES/EN) cambia rótulos de la planeación CAI.
+
 ## Herramientas
 - `#/componentes` — galería de componentes (HU-05).
 - `#/depuracion` — entidades cargadas, motor de estados con permisos y bitácora, sistemas simulados y tópicos.
@@ -107,3 +116,5 @@ Los registros llevan `id`, `idOrigen`, `fuente`, `estado`, `fechaCreacion`, `fec
 - Las observaciones se acumulan como «sin enviar» y se envían al devolver; «Aprobar» se deshabilita mientras haya observaciones sin enviar. Al devolver se notifica al profesor en la campana.
 - El coordinador puede registrar observaciones; devolver depende de la regla de prueba `coordinador-puede-observar` (contradicción F-C-03).
 - El montaje en Moodle es manual y fuera del CMA; el prototipo lo simula y no ofrece exportación (F-Q-08).
+- CAI: el responsable del Genérico se toma de la oficina (dato de prueba, F-Q-24); la parametrización independiente del CAI se hace por analogía con CADI y está por validar; Diagnóstico y Nivelatorio son fijos y no se eliminan.
+- CAI: la virtualización está marcada «por validar» y se habilita con regla; las duraciones (48/144/96 horas, 16 semanas Ruta, 2 a 4 Genérico) son valores de prueba editables.

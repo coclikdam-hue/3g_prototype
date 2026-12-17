@@ -167,7 +167,7 @@ async function seleccionarSemilla(idOrigen, cont) {
   asis.origenDatos = 'ACADEMICO';
   const [pensum, programas] = await Promise.all([repo.listar('pensum'), repo.listar('programas')]);
   const nivel = (id) => programas.find((g) => g.id === id)?.nivel;
-  asis.candidatos = validarCoincidencia(asis.semilla, pensum.filter((c) => nivel(c.programa) === asis.modalidad));
+  asis.candidatos = validarCoincidencia(asis.semilla, pensum.filter((c) => (c.tipoCampo || 'CADI') === 'CADI' && nivel(c.programa) === asis.modalidad));
   asis.asociaciones = asis.candidatos.filter((c) => c.coincide && c.candidato.programa === p.programa).map((c) => c.candidato.idOrigen);
   asis.independientes = [];
   marcarHecha('G_A01', 'T_A03', 'T_A05');

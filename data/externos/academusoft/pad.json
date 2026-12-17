@@ -92,5 +92,25 @@
     "modalidad": "PREGRADO",
     "valorPrueba": true,
     "nota": "Registrado en Académico después de parametrizarse en el CMA; sirve para demostrar «Sincronizar con Académico» (HU-10 CA4)."
+  },
+  {
+    "id": "acpad-cai-001",
+    "idOrigen": "ACAD-CAI-001",
+    "fuente": "Academusoft",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "codigo": "CAI-RUTA-001",
+    "nombre": "Razonamiento lógico y cuantitativo",
+    "programa": "prog-sis",
+    "planEstudios": "Plan 2024-1",
+    "ubicacionSemestral": 1,
+    "creditos": 2,
+    "prerrequisitos": [],
+    "modalidad": "PREGRADO",
+    "tipoCampo": "CAI",
+    "valorPrueba": true,
+    "nota": "PAD de prueba de una Ruta de Aprendizaje (E7 52:22)."
   }
 ]

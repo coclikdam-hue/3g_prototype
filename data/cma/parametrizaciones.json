@@ -84,5 +84,61 @@
     "independienteDe": null,
     "pendienteRegistroAcademico": false,
     "valorPrueba": true
+  },
+  {
+    "id": "par-cai-001",
+    "idOrigen": null,
+    "fuente": "CMA",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-12T08:00:00",
+    "fechaActualizacion": "2025-11-12T08:00:00",
+    "usuarioActualizacion": "per-012",
+    "tipoCampo": "CAI",
+    "tipoCAI": "RUTA",
+    "idioma": "ES",
+    "padSemilla": "ACAD-CAI-001",
+    "semilla": {
+      "idOrigen": "ACAD-CAI-001",
+      "codigo": "CAI-RUTA-001",
+      "nombre": "Razonamiento lógico y cuantitativo",
+      "programa": "prog-sis",
+      "planEstudios": "Plan 2024-1",
+      "ubicacionSemestral": 1,
+      "creditos": 2,
+      "prerrequisitos": []
+    },
+    "asociaciones": [
+      "PEN-CAI-SIS-2024-1",
+      "PEN-CAI-IND-2024-1"
+    ],
+    "origenDatos": "ACADEMICO",
+    "independienteDe": null,
+    "porAnalogia": false,
+    "valorPrueba": true
+  },
+  {
+    "id": "par-cai-002",
+    "idOrigen": null,
+    "fuente": "CMA",
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-12T08:00:00",
+    "fechaActualizacion": "2025-11-12T08:00:00",
+    "usuarioActualizacion": "per-012",
+    "tipoCampo": "CAI",
+    "tipoCAI": "GENERICO",
+    "idioma": "ES",
+    "padSemilla": null,
+    "semilla": {
+      "idOrigen": null,
+      "codigo": "CAI-GEN-001",
+      "nombre": "Viviendo el MEDIT",
+      "creditos": 1
+    },
+    "asociaciones": [],
+    "origenDatos": "CMA",
+    "independienteDe": null,
+    "criteriosPendientes": "F-Q-11",
+    "valorPrueba": true,
+    "nota": "CAI Genérico de prueba a cargo de la Oficina de Desarrollo Académico (E7 1:09:11–1:09:40). Créditos: valor de prueba."
   }
 ]

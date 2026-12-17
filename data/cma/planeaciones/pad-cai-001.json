@@ -1,0 +1,91 @@
+{
+  "id": "pln-cai-001",
+  "idOrigen": null,
+  "fuente": "CMA",
+  "estado": "ACTIVO",
+  "fechaCreacion": "2025-11-20T09:15:00",
+  "fechaActualizacion": "2025-11-20T09:15:00",
+  "usuarioActualizacion": "per-014",
+  "pad": "pad-cai-001",
+  "tipoCampo": "CAI",
+  "justificacion": "Justificación de prueba del CAI.",
+  "reaGeneral": {
+    "verbo": "Analiza",
+    "descripcion": "REA general de prueba del CAI."
+  },
+  "momentos": [
+    {
+      "id": "mom-diagnostico",
+      "tipo": "DIAGNOSTICO",
+      "orden": 1,
+      "nombre": "Diagnóstico",
+      "codigo": "DIAG-01",
+      "objetivo": "Objetivo de prueba de la prueba de conocimientos inicial.",
+      "instrumentos": [
+        {
+          "id": "i-diag-1",
+          "instrumento": "ins-2",
+          "descripcion": "Prueba diagnóstica de prueba",
+          "instruccion": "Instrucción de prueba",
+          "adjuntos": []
+        }
+      ],
+      "fases78": "Descripción conjunta de prueba de las fases 7 y 8 del Diagnóstico.",
+      "competencias": [
+        {
+          "competencia": "cai-c1",
+          "afirmaciones": [
+            "Afirmación de prueba 1.1"
+          ],
+          "evidencias": [
+            "Evidencia de prueba 1.1"
+          ],
+          "nivel": 2,
+          "descriptor": "Descriptor de prueba del nivel 2"
+        }
+      ]
+    },
+    {
+      "id": "mom-nivelatorio",
+      "tipo": "NIVELATORIO",
+      "orden": 2,
+      "nombre": "Nivelatorio",
+      "codigo": "NIV-01",
+      "horas": 48,
+      "prerrequisitos": [
+        "Prerrequisito de prueba"
+      ],
+      "justificacion": "Justificación de prueba del momento Nivelatorio.",
+      "rea": "REA de prueba del momento Nivelatorio.",
+      "fasesMca": {
+        "1": "Descripción de prueba de cómo se vive la fase 1 en el momento.",
+        "2": "Descripción de prueba de cómo se vive la fase 2 en el momento.",
+        "3": "Descripción de prueba de cómo se vive la fase 3 en el momento.",
+        "4": "Descripción de prueba de cómo se vive la fase 4 en el momento.",
+        "5": "Descripción de prueba de cómo se vive la fase 5 en el momento.",
+        "6": "",
+        "7": "",
+        "8": "",
+        "9": ""
+      },
+      "modalidadActividad": "EXPERIENCIA",
+      "problema": null,
+      "experiencia": {
+        "nombre": "Experiencia de prueba · Nivelatorio",
+        "descripcion": "Descripción de la experiencia de prueba.",
+        "dimensiones": [
+          "dim-3"
+        ]
+      },
+      "actividades": []
+    }
+  ],
+  "accionesFormativas": {
+    "postulado": "",
+    "mejoras": [],
+    "generaTransformacion": null,
+    "tipoTransformacion": "",
+    "descripcionTransformacion": ""
+  },
+  "valorPrueba": true
+}

@@ -1,0 +1,609 @@
+{
+  "_descripcion": "CAI Ruta pad-cai-001 con la estructura completa (Diagnóstico, Nivelatorio y un momento adicional). Solo faltan las acciones antes de finalizar.",
+  "eliminar": [
+    {
+      "entidad": "revisiones",
+      "filtros": {
+        "pad": "pad-cai-001"
+      }
+    },
+    {
+      "entidad": "correspondencias",
+      "filtros": {
+        "pad": "pad-cai-001"
+      }
+    },
+    {
+      "entidad": "bitacora",
+      "filtros": {
+        "pad": "pad-cai-001",
+        "estadoAnterior": {
+          "distinto": null
+        }
+      }
+    }
+  ],
+  "cambios": {
+    "pads": [
+      {
+        "id": "pad-cai-001",
+        "estado": "EN_EDICION",
+        "informacionDiligenciada": true
+      }
+    ],
+    "planeaciones": [
+      {
+        "id": "pln-cai-001",
+        "idOrigen": null,
+        "fuente": "CMA",
+        "estado": "ACTIVO",
+        "fechaCreacion": "2025-11-20T09:15:00",
+        "fechaActualizacion": "2025-11-20T09:15:00",
+        "usuarioActualizacion": "per-014",
+        "pad": "pad-cai-001",
+        "tipoCampo": "CAI",
+        "justificacion": "Justificación de prueba del CAI.",
+        "reaGeneral": {
+          "verbo": "Analiza",
+          "descripcion": "REA general de prueba del CAI."
+        },
+        "momentos": [
+          {
+            "id": "mom-diagnostico",
+            "tipo": "DIAGNOSTICO",
+            "orden": 1,
+            "nombre": "Diagnóstico",
+            "codigo": "DIAG-01",
+            "objetivo": "Objetivo de prueba de la prueba de conocimientos inicial.",
+            "instrumentos": [
+              {
+                "id": "i-diag-1",
+                "instrumento": "ins-2",
+                "descripcion": "Prueba diagnóstica de prueba",
+                "instruccion": "Instrucción de prueba",
+                "adjuntos": []
+              }
+            ],
+            "fases78": "Descripción conjunta de prueba de las fases 7 y 8 del Diagnóstico.",
+            "competencias": [
+              {
+                "competencia": "cai-c1",
+                "afirmaciones": [
+                  "Afirmación de prueba 1.1"
+                ],
+                "evidencias": [
+                  "Evidencia de prueba 1.1"
+                ],
+                "nivel": 2,
+                "descriptor": "Descriptor de prueba del nivel 2"
+              }
+            ]
+          },
+          {
+            "id": "mom-nivelatorio",
+            "tipo": "NIVELATORIO",
+            "orden": 2,
+            "nombre": "Nivelatorio",
+            "codigo": "NIV-01",
+            "horas": 48,
+            "prerrequisitos": [
+              "Prerrequisito de prueba"
+            ],
+            "justificacion": "Justificación de prueba del momento Nivelatorio.",
+            "rea": "REA de prueba del momento Nivelatorio.",
+            "fasesMca": {
+              "1": "Descripción de prueba de cómo se vive la fase 1 en el momento.",
+              "2": "Descripción de prueba de cómo se vive la fase 2 en el momento.",
+              "3": "Descripción de prueba de cómo se vive la fase 3 en el momento.",
+              "4": "Descripción de prueba de cómo se vive la fase 4 en el momento.",
+              "5": "Descripción de prueba de cómo se vive la fase 5 en el momento.",
+              "6": "Descripción de prueba de cómo se vive la fase 6 en el momento.",
+              "7": "Descripción de prueba de cómo se vive la fase 7 en el momento.",
+              "8": "Descripción de prueba de cómo se vive la fase 8 en el momento.",
+              "9": "Descripción de prueba de cómo se vive la fase 9 en el momento."
+            },
+            "modalidadActividad": "EXPERIENCIA",
+            "problema": null,
+            "experiencia": {
+              "nombre": "Experiencia de prueba · Nivelatorio",
+              "descripcion": "Descripción de la experiencia de prueba.",
+              "dimensiones": [
+                "dim-3"
+              ]
+            },
+            "actividades": [
+              {
+                "id": "act-cai-001-1",
+                "nombre": "Actividad de prueba del Nivelatorio",
+                "duracionSemanas": 16,
+                "semanaInicio": 1,
+                "semanas": [
+                  {
+                    "semana": 1,
+                    "etiqueta": "Semana 1",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 1."
+                  },
+                  {
+                    "semana": 2,
+                    "etiqueta": "Semana 2",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 2."
+                  },
+                  {
+                    "semana": 3,
+                    "etiqueta": "Semana 3",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 3."
+                  },
+                  {
+                    "semana": 4,
+                    "etiqueta": "Semana 4",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 4."
+                  },
+                  {
+                    "semana": 5,
+                    "etiqueta": "Semana 5",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 5."
+                  },
+                  {
+                    "semana": 6,
+                    "etiqueta": "Semana 6",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 6."
+                  },
+                  {
+                    "semana": 7,
+                    "etiqueta": "Semana 7",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 7."
+                  },
+                  {
+                    "semana": 8,
+                    "etiqueta": "Semana 8",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 8."
+                  },
+                  {
+                    "semana": 9,
+                    "etiqueta": "Semana 9",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 9."
+                  },
+                  {
+                    "semana": 10,
+                    "etiqueta": "Semana 10",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 10."
+                  },
+                  {
+                    "semana": 11,
+                    "etiqueta": "Semana 11",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 11."
+                  },
+                  {
+                    "semana": 12,
+                    "etiqueta": "Semana 12",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 12."
+                  },
+                  {
+                    "semana": 13,
+                    "etiqueta": "Semana 13",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 13."
+                  },
+                  {
+                    "semana": 14,
+                    "etiqueta": "Semana 14",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 14."
+                  },
+                  {
+                    "semana": 15,
+                    "etiqueta": "Semana 15",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 15."
+                  },
+                  {
+                    "semana": 16,
+                    "etiqueta": "Semana 16",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 16."
+                  }
+                ],
+                "recursos": [
+                  {
+                    "id": "r-cai-001-1",
+                    "tipo": "EXTERNO",
+                    "nombre": "Recurso externo de prueba",
+                    "instruccion": "Instrucción de prueba",
+                    "apa": "Referencia APA de prueba"
+                  }
+                ],
+                "entornoDigital": "Plataforma educativa",
+                "software": [
+                  "sw-1"
+                ],
+                "softwareOtro": "",
+                "fases45": {
+                  "f4": true,
+                  "f5": false,
+                  "trabajoAutonomo": "Orientación de prueba del trabajo autónomo."
+                },
+                "instrumentos": [
+                  {
+                    "id": "i-cai-001-1",
+                    "instrumento": "ins-1",
+                    "descripcion": "Descripción de prueba",
+                    "instruccion": "Instrucción de prueba",
+                    "adjuntos": []
+                  }
+                ],
+                "fases78": "Descripción conjunta de prueba de las fases 7 y 8.",
+                "completa": true
+              }
+            ]
+          },
+          {
+            "id": "mom-3",
+            "tipo": "ADICIONAL",
+            "orden": 3,
+            "nombre": "Momento 3 · Pensamiento lógico",
+            "codigo": "MOM-03",
+            "horas": 96,
+            "prerrequisitos": [
+              "Prerrequisito de prueba"
+            ],
+            "justificacion": "Justificación de prueba del momento Momento 3 · Pensamiento lógico.",
+            "rea": "REA de prueba del momento Momento 3 · Pensamiento lógico.",
+            "fasesMca": {
+              "1": "Descripción de prueba de cómo se vive la fase 1 en el momento.",
+              "2": "Descripción de prueba de cómo se vive la fase 2 en el momento.",
+              "3": "Descripción de prueba de cómo se vive la fase 3 en el momento.",
+              "4": "Descripción de prueba de cómo se vive la fase 4 en el momento.",
+              "5": "Descripción de prueba de cómo se vive la fase 5 en el momento.",
+              "6": "Descripción de prueba de cómo se vive la fase 6 en el momento.",
+              "7": "Descripción de prueba de cómo se vive la fase 7 en el momento.",
+              "8": "Descripción de prueba de cómo se vive la fase 8 en el momento.",
+              "9": "Descripción de prueba de cómo se vive la fase 9 en el momento."
+            },
+            "modalidadActividad": "COMBINADO",
+            "problema": {
+              "plantea": "MENTOR",
+              "descripcion": "Descripción del problema de prueba.",
+              "linea": "lt-1",
+              "dimensiones": [
+                "dim-1",
+                "dim-2"
+              ],
+              "problemaBanco": "prob-01",
+              "etapas": {
+                "1": "Organización de prueba de la etapa Analicemos.",
+                "2": "Organización de prueba de la etapa Planifiquemos.",
+                "3": "Organización de prueba de la etapa Solucionemos.",
+                "4": "Organización de prueba de la etapa Evidenciemos."
+              }
+            },
+            "experiencia": {
+              "nombre": "Experiencia de prueba · Momento 3 · Pensamiento lógico",
+              "descripcion": "Descripción de la experiencia de prueba.",
+              "dimensiones": [
+                "dim-3"
+              ]
+            },
+            "actividades": [
+              {
+                "id": "act-cai-001-2",
+                "nombre": "Actividad de prueba del momento 3",
+                "duracionSemanas": 16,
+                "semanaInicio": 1,
+                "semanas": [
+                  {
+                    "semana": 1,
+                    "etiqueta": "Semana 1",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 1."
+                  },
+                  {
+                    "semana": 2,
+                    "etiqueta": "Semana 2",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 2."
+                  },
+                  {
+                    "semana": 3,
+                    "etiqueta": "Semana 3",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 3."
+                  },
+                  {
+                    "semana": 4,
+                    "etiqueta": "Semana 4",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 4."
+                  },
+                  {
+                    "semana": 5,
+                    "etiqueta": "Semana 5",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 5."
+                  },
+                  {
+                    "semana": 6,
+                    "etiqueta": "Semana 6",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 6."
+                  },
+                  {
+                    "semana": 7,
+                    "etiqueta": "Semana 7",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 7."
+                  },
+                  {
+                    "semana": 8,
+                    "etiqueta": "Semana 8",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 8."
+                  },
+                  {
+                    "semana": 9,
+                    "etiqueta": "Semana 9",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 9."
+                  },
+                  {
+                    "semana": 10,
+                    "etiqueta": "Semana 10",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 10."
+                  },
+                  {
+                    "semana": 11,
+                    "etiqueta": "Semana 11",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 11."
+                  },
+                  {
+                    "semana": 12,
+                    "etiqueta": "Semana 12",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 12."
+                  },
+                  {
+                    "semana": 13,
+                    "etiqueta": "Semana 13",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 13."
+                  },
+                  {
+                    "semana": 14,
+                    "etiqueta": "Semana 14",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 14."
+                  },
+                  {
+                    "semana": 15,
+                    "etiqueta": "Semana 15",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 15."
+                  },
+                  {
+                    "semana": 16,
+                    "etiqueta": "Semana 16",
+                    "lugares": [
+                      {
+                        "grupo": "ENTORNO_DIGITAL",
+                        "opcion": "Plataforma educativa"
+                      }
+                    ],
+                    "descripcion": "Descripción de prueba del trabajo de la semana 16."
+                  }
+                ],
+                "recursos": [
+                  {
+                    "id": "r-cai-001-2",
+                    "tipo": "EXTERNO",
+                    "nombre": "Recurso externo de prueba",
+                    "instruccion": "Instrucción de prueba",
+                    "apa": "Referencia APA de prueba"
+                  }
+                ],
+                "entornoDigital": "Plataforma educativa",
+                "software": [
+                  "sw-1"
+                ],
+                "softwareOtro": "",
+                "fases45": {
+                  "f4": true,
+                  "f5": true,
+                  "trabajoParticipante": "Trabajo de prueba del creador de oportunidades (estudiante).",
+                  "trabajoMentor": "Trabajo de prueba del gestor del conocimiento (profesor)."
+                },
+                "instrumentos": [
+                  {
+                    "id": "i-cai-001-2",
+                    "instrumento": "ins-1",
+                    "descripcion": "Descripción de prueba",
+                    "instruccion": "Instrucción de prueba",
+                    "adjuntos": []
+                  }
+                ],
+                "fases78": "Descripción conjunta de prueba de las fases 7 y 8.",
+                "completa": true
+              }
+            ],
+            "creditos": 1
+          }
+        ],
+        "accionesFormativas": {
+          "postulado": "",
+          "mejoras": [],
+          "generaTransformacion": null,
+          "tipoTransformacion": "",
+          "descripcionTransformacion": ""
+        },
+        "valorPrueba": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "cai-c1",
+    "idOrigen": null,
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "fuente": "E2 RF-PC-001 a 006; E7 58:27 (cartilla Saber Pro)",
+    "nombre": "Razonamiento cuantitativo (valor de prueba)",
+    "tipo": "COMPETENCIA",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE",
+    "afirmaciones": [
+      "Afirmación de prueba 1.1",
+      "Afirmación de prueba 1.2"
+    ],
+    "evidencias": [
+      "Evidencia de prueba 1.1",
+      "Evidencia de prueba 1.2"
+    ],
+    "niveles": [
+      {
+        "nivel": 1,
+        "descriptor": "Descriptor de prueba del nivel 1"
+      },
+      {
+        "nivel": 2,
+        "descriptor": "Descriptor de prueba del nivel 2"
+      },
+      {
+        "nivel": 3,
+        "descriptor": "Descriptor de prueba del nivel 3"
+      },
+      {
+        "nivel": 4,
+        "descriptor": "Descriptor de prueba del nivel 4"
+      }
+    ],
+    "nota": "Catálogo parametrizado por el administrador (HU-75, Incremento 8); valores de prueba."
+  },
+  {
+    "id": "cai-c2",
+    "idOrigen": null,
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "fuente": "E2 RF-PC-001 a 006; E7 58:27 (cartilla Saber Pro)",
+    "nombre": "Lectura crítica (valor de prueba)",
+    "tipo": "COMPETENCIA",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE",
+    "afirmaciones": [
+      "Afirmación de prueba 2.1",
+      "Afirmación de prueba 2.2"
+    ],
+    "evidencias": [
+      "Evidencia de prueba 2.1",
+      "Evidencia de prueba 2.2"
+    ],
+    "niveles": [
+      {
+        "nivel": 1,
+        "descriptor": "Descriptor de prueba del nivel 1"
+      },
+      {
+        "nivel": 2,
+        "descriptor": "Descriptor de prueba del nivel 2"
+      },
+      {
+        "nivel": 3,
+        "descriptor": "Descriptor de prueba del nivel 3"
+      },
+      {
+        "nivel": 4,
+        "descriptor": "Descriptor de prueba del nivel 4"
+      }
+    ],
+    "nota": "Catálogo parametrizado por el administrador (HU-75, Incremento 8); valores de prueba."
+  },
+  {
+    "id": "cai-c3",
+    "idOrigen": null,
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "fuente": "E2 RF-PC-001 a 006; E7 58:27 (cartilla Saber Pro)",
+    "nombre": "Capacidad de prueba 1",
+    "tipo": "CAPACIDAD",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE",
+    "afirmaciones": [
+      "Afirmación de prueba 3.1",
+      "Afirmación de prueba 3.2"
+    ],
+    "evidencias": [
+      "Evidencia de prueba 3.1",
+      "Evidencia de prueba 3.2"
+    ],
+    "niveles": [
+      {
+        "nivel": 1,
+        "descriptor": "Descriptor de prueba del nivel 1"
+      },
+      {
+        "nivel": 2,
+        "descriptor": "Descriptor de prueba del nivel 2"
+      },
+      {
+        "nivel": 3,
+        "descriptor": "Descriptor de prueba del nivel 3"
+      },
+      {
+        "nivel": 4,
+        "descriptor": "Descriptor de prueba del nivel 4"
+      }
+    ],
+    "nota": "Catálogo parametrizado por el administrador (HU-75, Incremento 8); valores de prueba."
+  },
+  {
+    "id": "cai-c4",
+    "idOrigen": null,
+    "estado": "ACTIVO",
+    "fechaCreacion": "2025-11-10T08:00:00",
+    "fechaActualizacion": "2025-11-10T08:00:00",
+    "usuarioActualizacion": "sistema",
+    "fuente": "E2 RF-PC-001 a 006; E7 58:27 (cartilla Saber Pro)",
+    "nombre": "Capacidad de prueba 2",
+    "tipo": "CAPACIDAD",
+    "valorPrueba": true,
+    "estadoInfo": "INFORMACION_FALTANTE",
+    "afirmaciones": [
+      "Afirmación de prueba 4.1",
+      "Afirmación de prueba 4.2"
+    ],
+    "evidencias": [
+      "Evidencia de prueba 4.1",
+      "Evidencia de prueba 4.2"
+    ],
+    "niveles": [
+      {
+        "nivel": 1,
+        "descriptor": "Descriptor de prueba del nivel 1"
+      },
+      {
+        "nivel": 2,
+        "descriptor": "Descriptor de prueba del nivel 2"
+      },
+      {
+        "nivel": 3,
+        "descriptor": "Descriptor de prueba del nivel 3"
+      },
+      {
+        "nivel": 4,
+        "descriptor": "Descriptor de prueba del nivel 4"
+      }
+    ],
+    "nota": "Catálogo parametrizado por el administrador (HU-75, Incremento 8); valores de prueba."
+  }
+]

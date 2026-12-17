@@ -28,6 +28,8 @@
 .btn--suave:hover { background: var(--superficie-2); }
 .btn--lila { background: var(--lila); color: var(--lila-700); }
 .btn--peligro { background: var(--rojo-500); color: var(--blanco); }
+.btn--peligro-texto { color: var(--rojo-500); }
+.btn--peligro-texto:hover { border-color: var(--rojo-500); }
 .btn--grande { height: 50px; padding: 0 24px; font-size: 17px; border-radius: var(--r-md); }
 .btn--sm { height: 32px; padding: 0 12px; font-size: 13px; }
 .btn[disabled], .btn.sin-permiso { opacity: .5; cursor: not-allowed; box-shadow: none; }

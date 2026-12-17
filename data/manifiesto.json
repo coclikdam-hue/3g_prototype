@@ -142,7 +142,8 @@
     },
     "planeaciones": {
       "archivos": [
-        "cma/planeaciones/pad-0018.json"
+        "cma/planeaciones/pad-0018.json",
+        "cma/planeaciones/pad-cai-001.json"
       ],
       "tipo": "cma",
       "prefijo": "pln",
@@ -199,6 +200,15 @@
     "mejoras": {
       "archivo": "catalogos/mejoras.json",
       "tipo": "catalogo"
+    },
+    "oficinas": {
+      "archivo": "externos/personas/oficinas.json",
+      "tipo": "externo",
+      "sistema": "Fuente de personas"
+    },
+    "competenciasCai": {
+      "archivo": "catalogos/competencias-cai.json",
+      "tipo": "catalogo"
     }
   },
   "documentos": {
@@ -229,6 +239,18 @@
       "nombre": "Recorrido CADI completo",
       "descripcion": "Deja pad-0018 al inicio (En edición, planeación completa y sin observaciones) para repetir la demostración de principio a fin.",
       "archivo": "escenarios/recorrido-cadi.json"
+    },
+    {
+      "id": "cai-ruta-listo",
+      "nombre": "CAI Ruta con estructura completa",
+      "descripcion": "«Razonamiento lógico y cuantitativo» con Diagnóstico, Nivelatorio y un momento adicional completos; solo faltan las acciones antes de finalizar.",
+      "archivo": "escenarios/cai-ruta-listo.json"
+    },
+    {
+      "id": "cai-generico-en-revision",
+      "nombre": "CAI Genérico en revisión",
+      "descripcion": "«Viviendo el MEDIT» completo y «En revisión», listo para que el Administrador CAI o el Revisor General lo observe o lo apruebe.",
+      "archivo": "escenarios/cai-generico-en-revision.json"
     }
   ]
 }

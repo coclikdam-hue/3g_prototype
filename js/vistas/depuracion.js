@@ -161,7 +161,7 @@ export async function render(cont) {
   cont.querySelector('#reglas').innerHTML = reglas.map((r) => `<div class="fila fila--entre" style="padding:8px 10px;border:1px solid var(--borde);border-radius:10px">
     <div><b class="mono">${esc(r.id)}</b><div class="texto-3" style="font-size:12.5px">${esc(r.descripcion || '')} · ${esc(r.fuente)}</div></div>
     ${typeof r.valor === 'boolean' ? `<label class="interruptor"><input type="checkbox" data-regla="${esc(r.id)}" ${r.valor ? 'checked' : ''}> ${r.valor ? 'Activa' : 'Inactiva'}</label>`
-      : `<span class="mono" style="max-width:50%;text-align:right">${esc(Array.isArray(r.valor) ? r.valor.join(', ') : r.valor)}</span>`}</div>`).join('');
+      : `<span class="mono" style="max-width:50%;text-align:right">${esc(Array.isArray(r.valor) ? r.valor.join(', ') : r.valor && typeof r.valor === 'object' ? Object.entries(r.valor).map(([k, v]) => `${k}: ${v}`).join(' · ') : r.valor)}</span>`}</div>`).join('');
   cont.querySelectorAll('[data-regla]').forEach((i) => i.addEventListener('change', async () => {
     const r = reglas.find((x) => x.id === i.dataset.regla);
     await repo.guardar('reglas', { ...r, valor: i.checked });

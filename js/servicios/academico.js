@@ -4,7 +4,7 @@ import { consultaExterna } from './simulador.js';
 
 /**
  * cma.academico.consultar-pad — CADI T_A02; CAI T_A02; CAC T_A01.
- * @param {{modalidad?:'PREGRADO'|'POSGRADO', texto?:string, programa?:string}} filtros
+ * @param {{modalidad?:'PREGRADO'|'POSGRADO', texto?:string, programa?:string, tipoCampo?:'CADI'|'CAI'}} filtros
  */
 export function consultarPadAcademico(filtros = {}) {
   return consultaExterna('Academusoft', 'cma.academico.consultar-pad', async () => {
@@ -13,6 +13,7 @@ export function consultarPadAcademico(filtros = {}) {
     return pads
       .filter((p) => !filtros.modalidad || p.modalidad === filtros.modalidad)
       .filter((p) => !filtros.programa || p.programa === filtros.programa)
+      .filter((p) => (p.tipoCampo || 'CADI') === (filtros.tipoCampo || 'CADI'))
       .filter((p) => !t || `${p.codigo} ${p.nombre}`.toLowerCase().includes(t))
       .map((p) => ({ ...p, nombrePrograma: programas.find((g) => g.id === p.programa)?.nombre || p.programa }));
   });
