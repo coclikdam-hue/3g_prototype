@@ -92,7 +92,7 @@ window.Ecosistema = (() => {
 .barra{display:flex;align-items:center;gap:8px;height:44px;padding:0 10px 0 16px;background:#0b1a3b;border-bottom:1px solid #22345f}
 .flota .barra{position:fixed;top:0;left:0;right:0;box-shadow:0 10px 30px rgb(8 20 50/.35);animation:baja .18s ease-out}
 @keyframes baja{from{transform:translateY(-100%)}}
-.marca{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.02em;margin-right:12px}
+.marca{display:flex;align-items:center;gap:8px;min-height:44px;padding-right:12px;font-weight:700;letter-spacing:.02em}
 nav{display:flex;gap:2px;flex:1;min-width:0}
 a,button{font:inherit;color:inherit;text-decoration:none;border:0;background:none;cursor:pointer}
 nav a{display:flex;align-items:center;gap:8px;min-height:32px;padding:0 12px;border-radius:8px;color:#c6d3ef;white-space:nowrap}
@@ -103,7 +103,7 @@ nav small{display:none;font-weight:400;color:#a9bade}nav em{font-style:normal;fo
 .pestana::after{content:"";position:absolute;inset:0 -8px -12px}
 :focus-visible{outline:2px solid #7fb0ff;outline-offset:-2px}
 svg{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:760px){.barra{padding-left:12px}.marca{margin-right:0}
+@media(max-width:760px){.barra{padding-left:12px}
 .abrir{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;margin-left:2px;border-left:1px solid #33456f;color:#dfe8fb}.abierto .abrir svg{transform:rotate(180deg)}
 nav{display:none;position:absolute;top:44px;left:0;right:0;flex-direction:column;gap:4px;padding:8px;background:#0b1a3b;border-radius:0 0 14px 14px;box-shadow:0 16px 30px rgb(8 20 50/.4)}
 .flota nav{position:fixed}.abierto nav{display:flex}
@@ -115,7 +115,7 @@ nav a{flex-wrap:wrap;align-content:center;gap:0 8px;min-height:52px;padding:6px 
   const montarBarra = () => {
     const h = document.createElement('div'); h.id = 'eco-barra';
     const r = h.attachShadow({ mode: 'open' }), $ = s => r.querySelector(s);
-    r.innerHTML = `<style>${ESTILO}</style><div class="caja"><div class="barra"><span class="marca">${LOGO}MEDIT</span>
+    r.innerHTML = `<style>${ESTILO}</style><div class="caja"><div class="barra"><a class="marca" href="${url('medit')}" aria-label="MEDIT, ir al inicio">${LOGO}MEDIT</a>
       <button class="abrir" type="button" aria-expanded="false" aria-controls="eco-sitios">${lugar.id ? SITIOS[lugar.id].corto : 'Plataformas'}${flecha('m6 9 6 6 6-6', 16)}</button>
       <nav id="eco-sitios" aria-label="Plataformas de MEDIT"></nav>
       <button class="ocultar" type="button" aria-label="Ocultar el menú de plataformas" title="Ocultar">${flecha('m6 15 6-6 6 6')}</button></div>
