@@ -145,3 +145,14 @@ Los registros llevan `id`, `idOrigen`, `fuente`, `estado`, `fechaCreacion`, `fec
 - Competencias: al usar un grupo de niveles, la competencia copia sus descriptores; editar el grupo actualiza las competencias que lo usan.
 - Recursos: «Tipo de ubicación» (URL o archivo) decide si aparece «Actualizar archivo»; la carga valida solo la extensión (.csv, .xls, .xlsx). La inclusión del módulo en el MVP sigue por validar (P7 7.2.2).
 - «Gestión de responsables de campos» (Responsable de Campos) no tiene historia en el plan y queda fuera del prototipo.
+
+## Ecosistema MEDIT
+
+Este prototipo se conecta con los otros tres (Centro de Control, Portal Institucional, CMA 3.0 y Verificador) por medio de `js/ecosistema.js`, un archivo idéntico en los cuatro repositorios. Si cambias uno, copia los otros.
+
+Los cambios de estado de los PAD quedan en la auditoría de MEDIT. El portal muestra el estado y las observaciones de `pad-0018` al profesor, y al estudiante cuando queda virtualizado. Si MEDIT desactiva el módulo CMA 3.0, aparece un aviso en lugar de la aplicación. El enlace `#/inicio?perfil=GestorConocimiento` entra con ese perfil. El lanzador de aplicaciones abre los otros sitios.
+
+- **Sigue funcionando solo.** Sin datos de los otros sitios, todos los módulos se consideran activos.
+- **Alcance.** Los sitios comparten datos en el mismo navegador. Lo que se cambia en un computador no se ve en otro dispositivo; en la versión real lo resuelve el API del ecosistema.
+- **Probarlo en el computador.** Deja las cuatro carpetas juntas, ejecuta `python -m http.server 8090` en la carpeta que las contiene y abre `http://localhost:8090/prototipo-medit/#ecosistema`.
+- **Volver atrás.** La etiqueta `punto-recuperacion-2026-12-30` guarda la versión anterior a la integración. Para recuperarla sin borrar el historial: `git restore --source=punto-recuperacion-2026-12-30 --staged --worktree .` y luego un commit.

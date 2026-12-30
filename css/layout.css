@@ -110,3 +110,7 @@ img { max-width: 100%; }
   .buscador { display: none; }
   .encabezado__titulo { display: none; }
 }
+
+/* Aviso cuando MEDIT desactiva el módulo */
+.eco-pausa { max-width: 520px; margin: 12vh auto 0; padding: 24px; text-align: center; display: grid; gap: 14px; justify-items: center; }
+.eco-pausa h1, .eco-pausa p { margin: 0; }

@@ -7,6 +7,7 @@ import { puedeMenu } from '../nucleo/permisos.js';
 import { esc, iniciales, fmtFecha, $ } from '../nucleo/util.js';
 import { icono } from './iconos.js';
 import { modal, marca, toast } from './ui.js';
+import * as ecosistema from '../nucleo/ecosistema.js';
 import { marcarLeidas } from '../servicios/notificacion.js';
 
 let menu = [];
@@ -137,7 +138,9 @@ function conectar() {
     const ancla = e.currentTarget.parentElement;
     const abierto = ancla.querySelector('.desplegable'); cerrarFlotantes(); if (abierto) return;
     ancla.insertAdjacentHTML('beforeend', `<div class="desplegable" role="menu">
-      <h4>Herramientas del prototipo</h4>
+      <h4>Ecosistema MEDIT</h4>
+      ${ecosistema.enlaces().map((x) => `<a class="desplegable__item" href="${esc(x.url)}">${icono('apps', 18)}<div>${esc(x.nombre)}<small>${esc(x.texto)}</small></div></a>`).join('')}
+      <h4 style="margin-top:12px">Herramientas del prototipo</h4>
       <a class="desplegable__item" href="#/demostracion">${icono('play', 18)}<div>Guía de demostración<small>Escenarios, siguiente tarea del BPMN y pendientes de validación (HU-77)</small></div></a>
       <a class="desplegable__item" href="#/componentes">${icono('componentes', 18)}<div>Componentes de la línea gráfica<small>HU-05</small></div></a>
       <a class="desplegable__item" href="#/depuracion">${icono('consola', 18)}<div>Consola de depuración<small>Entidades, estados y sistemas simulados (HU-01, HU-06, HU-07)</small></div></a>
@@ -147,6 +150,7 @@ function conectar() {
     document.querySelectorAll('[data-escenario]').forEach((b) => b.addEventListener('click', async () => {
       cerrarFlotantes();
       const e = await repo.cargarEscenario(b.dataset.escenario);
+      ecosistema.registrar(`Cargó el escenario «${repo.escenarios().find((x) => x.id === b.dataset.escenario).nombre}»`, 'Demostración');
       toast(`Escenario cargado: ${e.nombre}. «Restablecer datos de demostración» lo deshace.`, 'ok', 5000);
       window.dispatchEvent(new HashChangeEvent('hashchange'));
     }));

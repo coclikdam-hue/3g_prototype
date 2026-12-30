@@ -10,6 +10,7 @@ import { esc } from '../nucleo/util.js';
 import { icono } from '../componentes/iconos.js';
 import * as ui from '../componentes/ui.js';
 import * as cac from '../servicios/cac.js';
+import * as ecosistema from '../nucleo/ecosistema.js';
 import * as rec from '../servicios/reconocimiento.js';
 
 const CLAVE = 'cma3:datos:_demo';
@@ -110,6 +111,7 @@ export async function panel(cont) {
     const g = doc.escenarios.find((x) => x.id === b.dataset.cargar);
     b.disabled = true;
     await repo.cargarEscenario(g.escenario);
+    ecosistema.registrar(`Cargó el escenario «${g.nombre}»`, 'Demostración');
     const e = leerEstado(); e.activo = g.id; e.inicio = { ...(e.inicio || {}), [g.id]: 0 }; guardarEstado(e);
     ui.toast(`Escenario «${g.nombre}» en su estado inicial.`);
     panel(cont);

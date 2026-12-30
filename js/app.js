@@ -49,6 +49,8 @@ import * as analitica from './vistas/analitica.js';
 import * as competencias from './vistas/competencias.js';
 import * as recursos from './vistas/recursos.js';
 import * as demostracion from './vistas/demostracion.js';
+import * as ecosistema from './nucleo/ecosistema.js';
+import { toast } from './componentes/ui.js';
 
 /** Las pantallas compartidas de /campos/:id se resuelven según el tipo de campo (CADI, CAI o CAC; incrementos 6 y 7). */
 const porTipo = (cadi, caiVista, cacVista = cadi) => async (c, p) => {
@@ -61,6 +63,7 @@ const MENU = ['campos', 'planeacion', 'recursos', 'analitica', 'credenciales', '
 
 async function arrancar() {
   const raiz = document.getElementById('app');
+  if (ecosistema.bloqueado(raiz)) return;
   try {
     await repo.iniciar();
     await sesion.iniciar();
@@ -70,7 +73,10 @@ async function arrancar() {
       <p>${esc(err.message)}</p><p>Abra el prototipo desde un servidor estático local (por ejemplo <code>python -m http.server</code> en la carpeta del prototipo), no con doble clic sobre index.html.</p></div>`;
     throw err;
   }
+  const perfil = ecosistema.perfilDelEnlace();
+  ecosistema.conectarAuditoria();
   await plantilla.montar(raiz);
+  if (perfil) toast(`Perfil activo: ${perfil}`);
 
   // Resultado visible de HU-01: entidades cargadas en la consola del navegador
   const defs = repo.definiciones();
