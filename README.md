@@ -152,6 +152,7 @@ Este prototipo se conecta con los otros tres (Centro de Control, Portal Instituc
 
 Los cambios de estado de los PAD quedan en la auditoría de MEDIT. El portal muestra el estado y las observaciones de `pad-0018` al profesor, y al estudiante cuando queda virtualizado. Si MEDIT desactiva el módulo CMA 3.0, aparece un aviso en lugar de la aplicación. El enlace `#/inicio?perfil=GestorConocimiento` entra con ese perfil. El lanzador de aplicaciones abre los otros sitios.
 
+- **Menú común.** La franja superior lleva a las otras plataformas. Se esconde al bajar o con su flecha, y vuelve con la pestaña que queda arriba.
 - **Sigue funcionando solo.** Sin datos de los otros sitios, todos los módulos se consideran activos.
 - **Alcance.** Los sitios comparten datos en el mismo navegador. Lo que se cambia en un computador no se ve en otro dispositivo; en la versión real lo resuelve el API del ecosistema.
 - **Probarlo en el computador.** Deja las cuatro carpetas juntas, ejecuta `python -m http.server 8090` en la carpeta que las contiene y abre `http://localhost:8090/prototipo-medit/#ecosistema`.

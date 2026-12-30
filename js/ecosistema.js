@@ -1,9 +1,10 @@
 /* Capa común del ecosistema MEDIT.
    Este archivo es idéntico en los cuatro prototipos (Centro de Control, Portal Institucional, CMA 3.0 y Verificador):
-   si cambias uno, copia los otros. Resuelve tres cosas:
+   si cambias uno, copia los otros. Resuelve cuatro cosas:
      1. Direcciones: a dónde lleva cada enlace, tanto publicado como en el computador.
      2. Estado compartido: módulos e institución (los decide MEDIT) y planes de CMA 3.0.
      3. Auditoría común: lo que pasa en cada sitio queda en la bitácora de MEDIT.
+     4. Menú común: la franja superior para pasar de una plataforma a otra.
    Los sitios comparten origen, así que se comunican por localStorage. Solo funciona dentro del mismo navegador.
    En la versión real, esto lo reemplazan el API del ecosistema y sus eventos.
    Si no hay datos de los otros sitios, cada prototipo funciona como si estuviera solo. */
@@ -81,18 +82,69 @@ window.Ecosistema = (() => {
     addEventListener('pageshow', ev => { if (ev.persisted) avisar('todo'); });
   };
 
-  /* Botón para volver a MEDIT. Solo aparece si la visita empezó en el Centro de Control, en esta misma pestaña. */
-  const MARCA = 'medit-recorrido';
-  const recorrido = v => { try { if (v === undefined) return sessionStorage.getItem(MARCA); v ? sessionStorage.setItem(MARCA, v) : sessionStorage.removeItem(MARCA); } catch (_) { return null; } };
-  const volver = () => {
-    if (!recorrido() || document.getElementById('eco-volver')) return;
-    const d = document.createElement('div'); d.id = 'eco-volver';
-    d.innerHTML = `<style>#eco-volver{position:fixed;left:16px;bottom:var(--eco-bajo,16px);z-index:24;display:flex;align-items:center;background:#0d1f45;color:#fff;border-radius:12px;box-shadow:0 8px 24px rgb(8 20 50/.32);font:600 14px/1.2 system-ui,sans-serif}#eco-volver a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 4px 0 14px;color:#fff;text-decoration:none}#eco-volver button{width:40px;height:44px;border:0;background:none;color:#b9c8ea;font-size:20px;line-height:1;cursor:pointer}#eco-volver :focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:12px}@media print{#eco-volver{display:none}}@media(max-width:860px){body::after{content:"";display:block;height:64px}}</style><a href="${url('medit', '#ecosistema')}"><span aria-hidden="true">←</span>Volver a MEDIT</a><button type="button" aria-label="Ocultar este botón">×</button>`;
-    d.querySelector('button').onclick = () => { recorrido(''); d.remove(); };
-    document.body.append(d);
+  /* ---------- 4. Menú común de plataformas ----------
+     Franja superior igual en los cuatro sitios. Al bajar por la página o al ocultarla queda una pestaña arriba, que la vuelve a mostrar.
+     Va en un shadow DOM para que los estilos de cada sitio no la cambien. */
+  const MENU = [['medit', '#ecosistema', 'Módulos, universidades y auditoría'], ['portal', '', 'Trámites, pagos y aprendizaje'], ['cma', '#/inicio', 'Planeación de campos de aprendizaje'], ['verificador', '', 'Autenticidad de las credenciales']];
+  const OCULTA = 'medit-barra';
+  const ESTILO = `:host{display:block;position:relative;z-index:60;font:500 14px/1.25 Inter,system-ui,sans-serif;color:#fff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+.barra{display:flex;align-items:center;gap:8px;height:44px;padding:0 10px 0 16px;background:#0b1a3b;border-bottom:1px solid #22345f}
+.flota .barra{position:fixed;top:0;left:0;right:0;box-shadow:0 10px 30px rgb(8 20 50/.35);animation:baja .18s ease-out}
+@keyframes baja{from{transform:translateY(-100%)}}
+.marca{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.02em;margin-right:12px}
+nav{display:flex;gap:2px;flex:1;min-width:0}
+a,button{font:inherit;color:inherit;text-decoration:none;border:0;background:none;cursor:pointer}
+nav a{display:flex;align-items:center;gap:8px;min-height:32px;padding:0 12px;border-radius:8px;color:#c6d3ef;white-space:nowrap}
+nav a:hover{background:#1b2c55;color:#fff}nav a[aria-current]{background:#1463f3;color:#fff}
+nav small{display:none;font-weight:400;color:#a9bade}nav em{font-style:normal;font-size:12px;padding:1px 7px;border-radius:9px;background:#33456f;color:#e6edfc}
+.abrir{display:none}.ocultar{display:grid;place-items:center;width:40px;height:40px;margin-left:auto;border-radius:8px;color:#c6d3ef}.ocultar:hover{background:#1b2c55;color:#fff}
+.pestana{position:fixed;top:0;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:5px;width:64px;height:24px;background:#0b1a3b;border-radius:0 0 12px 12px;box-shadow:0 4px 12px rgb(8 20 50/.3)}
+.pestana::after{content:"";position:absolute;inset:0 -8px -12px}
+:focus-visible{outline:2px solid #7fb0ff;outline-offset:-2px}
+svg{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.barra{padding-left:12px}.marca{margin-right:0}
+.abrir{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;margin-left:2px;border-left:1px solid #33456f;color:#dfe8fb}.abierto .abrir svg{transform:rotate(180deg)}
+nav{display:none;position:absolute;top:44px;left:0;right:0;flex-direction:column;gap:4px;padding:8px;background:#0b1a3b;border-radius:0 0 14px 14px;box-shadow:0 16px 30px rgb(8 20 50/.4)}
+.flota nav{position:fixed}.abierto nav{display:flex}
+nav a{flex-wrap:wrap;align-content:center;gap:0 8px;min-height:52px;padding:6px 12px;font-size:15px}nav small{display:block;flex-basis:100%;font-size:13px}nav a[aria-current] small{color:#dbe8ff}}
+@media(prefers-reduced-motion:reduce){.flota .barra{animation:none}}@media print{:host{display:none}}`;
+  const flecha = (d, t = 18) => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const LOGO = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="stroke:none"><path fill="#60aed9" d="M1 10 12 3v9L1 19z"/><path fill="#3b82ff" d="M12 12l11-7v9l-11 7z"/></svg>';
+  let actualizarBarra = () => { };
+  const montarBarra = () => {
+    const h = document.createElement('div'); h.id = 'eco-barra';
+    const r = h.attachShadow({ mode: 'open' }), $ = s => r.querySelector(s);
+    r.innerHTML = `<style>${ESTILO}</style><div class="caja"><div class="barra"><span class="marca">${LOGO}MEDIT</span>
+      <button class="abrir" type="button" aria-expanded="false" aria-controls="eco-sitios">${lugar.id ? SITIOS[lugar.id].corto : 'Plataformas'}${flecha('m6 9 6 6 6-6', 16)}</button>
+      <nav id="eco-sitios" aria-label="Plataformas de MEDIT"></nav>
+      <button class="ocultar" type="button" aria-label="Ocultar el menú de plataformas" title="Ocultar">${flecha('m6 15 6-6 6 6')}</button></div>
+      <button class="pestana" type="button" aria-label="Mostrar el menú de plataformas" title="Plataformas de MEDIT">${LOGO}${flecha('m6 9 6 6 6-6', 14)}</button></div>`;
+    const caja = $('.caja'), estrecha = matchMedia('(max-width:760px)');
+    let oculta = leer(OCULTA) === 'oculta', aLaVista = true, flota = false, abierto = false, desde = 0;
+    const pintar = () => {
+      caja.className = `caja${flota ? ' flota' : ''}${abierto ? ' abierto' : ''}`;
+      h.style.height = oculta ? '0' : '44px';
+      $('.barra').hidden = oculta && !flota; $('.pestana').hidden = flota || !(oculta || !aLaVista);
+      $('.abrir').setAttribute('aria-expanded', abierto);
+    };
+    actualizarBarra = () => {
+      const nota = id => id === 'cma' && !modulo('cma3') ? 'Inactivo' : suspendida() && (id === 'portal' || id === 'cma') ? 'En pausa' : '';
+      $('nav').innerHTML = MENU.map(([id, hash, texto]) => `<a href="${url(id, hash)}"${id === lugar.id ? ' aria-current="page"' : ''}>${SITIOS[id].corto}${nota(id) ? `<em>${nota(id)}</em>` : ''}<small>${texto}</small></a>`).join('');
+    };
+    const cerrar = () => { if (flota || abierto) { flota = abierto = false; pintar(); } };
+    $('.pestana').onclick = () => { if (oculta && scrollY < 44) { oculta = false; escribir(OCULTA, 'visible'); } else flota = true; abierto = estrecha.matches; desde = scrollY; pintar(); $(estrecha.matches ? '.abrir' : 'nav a').focus({ preventScroll: true }); };
+    $('.abrir').onclick = () => { abierto = !abierto; pintar(); };
+    $('.ocultar').onclick = () => { const f = flota; flota = abierto = false; if (!f) { oculta = true; escribir(OCULTA, 'oculta'); } pintar(); if (!$('.pestana').hidden) $('.pestana').focus({ preventScroll: true }); };
+    r.addEventListener('click', ev => { if (ev.target.closest('nav a')) cerrar(); });
+    document.addEventListener('pointerdown', ev => { if (!ev.composedPath().includes(h)) cerrar(); });
+    document.addEventListener('keydown', ev => { if (ev.key === 'Escape') cerrar(); });
+    addEventListener('scroll', () => { if (flota && Math.abs(scrollY - desde) > 60) cerrar(); }, { passive: true });
+    new IntersectionObserver(l => { aLaVista = l[l.length - 1].isIntersecting; pintar(); }).observe(h);
+    alCambiar(() => actualizarBarra());
+    actualizarBarra(); pintar(); document.body.prepend(h);
   };
-  if (lugar.id === 'medit') recorrido('1');
-  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', volver); else volver();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montarBarra); else montarBarra();
 
-  return { SITIOS, aqui: lugar.id, url, institucion, modulo, suspendida, pad, eventos, registrar, restablecer, alCambiar };
+  return { SITIOS, aqui: lugar.id, url, institucion, modulo, suspendida, pad, eventos, registrar, restablecer, alCambiar, actualizarBarra: () => actualizarBarra() };
 })();
